@@ -1,0 +1,153 @@
+/**
+ * Copyright 2018 Google Inc. All Rights Reserved.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+// If the loader is already loaded, just stop.
+if (!self.define) {
+  let registry = {};
+
+  // Used for `eval` and `importScripts` where we can't get script URL by other means.
+  // In both cases, it's safe to use a global var because those functions are synchronous.
+  let nextDefineUri;
+
+  const singleRequire = (uri, parentUri) => {
+    uri = new URL(uri + ".js", parentUri).href;
+    return registry[uri] || (
+      
+        new Promise(resolve => {
+          if ("document" in self) {
+            const script = document.createElement("script");
+            script.src = uri;
+            script.onload = resolve;
+            document.head.appendChild(script);
+          } else {
+            nextDefineUri = uri;
+            importScripts(uri);
+            resolve();
+          }
+        })
+      
+      .then(() => {
+        let promise = registry[uri];
+        if (!promise) {
+          throw new Error(`Module ${uri} didn’t register its module`);
+        }
+        return promise;
+      })
+    );
+  };
+
+  self.define = (depsNames, factory) => {
+    const uri = nextDefineUri || ("document" in self ? document.currentScript.src : "") || location.href;
+    if (registry[uri]) {
+      // Module is already loading or loaded.
+      return;
+    }
+    let exports = {};
+    const require = depUri => singleRequire(depUri, uri);
+    const specialDeps = {
+      module: { uri },
+      exports,
+      require
+    };
+    registry[uri] = Promise.all(depsNames.map(
+      depName => specialDeps[depName] || require(depName)
+    )).then(deps => {
+      factory(...deps);
+      return exports;
+    });
+  };
+}
+define(['./workbox-50944883'], (function (workbox) { 'use strict';
+
+  self.addEventListener('message', event => {
+    if (event.data && event.data.type === 'SKIP_WAITING') {
+      self.skipWaiting();
+    }
+  });
+
+  /**
+   * The precacheAndRoute() method efficiently caches and responds to
+   * requests for URLs in the manifest.
+   * See https://goo.gl/S9QRab
+   */
+  workbox.precacheAndRoute([{
+    "url": "images/1.jpg",
+    "revision": "da0f91657d0e3aa8752936b9bfc5e8c2"
+  }, {
+    "url": "images/2.jpg",
+    "revision": "c36cb1263153640ccf89c6618ac7c947"
+  }, {
+    "url": "images/3.jpg",
+    "revision": "23cae6b334b957666c6a61c68b717213"
+  }, {
+    "url": "images/arrow-circle-right.svg",
+    "revision": "524297a8758c70559f6cc8567c2742e9"
+  }, {
+    "url": "images/arrow-right.svg",
+    "revision": "cb55caeae3dab0f32627283a8d801e35"
+  }, {
+    "url": "images/Banner.png",
+    "revision": "f47f560b27a42819ececdf80ab4c3e0e"
+  }, {
+    "url": "images/Frame.svg",
+    "revision": "f2b8fba07876e896aeb64080574f1f0c"
+  }, {
+    "url": "images/home-priv-1.png",
+    "revision": "3415eb95c781eb3f78ea5a10a027f074"
+  }, {
+    "url": "images/home-priv-2.png",
+    "revision": "aacfb328a367e747df18e1c935e619bd"
+  }, {
+    "url": "images/home-priv-3.png",
+    "revision": "c7c254401be457385b43113b3f652362"
+  }, {
+    "url": "images/logo-h.svg",
+    "revision": "966d9cc7b1bae6746af6c414ad0731f9"
+  }, {
+    "url": "images/logo.png",
+    "revision": "2ce1a60508ca30ad57e8666d8de9d49b"
+  }, {
+    "url": "images/logo.svg",
+    "revision": "99ce866012792169de7317a2385e2c62"
+  }, {
+    "url": "images/triangles.png",
+    "revision": "60add081daf64f4b91a37fdee12838df"
+  }, {
+    "url": "images/white-shape.png",
+    "revision": "1003fb0dc068f74cb5a25d1f7815b5a9"
+  }, {
+    "url": "images/whiteshape.png",
+    "revision": "1f3b256ea070eff7f098ef4d23714929"
+  }, {
+    "url": "images/why-1.svg",
+    "revision": "059992f7be160aea85c5e316bf4afd50"
+  }, {
+    "url": "images/why-2.svg",
+    "revision": "fdf207e3726b84f8bb29dc9ee1b15933"
+  }, {
+    "url": "images/why-3.svg",
+    "revision": "f4e9c6b786fd92c0e9a9180ce2b6113a"
+  }, {
+    "url": "images/why-4.svg",
+    "revision": "77109bd3c8e181bce1b3f36671a8cdeb"
+  }, {
+    "url": "images/yellowframe.png",
+    "revision": "9f7aa9fdbcf0193b8143a2c12636558c"
+  }, {
+    "url": "manifest.json",
+    "revision": "9e00d3d643c8e73256f7fe3919d84c13"
+  }], {});
+  workbox.cleanupOutdatedCaches();
+
+}));
+//# sourceMappingURL=sw-dev.js.map

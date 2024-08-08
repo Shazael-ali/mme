@@ -1,0 +1,120 @@
+// @font-face {
+//     font-family: 'Museo100normal';
+//     src: url('/fonts/MuseoSans_100.otf') format('opentype');
+//     font-weight: 100;
+//     font-style: normal;
+//   }
+  
+//   @font-face {
+//     font-family: 'Museo100italic';
+//     src: url('/fonts/MuseoSans-100Italic.otf') format('opentype');
+//     font-weight: 100;
+//     font-style: italic;
+//   }
+  
+//   @font-face {
+//     font-family: 'Museo300normal';
+//     src: url('/fonts/MuseoSans_300.otf') format('opentype');
+//     font-weight: 300;
+//     font-style: normal;
+//   }
+  
+//   @font-face {
+//     font-family: 'Museo300italic';
+//     src: url('/fonts/MuseoSans-300Italic.otf') format('opentype');
+//     font-weight: 300;
+//     font-style: italic;
+//   }
+  
+//   @font-face {
+//     font-family: 'Museo500normal';
+//     src: url('/fonts/MuseoSans_500.otf') format('opentype');
+//     font-weight: 500;
+//     font-style: normal;
+//   }
+  
+//   @font-face {
+//     font-family: 'Museo500italic';
+//     src: url('/fonts/MuseoSans-500Italic.otf') format('opentype');
+//     font-weight: 500;
+//     font-style: italic;
+//   }
+  
+//   @font-face {
+//     font-family: 'Museo700normal';
+//     src: url('/fonts/MuseoSans_700.otf') format('opentype');
+//     font-weight: 700;
+//     font-style: normal;
+//   }
+  
+//   @font-face {
+//     font-family: 'Museo700italic';
+//     src: url('/fonts/MuseoSans-700Italic.otf') format('opentype');
+//     font-weight: 700;
+//     font-style: italic;
+//   }
+  
+//   @font-face {
+//     font-family: 'Museo900normal';
+//     src: url('/fonts/MuseoSans_900.otf') format('opentype');
+//     font-weight: 900;
+//     font-style: normal;
+//   }
+  
+//   @font-face {
+//     font-family: 'Museo900italic';
+//     src: url('/fonts/MuseoSans-900Italic.otf') format('opentype');
+//     font-weight: 900;
+//     font-style: italic;
+//   }
+.homebanner-cont{
+    position: relative;
+    height:59vw;
+    width: 100%;
+
+.homebanner{
+    height: 100%;
+    width: 100%;
+    background-size: 100% 100% ;
+    background-position: center;
+    padding-top: 18vw;
+    padding-left: 5vw;
+    .homebanner-h1{
+        margin-bottom: 3vw;
+        .first-part{
+            color:  #FFD500;
+            text-align: left;
+            font-weight: bold;
+            font-size: 2vw;
+            font-family: 'Museo700normal';
+        }
+        .second-part{
+            color: white;
+            font-weight: lighter;
+            font-size: 2vw;
+        }
+    }
+    .dots{
+        button {
+            background: #FFD500;
+            height: 13px;
+            width: 13px;
+            border: 0;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+    }
+}
+
+  .custom-shape-divider-bottom-1722925591 {
+    position: absolute;
+    bottom: -1px;
+    left: -50vw;
+    width: 151vw;
+    overflow: hidden;
+    line-height: 0;
+    svg{
+        transform: rotateY(180deg);
+    }
+   }
+}

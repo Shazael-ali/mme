@@ -1,0 +1,85 @@
+.home-serv{
+    background-repeat: no-repeat;
+    background-size: 78%;
+    background-position-x: 212%;
+    background-position-y: 99%;
+    .serv-h1{
+        text-align: center;
+        font-weight: 700;
+        font-size: 1.7vw;
+        margin-bottom: 1.3vw;
+    }
+    .serv-p{
+        width: 53%;
+        text-align: center;
+        margin: auto;
+        margin-bottom: 7vw;
+    }
+    .serv-slider{
+        padding-inline: 8vw;
+        .dots-col{
+            padding-top: 5vw;
+            .serv-dots{
+                width: 76%;
+                margin-bottom: 3vw;
+                border: 0px;
+                background: white;
+                text-align: left;
+                padding-inline: 0px;
+                position: relative;
+                .yellow-line{
+                    background-color: #ffd500;
+                    width: 3.2px;
+                    // height: 142px;
+                    height: 0px;
+                    position: absolute;
+                    left: -1.2vw;
+                    border-radius: 22px;
+                    top: -0.8vw;
+                }
+                .serv-h3{
+                    font-size: 17px;
+                    font-weight: bold;
+                    color: #999;
+                }
+                .serv-desc{
+                    color: #999;
+                }
+                .serv-a{
+                    text-decoration: none;
+                    color:  #FFD500;
+                }
+                &.active {
+                    .yellow-line{
+                        height: 142px;
+                    }
+                    .serv-h3{
+                        color: #000000;
+                    }
+                    .serv-desc{
+                        color: #000000;
+                    }
+                }
+            }
+        }
+        .window-col{
+            padding-top: 9vw;
+            .window-serv{
+                background-size: cover;
+                width: 37vw;
+                height: 23vw;
+                border-radius: 30px;
+            }
+        }
+    }
+    .serv-btn{
+        background-color: #ffd500;
+        color: #000;
+        border-radius: 4px;
+        border: 0;
+        width: 188px;
+        height: 45px;
+        margin-left: 104px;
+        margin-top: 28px;
+    }
+}

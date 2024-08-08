@@ -1,0 +1,99 @@
+<div class="home-serv"  style="background-image: url('{{ 'images/yellowframe.png' | alias }}');">
+  <h1 class="serv-h1"> Our Services </h1> 
+  <p class="serv-p"> MME Wallet goes beyond traditional money transfer services,
+   offering a comprehensive suite of features tailored to your financial needs.
+  </p>
+  <div class="serv-slider row">
+     <div class="dots-col col-7">
+
+       <button class="serv-dots">
+         <div class="yellow-line"></div>
+         <h3 class="serv-h3">International Money Gram Transactions</h3>
+         <p class="serv-desc">As an agent of MoneyGram in Lebanon, MME connects 
+         you with your loved ones worldwide through our trusted international 
+         money transfer service.</p>
+         <a class="serv-a">Read more 
+         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8.90961 20.67C8.71961 20.67 8.52961 20.6 8.37961 20.45C8.08961 20.16 8.08961 19.68 8.37961 19.39L14.8996 12.87C15.3796 12.39 15.3796 11.61 14.8996 11.13L8.37961 4.61002C8.08961 4.32002 8.08961 3.84002 8.37961 3.55002C8.66961 3.26002 9.14961 3.26002 9.43961 3.55002L15.9596 10.07C16.4696 10.58 16.7596 11.27 16.7596 12C16.7596 12.73 16.4796 13.42 15.9596 13.93L9.43961 20.45C9.28961 20.59 9.09961 20.67 8.90961 20.67Z" fill="#FFD500"/>
+         </svg>
+         </a>
+       </button>
+
+       <button class="serv-dots">
+         <div class="yellow-line"></div>
+         <h3 class="serv-h3">International Money Gram Transactions</h3>
+         <p class="serv-desc">As an agent of MoneyGram in Lebanon, MME connects 
+         you with your loved ones worldwide through our trusted international 
+         money transfer service.</p>
+         <a class="serv-a">Read more 
+         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8.90961 20.67C8.71961 20.67 8.52961 20.6 8.37961 20.45C8.08961 20.16 8.08961 19.68 8.37961 19.39L14.8996 12.87C15.3796 12.39 15.3796 11.61 14.8996 11.13L8.37961 4.61002C8.08961 4.32002 8.08961 3.84002 8.37961 3.55002C8.66961 3.26002 9.14961 3.26002 9.43961 3.55002L15.9596 10.07C16.4696 10.58 16.7596 11.27 16.7596 12C16.7596 12.73 16.4796 13.42 15.9596 13.93L9.43961 20.45C9.28961 20.59 9.09961 20.67 8.90961 20.67Z" fill="#FFD500"/>
+         </svg>
+         </a>
+       </button>
+
+       <button class="serv-dots">
+         <div class="yellow-line"></div>
+         <h3 class="serv-h3">International Money Gram Transactions</h3>
+         <p class="serv-desc">As an agent of MoneyGram in Lebanon, MME connects 
+         you with your loved ones worldwide through our trusted international 
+         money transfer service.</p>
+         <a class="serv-a">Read more 
+         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8.90961 20.67C8.71961 20.67 8.52961 20.6 8.37961 20.45C8.08961 20.16 8.08961 19.68 8.37961 19.39L14.8996 12.87C15.3796 12.39 15.3796 11.61 14.8996 11.13L8.37961 4.61002C8.08961 4.32002 8.08961 3.84002 8.37961 3.55002C8.66961 3.26002 9.14961 3.26002 9.43961 3.55002L15.9596 10.07C16.4696 10.58 16.7596 11.27 16.7596 12C16.7596 12.73 16.4796 13.42 15.9596 13.93L9.43961 20.45C9.28961 20.59 9.09961 20.67 8.90961 20.67Z" fill="#FFD500"/>
+         </svg>
+         </a>
+       </button>
+
+     </div>
+
+     <div class="window-col col-5">
+       <div class="window-serv" style="background-image: url('{{ 'images/1.jpg' | alias }}');"></div>
+       {# <div class="window-serv" style="background-image: url('{{ 'images/2.jpg' | alias }}');"></div>
+       <div class="window-serv" style="background-image: url('{{ 'images/3.jpg' | alias }}');"></div> #}
+     </div>
+
+  </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+    const dots = document.querySelectorAll('.serv-dots');
+    const window = document.querySelector('.window-serv');
+    let currentIndex = 0;
+    const images = [
+        '{{ "images/1.jpg" | alias }}',
+        '{{ "images/2.jpg" | alias }}',
+        '{{ "images/3.jpg" | alias }}'
+    ];
+    let intervalId;
+
+    function changeBackground(index) {
+        window.style.backgroundImage = `url(${images[index]})`;
+        dots.forEach(dot => dot.classList.remove('active'));
+        dots[index].classList.add('active');
+    }
+
+    function nextSlide() {
+        currentIndex = (currentIndex + 1) % images.length;
+        changeBackground(currentIndex);
+    }
+
+    dots.forEach((dot, index) => {
+        dot.addEventListener('click', function() {
+            currentIndex = index;
+            changeBackground(currentIndex);
+            clearInterval(intervalId);
+            animationPaused = true;
+
+            setTimeout(function() {
+                animationPaused = false;
+                startInterval();
+            }, pauseTime);
+        });
+    });
+    changeBackground(0)
+   });
+  </script>
+
+  <button class="serv-btn">View More Services</button>
+</div>
+

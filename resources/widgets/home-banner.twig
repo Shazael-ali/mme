@@ -1,0 +1,108 @@
+<div class="homebanner-cont">
+
+ <div class="homebanner" >
+  <h1 class="homebanner-h1">
+    <span class="first-part"> 
+      MME, established in 2005 and proud <br> ambassador of MoneyGram in Lebanon <br>
+    </span>
+    <span class="second-part"> 
+      We specialize in facilitating seamless money <br> transfers between Lebanon and the world
+    </span>
+  </h1>
+
+  <div class="dots">
+    <button class="arrow left-arrow" id="dots1">
+    </button>
+    <button class="arrow right-arrow" id="dots2">
+    </button>
+    <button class="arrow right-arrow" id="dots3">
+    </button>
+  </div>
+
+ </div>
+
+ <div class="custom-shape-divider-bottom-1722925591">
+    <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z"
+              class="shape-fill"
+              fill="white">
+        </path>
+    </svg>
+ </div>
+
+</div>
+
+<style>
+    .homebanner {
+        animation changeBackground 15s infinite;
+        transition: background-image 1s ease-in-out;
+        animation-play-state: paused;
+    }
+    @keyframes changeBackground {
+        0% {
+            background-image: url('{{ "images/Banner.png" | alias }}');
+            delay:5s; 
+            }
+        50% {
+            background-image: url('{{ "images/1.jpg" | alias }}');
+            delay:5s; 
+            }
+        100%{
+            background-image: url('{{ "images/2.jpg" | alias }}');
+            delay:5s; 
+            }
+    }
+</style>
+
+<script>
+
+   document.addEventListener('DOMContentLoaded', function() {
+    const dots = document.querySelectorAll('.dots button');
+    const heroSection = document.querySelector('.homebanner');
+    let currentIndex = 0;
+    let animationPaused = false;
+    const pauseTime = 5000;
+    const images = [
+        '{{ "images/Banner.png" | alias }}',
+        '{{ "images/1.jpg" | alias }}',
+        '{{ "images/2.jpg" | alias }}'
+    ];
+    let intervalId;
+
+    function changeBackground(index) {
+        heroSection.style.backgroundImage = `url(${images[index]})`;
+        dots.forEach(dot => dot.classList.remove('active'));
+        dots[index].classList.add('active');
+    }
+
+    function nextSlide() {
+        currentIndex = (currentIndex + 1) % images.length;
+        changeBackground(currentIndex);
+    }
+
+    function startInterval() {
+        clearInterval(intervalId);
+        intervalId = setInterval(nextSlide, pauseTime);
+    }
+
+    startInterval();
+
+    dots.forEach((dot, index) => {
+        dot.addEventListener('click', function() {
+            currentIndex = index;
+            changeBackground(currentIndex);
+            clearInterval(intervalId);
+            animationPaused = true;
+
+            setTimeout(function() {
+                animationPaused = false;
+                startInterval();
+            }, pauseTime);
+        });
+    });
+    changeBackground(0)
+   });
+
+</script>
+{# style="background-image: url('{{ 'images/Banner.png' | alias }}');" #}
+<div class=" "></div>

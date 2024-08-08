@@ -1,0 +1,61 @@
+.homeabout-cont{
+    position: relative;
+    height: 580px;
+    padding-inline: 7vw;
+    .homeabout-row{
+        position: absolute;
+        top: -7vw;
+        .homeabout-desc{
+            .desc-h1{
+                font-size: 1.9vw;
+                font-weight: bolder;
+                margin-bottom: 1.8vw;
+            }
+            .desc-p{
+                margin-bottom: 5.9vw;
+                padding-right: 11vw;
+                line-height: 27px;
+            }
+            .desc-btn{
+                background-color: #FFD500;
+                border: 0px;
+                width: 196px;
+                height: 48px;
+                border-radius: 5px;
+            }
+        }
+        .homeabout-pic{
+            position: relative;
+            .pic-card1{
+                background-color: #ffd500;
+                width: 32vw;
+                height: 36vw;
+                border-radius: 26px;
+                transform: rotate(-5deg);
+                transform-origin: bottom left;
+                position: absolute;
+                top: -3vw;
+                left: 1vw;
+            }
+            .pic-card2{
+                position: absolute;
+                width: 32vw;
+                height: 35vw;
+                border-radius: 26px;
+                background-size: 100% 100%;
+                transform: rotate(6deg);
+                transform-origin: bottom right;
+                top: -5vw;
+                right: 15vw;
+            }
+            .h1-card2{
+                position: absolute;
+                color: #fff;
+                top: 5vw;
+                left: 4.2vw;
+                font-size: 3.3vw;
+                line-height: 4.5vw;          
+            }
+        }
+    }
+}

@@ -1,0 +1,48 @@
+{{ "Home" | title }}
+{{ seo('home-' ~ language(), this.title, "", [], true) }}
+{{ use('app/widgets/HomeBanner')}}
+{{ use('app/widgets/HomeAbout')}}
+{{ use('app/widgets/HomeWhy')}}
+{{ use('app/widgets/HomeServ')}}
+{{ use('app/widgets/HomeLegacy')}}
+
+
+{{home_banner_widget()}}
+{{home_about_widget()}}
+{{home_why_widget()}}
+{{home_serv_widget()}}
+{{home_legacy_widget()}}
+
+{# <div class="container py-5">
+	{% content "cms.contents.default.about" %}
+	<div class="row">
+		<div class="col-md-5">
+			<web-icon path="mdiAccount" color="warning"></web-icon>
+			<p>{{ content.local.excerpt | nl2br }}</p>
+		</div>
+		<div
+			class="col-md-7">
+			<web-view blocks="{{ content.local.blocks | json }}"></web-view>
+		</div>
+	</div>
+	{% endcontent %} 
+    {% contents type="real-estate" sort="-position,local.title" limit="3" category="1" %}
+    {% for content in contents %}
+        <h2>{{ content.local.title | nl2br }}</h2> 
+		<web-image meta="{{ content.attrs.image | json }}" fancybox></web-image>
+		{% for image in content.attrs.gallery %}
+			<web-image meta="{{ image | json }}" fancybox="gallery"></web-image>
+		{% endfor %}
+        <web-view blocks="{{ content.local.blocks | json }}"></web-view>
+    {% endfor %}
+    {% endcontents %}
+	{% categories type="real-estate" sort="local.title" limit="100" %}
+		{% for category in categories %}
+			<h3>{{ category.local.title }}</h3>
+		{% endfor %}
+	{% endcategories %}
+	{% category 1 %} 
+		<h4>{{ category.id }} -.. {{ category.local.title }}</h4>
+	{% endcategory %} 
+</div>  #}
+

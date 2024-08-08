@@ -1,0 +1,11 @@
+@import "@scss/startup";
+
+@layer layout {
+    @import "sections/main-layout";
+    @import "sections/content-real-estate";
+    @import "sections/home-banner";
+    @import "sections/home-about";
+    @import "sections/home-why";
+    @import "sections/home-serv";
+    @import "sections/home-legacy";
+}
