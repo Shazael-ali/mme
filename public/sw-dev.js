@@ -102,6 +102,9 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "url": "images/Frame.svg",
     "revision": "f2b8fba07876e896aeb64080574f1f0c"
   }, {
+    "url": "images/history-specialline.png",
+    "revision": "ff9605b5533be181e58c3fcd178ca352"
+  }, {
     "url": "images/home-priv-1.png",
     "revision": "3415eb95c781eb3f78ea5a10a027f074"
   }, {
@@ -115,7 +118,7 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "revision": "966d9cc7b1bae6746af6c414ad0731f9"
   }, {
     "url": "images/logo.png",
-    "revision": "2ce1a60508ca30ad57e8666d8de9d49b"
+    "revision": "d55dccde0367d424fdbfd75a0875fe56"
   }, {
     "url": "images/logo.svg",
     "revision": "99ce866012792169de7317a2385e2c62"
@@ -124,7 +127,7 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "revision": "60add081daf64f4b91a37fdee12838df"
   }, {
     "url": "images/white-shape.png",
-    "revision": "1003fb0dc068f74cb5a25d1f7815b5a9"
+    "revision": "ab94f1dbed4219db3ef71f8aac617862"
   }, {
     "url": "images/whiteshape.png",
     "revision": "1f3b256ea070eff7f098ef4d23714929"

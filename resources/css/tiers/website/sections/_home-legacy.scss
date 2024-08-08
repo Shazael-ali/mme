@@ -7,15 +7,35 @@
         text-align: center;
         font-weight: 700;
         font-size: 2.2vw;
+        font-family: Museo700normal;
     }
     .history{
-        padding-inline: 17vw;
-        margin-top: 4vw;   
+        margin-top: 4vw;
+        max-width: 1150px;
+        margin: auto; 
         .line-special{
             .space1{
                 height: 30px;
+                font-family: Museo500normal; 
             }
             .history-line{
+                padding-left: 14px;
+                .histor-line{
+                    background-image: url("#{$imagesPath}/history-specialline.png");
+                    background-size: 100%;
+                    height: 213px;
+                    width: 127px;
+                    background-position-x: 2px;
+                    margin: auto;
+                    color: #ffd500;
+                    padding-top: 124px;
+                    text-align: center;
+                    font-weight: 700;
+                    font-size: 20px;
+                    background-repeat: no-repeat;
+                    padding-left: 6px;
+                    font-family: Museo900normal;       
+                }
                 .hist-line {
                     position: relative;
                     width: 14px; 
@@ -63,24 +83,43 @@
             }
             .space2{
                 font-weight: 500;
-                font-size: 1.1rem;
+                font-size: 1.2rem;
                 display: flex;
                 flex-direction: column;
-                justify-content: end; 
-                padding-bottom: 1.5vw;
+                justify-content: end;
+                font-family: Museo500normal;
+                padding-bottom: 44px;
+                padding-left: 0px;
             }
         }
         .line-1{
             .space1{
                 font-weight: 500;
-                font-size: 1.1rem;
+                font-size: 1.2rem;
                 display: flex;
                 flex-direction: column;
-                justify-content: end; 
-                height: fit-content;
-                margin-top: auto;
+                justify-content: end;
+                font-family: Museo500normal;
+                padding-bottom: 24px;
+                padding-left: 0px;
             }
             .history-line{
+                .histor-line{
+                    background-image: url("#{$imagesPath}/white-shape.png");
+                    background-size: 100%;
+                    height: 245px;
+                    width: 143px;
+                    background-position-x: 4px;
+                    margin: auto;
+                    color: #ffd500;
+                    padding-top: 149px;
+                    text-align: center;
+                    font-weight: 700;
+                    font-size: 20px;
+                    font-family: Museo900normal;
+                    background-position-y: -16px;
+                    padding-left: 8px;
+                }
                 .hist-line {
                     position: relative;
                     width: 14px; 
@@ -142,14 +181,31 @@
         .line-2{
             .space1{
                 font-weight: 500;
-                font-size: 1.1rem;
+                font-size: 1.2rem;
                 display: flex;
                 flex-direction: column;
-                justify-content: end; 
-                height: fit-content;
-                margin-top: auto;            
+                justify-content: end;
+                font-family: Museo500normal;
+                padding-bottom: 44px;
+                padding-left: 0px;           
             }
             .history-line{
+                .histor-line{
+                    background-image: url("#{$imagesPath}/white-shape.png");
+                    background-size: 100%;
+                    height: 245px;
+                    width: 143px;
+                    background-position-x: 4px;
+                    margin: auto;
+                    color: #ffd500;
+                    padding-top: 149px;
+                    text-align: center;
+                    font-weight: 700;
+                    font-size: 20px;
+                    font-family: Museo900normal;
+                    background-position-y: -16px;
+                    padding-left: 8px;
+                }
                 .hist-line {
                     position: relative;
                     width: 14px; 
@@ -196,13 +252,13 @@
             }
             .space2{
                 font-weight: 500;
-                font-size: 1.1rem;
+                font-size: 1.2rem;
                 display: flex;
                 flex-direction: column;
-                justify-content: end; 
-                height: fit-content;
-                margin-top: auto;   
-                padding-bottom: 2vw;         
+                justify-content: end;
+                font-family: Museo500normal;
+                padding-bottom: 53px;
+                padding-left: 0px;        
             }
         }
     }
@@ -228,6 +284,7 @@
         font-weight: 700;
         font-size: 2.2vw;
         margin-bottom: 9vw;
+        font-family: Museo700normal;
     }
 
     .priv-1{
@@ -244,6 +301,7 @@
             font-weight: 500;
             font-size: 1.2em;
             margin-block: auto;
+            font-family: Museo500normal;
         }
     }
     .priv-2{
@@ -260,6 +318,7 @@
             font-weight: 500;
             font-size: 1.2em;
             margin-block: auto;
+            font-family: Museo500normal;
         }
     }
     .img-priv-1{
@@ -280,24 +339,27 @@
 .home-faq{
     overflow: hidden;
     position: relative;
+    margin-bottom: 12vw;
   .faq-h1{
     text-align: center;
     font-weight: 700;
     font-size: 1.6em;
     color: black;
+    font-family: Museo700normal;
   }
   .faq-sub-h1{
     text-align: center;
     font-weight: 400;
-    letter-spacing: 0.5px;
     margin-bottom: 3.7vw;
+    font-family: Museo300normal;
     .mme-faq{
         color: #da291c;
         font-weight: bold;
     }
   }
   .faq-quest{
-    width: 52vw;
+    width: 48vw;
+    max-width: 742px;
     margin: auto;
     border: 0px;
     padding: 9px;
@@ -325,7 +387,6 @@
         .quest-1{
             font-size: 1.2em;
             font-weight: 500;
-            padding-top: 10px;
         }
         .quest-icon{
             border-radius: 50%;

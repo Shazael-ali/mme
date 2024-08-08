@@ -10,16 +10,14 @@
 {% endblock %}
 {% block content %}
 	<header class="header-wrapper">
-		<div class="container">
+		<div class="container" id="nav1">
 			<div class="row">
 				<div class="col-2 col-logo">
 					<a href="{{ "/default/index" | url }}" class="logo"></a>
 				</div>
 				<div class="col-6 col-menu">
 					<div class="menu">
-						{# {{ "Home" | link("/default/index")}} #}
 						{{ "About Us" | link("/default/content", {id: 'cms.contents.default.about'})}}
-						{# {{ "Real Estate" | link("/default/contents", { type: 'real-estate' })}} #}
 						{{ "Services" | link("/default/services")}}
 						{{ "Team" | link("/default/content", {id: 'cms.contents.default.about'})}}
 						{{ "News" | link("/default/content", {id: 'cms.contents.default.about'})}}
@@ -28,9 +26,6 @@
 						
 					</div>
 				</div>
-				{# <div class="col-md-2">
-					
-				</div> #}
 				<div class="col-md-4 col-lang">
 				  <div class="row-lang">
 					{{ "Contact Us" | link("/default/contact")}}
@@ -46,23 +41,91 @@
 				</div>
 			</div>
 		</div>
+		
 	</header>
 	<main class="body-wrapper">
+	<div class="container2" id="nav2">
+	    <div class="cont2">
+			<div class="row">
+				<div class="col-2 col-logo">
+					<a href="{{ "/default/index" | url }}" class="logo"></a>
+				</div>
+				<div class="col-6 col-menu">
+					<div class="menu">
+						{{ "About Us" | link("/default/content", {id: 'cms.contents.default.about'})}}
+						{{ "Services" | link("/default/services")}}
+						{{ "Team" | link("/default/content", {id: 'cms.contents.default.about'})}}
+						{{ "News" | link("/default/content", {id: 'cms.contents.default.about'})}}
+						{{ "Locations" | link("/default/content", {id: 'cms.contents.default.about'})}}
+						{{ "FAQ" | link("/default/content", {id: 'cms.contents.default.about'})}}
+						
+					</div>
+				</div>
+				<div class="col-md-4 col-lang">
+				  <div class="row-lang">
+					{{ "Contact Us" | link("/default/contact")}}
+					<select class="lang-select">
+					  <option selected="selected">
+						  En
+					  </option>
+					  <option>
+					       Ar
+					  </option>
+					</select>
+				  </div>
+				</div>
+			</div>
+		</div>
+	</div>
 		{{ content | raw }}
 	</main>
 	<footer class="footer-wrapper">
 		<div class="container">
-			<div class="row">
-				<div class="col-md-4">
-					<div class="rights">
-						&copy;
+		    <div class="row main-row">
+			  <div class="logo-col">
+			     <div class="logo"></div>
+				 <div class="phone"></div>
+				 <div class="email"></div>
+			  </div>
+			  <div class="pages-col">
+			     <div class="col-h"></div>
+			     <div class="abt-page">About Us</div>
+				 <div class="serv-page">Services</div>
+				 <div class="tea-page">Team</div>
+				 <div class="new-page">News</div>
+			  </div>
+			  <div class="locat-col">
+			    <div class="col-h"></div>
+				<div class="loca"></div>
+			  </div>
+			  <div class="media-col">
+			    <div class="col-h"></div>
+				<div class="row-media">
+				  <div class="col-3"></div>
+				  <div class="col-3"></div>
+				  <div class="col-3"></div>
+				  <div class="col-3"></div>
+				</div>
+			  </div>
+			  <div class="faq-col">
+			    <div class="col-h"></div>
+			  </div>
+			</div>
+			<div class="row right-row">
+				<div class="col-md-4 mm">
+				    Masri Money Express
+					{# <div class="rights">
+					    Masri Money Express
+						{# &copy;
 						{{ 'All rights reserved' | t }},
 						<span class="name">{{ app().name }}</span>
-						<span class="year">{{ "now" | date("Y") }}</span>
-					</div>
+						<span class="year">{{ "now" | date("Y") }}</span> 
+					</div> #}
 				</div>
 				<div class="col-md-4">
-					{% if languages() | length > 1 %}
+				 Copyright &copy;  {{ '2024. All rights reserved' | t }}
+				    {# Copyright &copy;  {{ '2024. All rights reserved' | t }}
+					{# {% if languages() | length > 1 %}
 						<div class="languages">
 							{% for lang in languages() %}
 								{% if lang.value == language() %}
@@ -73,13 +136,14 @@
 
 							{% endfor %}
 						</div>
-					{% endif %}
+					{% endif %}  #}
 				</div>
-				<div class="col-md-4">
-					<div class="power">
+				<div class="col-md-4 pw">
+				    {{ 'Powerd By ' | t }}<a href="https://codendot.com" target="_blank">Codendot</a>
+					{# <div class="power">
 						{{ 'Powerd by' | t }}
 						<a href="https://codendot.com" target="_blank">Codendot</a>
-					</div>
+					</div> #}
 				</div>
 			</div>
 		</div>

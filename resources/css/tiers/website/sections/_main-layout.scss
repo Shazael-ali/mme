@@ -1,7 +1,7 @@
 @import "@scss/mixins/font-size";
 @font-face {
     font-family: 'Museo100normal';
-    src: url('/fonts/MuseoSans_100.otf') format('opentype');
+    src: url('/fonts/MuseoSans-100.otf') format('opentype');
     font-weight: 100;
     font-style: normal;
   }
@@ -15,7 +15,7 @@
   
   @font-face {
     font-family: 'Museo300normal';
-    src: url('/fonts/MuseoSans_300.otf') format('opentype');
+    src: url('/fonts/MuseoSans-300.otf') format('opentype');
     font-weight: 300;
     font-style: normal;
   }
@@ -36,7 +36,7 @@
   
   @font-face {
     font-family: 'Museo500italic';
-    src: url('/fonts/MuseoSans-500Italic.otf') format('opentype');
+    src: url('/fonts/MuseoSans_500Italic.otf') format('opentype');
     font-weight: 500;
     font-style: italic;
   }
@@ -77,38 +77,42 @@
         z-index: 3;
         min-height: 100px;
         background: rgba(0, 0, 0, 0);
-        height: 121px;
+        height: 135px;
+        width: 100%;
+        padding-top: 40px;
         .container{
             max-width: unset;
-            width: 97vw;
+            width: 91.5vw;
             margin: auto;
             height: 100%;
+            background:transparent;
+            border-radius: 6px;
             .row{
                 height: 100%;
                 .col-logo{
                     display: flex;
                     flex-direction: column;
-                    justify-content: flex-end;
+                    justify-content: center;
                     height: 100%;
                     padding-right: 22px;
                  .logo {
                     position: relative;
                     display: block;
-                    height: 69px;
-                    width: 156px;
+                    height: 58px;
+                    width: 142px;
                     background: url("#{$imagesPath}/logo.png") no-repeat left center;
                     background-size: 100% 100%;
-                    margin-left: auto;
+                    margin-left: 17px;
                  }
                 }
 
                 .col-menu{
                     display: flex;
                     flex-direction: column;
-                    justify-content: flex-end;
+                    justify-content: center;
                     height: 100%;
                     padding-inline: 0px;
-                    padding-left: 22px;
+                    // padding-left: 22px;
                     .menu {
                       position: relative;
                       display: flex;
@@ -190,6 +194,8 @@
                         width: 41px;
                         text-align: right;
                         margin-left: 12px;
+                        font-size: 13.5px;
+                        background-size: auto 83%;
                         option{
                             width: 41px;
                             color: white;
@@ -208,12 +214,158 @@
                 }
             }
         }
+
     }
+
     .body-wrapper {
         position: relative;
         z-index: 2;
         flex: auto;
         overflow-x: hidden;
+        .container2{
+          height: 0px;
+          transform: translateY(-2000px);
+          transition: transform 1s ease-in-out;
+          width: 100%;
+          position: fixed;
+          top: 40px;
+          z-index: 77;
+          .cont2{
+          max-width: unset;
+          width: 91.5vw;
+          margin: auto;
+          height: 100%;
+          background:black;
+          border-radius: 6px;
+          margin: auto;
+          .row{
+              height: 100%;
+              .col-logo{
+                  display: flex;
+                  flex-direction: column;
+                  justify-content: center;
+                  height: 100%;
+                  padding-right: 22px;
+               .logo {
+                  position: relative;
+                  display: block;
+                  height: 58px;
+                  width: 142px;
+                  background: url("#{$imagesPath}/logo.png") no-repeat left center;
+                  background-size: 100% 100%;
+                  margin-left: 17px;
+               }
+              }
+    
+              .col-menu{
+                  display: flex;
+                  flex-direction: column;
+                  justify-content: center;
+                  height: 100%;
+                  padding-inline: 0px;
+                  // padding-left: 22px;
+                  .menu {
+                    position: relative;
+                    display: flex;
+                    flex-direction: row;
+                    height: 89px;
+                    width: 76%;
+                    > a {
+                    flex: auto;
+                    position: relative;
+                    display: flex;
+                    flex-direction: row;
+                    justify-content: center;
+                    align-items: center;
+                    text-decoration: none;
+                    color: white;
+                    transition: all 0.25s ease;
+                    font-weight: 400;
+                    font-size: 13px;
+                    width: 102px;
+    
+                  //   &:hover {
+                  //       color: $info;
+                  //   }
+    
+                  //   &.active {
+                  //       color: $orange;
+                  //       background: white;
+                  //       &:before {
+                  //           content: "";
+                  //           display: block;
+                  //           position: absolute;
+                  //           top: 0;
+                  //           left: 0;
+                  //           height: 6px;
+                  //           width: 100%;
+                  //           background: $blue;
+                  //       }
+                  //    }
+                    }
+                  }
+              }
+    
+              .col-lang{
+                
+                  display: flex;
+                  flex-direction: column;
+                  justify-content: end;
+                  height: 100%;
+                  padding-bottom: 35px;
+                  text-align: right;
+                  .row-lang{
+                      padding-right: 92px;
+                  a{
+                      background-color: #ffd500;
+                      color: #000;
+                      text-decoration: none;
+                      font-size: 13px;
+                      text-align: center;
+                      width: 96px;
+                      height: 35px;
+                      border-radius: 4px;
+                      padding-block: 8px;
+                      font-family: "Noto Sans", sans-serif;
+                      font-optical-sizing: auto;
+                      font-weight: 500;
+                      font-style: normal;
+                      font-variation-settings:
+                        "wdth" 100;
+                      padding-inline: 15px;
+                  }
+                  .lang-select{
+                      background-color: transparent;
+                      border: 0px ;
+                      color: white;
+                      -webkit-appearance: none;
+                      -moz-appearance: none;
+                      appearance: none;
+                      background: url("#{$imagesPath}/Frame.svg") no-repeat left center;
+                      width: 41px;
+                      text-align: right;
+                      margin-left: 12px;
+                      font-size: 13.5px;
+                      background-size: auto 83%;
+                      option{
+                          width: 41px;
+                          color: white;
+                          background-color: transparent;
+                          background: url("#{$imagesPath}/Frame.svg") no-repeat left center;
+                          text-align: right;
+                          // .svg-lang{
+                          //     width: 4px;
+                          //     height: 4px;
+                          //     background: url("#{$imagesPath}/Frame.svg") no-repeat center center;
+                          //     background-size: cover;
+                          // }clip-path: polygon(1% 84%, 1% 0%, 99% 0%, 100% 80%, 66% 93%, 23% 75%);
+                      }
+                  }
+                }
+              }
+          }
+        }
+      }
     }
     .footer-wrapper {
         position: unset;
@@ -221,10 +373,60 @@
         z-index: 3;
         margin-top: auto;
         min-height: 50px;
-        background: $gray-3;
+        background: #1D1D1B;
         user-select: none;
-
+        .container{
+          padding-inline: 0px;
+          .main-row{
+            padding-top: 80px;
+            width: 82%;
+            margin: auto;
+            display: flex;
+            flex-direction: row;
+            .logo-col{
+              width: fit-content;
+              .logo{
+                background-image:  url("#{$imagesPath}/logo.png");
+                background-repeat: no-repeat;
+                background-size: 100%;
+                width: 154px;
+                height: 85px;
+              }
+            }
+            .pages-col{
+              width: fit-content;
+            }
+            .locat-col{
+              width: fit-content;
+            }
+            .media-col{
+              width: fit-content;
+            }
+            .faq-col{
+              width: fit-content;
+            }
+          }
+          .right-row{
+            color: #fff;
+            text-align: center;
+            font-family: Museo300normal;
+            padding-bottom: 30px;
+            border-top: 2px #676769  solid;
+            padding-block: 19px;
+            .pw{
+              text-align: right;
+              a{
+                text-decoration: none;
+                color: white;
+              }
+            }
+            .mm{
+              text-align: left;
+            }
+          }
+        }
         .rights {
+          color: white;
             position: relative;
             height: 50px;
             line-height: 50px;
@@ -242,7 +444,11 @@
             }
         }
 
+        .copy{
+          color: white;
+        }
         .power {
+          color: white;
             position: relative;
             height: 50px;
             line-height: 50px;
@@ -256,7 +462,7 @@
                 text-decoration: none;
                 font-weight: bold;
                 transition: all 0.25s ease;
-                color: $black;
+                color: white;
 
                 &:hover {
                     color: $primary;
