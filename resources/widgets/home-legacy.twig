@@ -1,8 +1,11 @@
+{% contents type="home" limit=1 sort="position" %}
+{% for content in contents %}
 <div class="home-legacy">
   <h1 class="legacy-h1">
-    Our Legacy 
+    {{content.local.legacyh1}}
   </h1>
-
+{% endfor %}
+{% endcontents %}
   <div class="history">
 
     <div class="line-special row">
@@ -14,15 +17,6 @@
         <div class="histor-line">
           2005
         </div>
-        {# <div class="hist-line">
-          <div class="shap-wrap">
-           <div class="hist-shape">
-              <div class="sub-shape-wrap">
-                <div class="hist-subshape">2005</div>
-              </div>
-           </div>
-          </div>
-        </div> #}
       </div>
 
       <div class="space2 col-md-5">
@@ -42,15 +36,6 @@
         <div class="histor-line">
           2012
         </div>
-        {# <div class="hist-line">
-          <div class="shap-wrap">
-           <div class="hist-shape">2012
-              {# <div class="sub-shape-wrap">
-                <div class="hist-subshape"></div>
-              </div> 
-           </div>
-          </div>
-        </div> #}
       </div>
 
       <div class="space2 col-md-5">
@@ -66,15 +51,6 @@
          <div class="histor-line">
           2016
         </div>
-        {# <div class="hist-line">
-          <div class="shap-wrap">
-           <div class="hist-shape">
-              <div class="sub-shape-wrap">
-                <div class="hist-subshape">2016</div>
-              </div>
-           </div>
-          </div>
-        </div> #}
       </div>
 
       <div class="space2 col-md-5">
@@ -92,15 +68,6 @@
         <div class="histor-line">
           2019
         </div>
-        {# <div class="hist-line">
-          <div class="shap-wrap">
-           <div class="hist-shape">2012
-              {# <div class="sub-shape-wrap">
-                <div class="hist-subshape"></div>
-              </div> 
-           </div>
-          </div>
-        </div> #}
       </div>
 
       <div class="space2 col-md-5">
@@ -116,15 +83,6 @@
          <div class="histor-line">
           2024
         </div>
-        {# <div class="hist-line">
-          <div class="shap-wrap">
-           <div class="hist-shape">
-              <div class="sub-shape-wrap">
-                <div class="hist-subshape">2016</div>
-              </div>
-           </div>
-          </div>
-        </div> #}
       </div>
 
       <div class="space2 col-md-5">
@@ -137,10 +95,14 @@
   <img class="img-hist-1" src="{{ 'images/triangles.png' | alias }}"/>
   <img class="img-hist-2" src="{{ 'images/triangles.png' | alias }}"/>
 </div>
-
 <div class="home-privacy">
- <h1 class='priv-h1'>Our Commitment To Security And Privacy</h1>
-
+{% contents type="home" limit=1 sort="position" %}
+{% for content in contents %}  
+ <h1 class='priv-h1'>
+   {{content.local.securh1}}
+ </h1>
+{% endfor %}
+{% endcontents %}
  <div class="priv-1 row">
    <div class="priv-img col-4" 
         style="background-image: url('{{ 'images/home-priv-1.png' | alias }}');">
@@ -180,11 +142,18 @@
 </div>
 
 <div class="home-faq">
-
- <h1 class="faq-h1"> Frequently asked questions </h1>
- <p class="faq-sub-h1">Find answers to commonly raised concerns about using 
-    <span class="mme-faq">MME</span>
+{% contents type="home" limit=1 sort="position" %}
+{% for content in contents %}  
+ <h1 class="faq-h1">
+   {{content.local.faqh}}
+ </h1>
+ <p class="faq-sub-h1">
+   {{content.local.faqp | styletext}}
+ {# Find answers to commonly raised concerns about using 
+    <span class="mme-faq">MME</span> #}
  </p>
+{% endfor %}
+{% endcontents %}
  <div class="faq-quest">
   <button class="quest">
     <p class="quest-1">What documents are needed to Send or Receive money?</p>
@@ -247,7 +216,6 @@
   <img class="img-faq-2" src="{{ 'images/triangles.png' | alias }}"/>
 </div>
 
-<div class=" "></div>
 <script>
   document.addEventListener('DOMContentLoaded', function() {
     const quests = document.querySelectorAll('.quest');

@@ -1,8 +1,12 @@
+{% contents type="home" limit=1 sort="position" %}
+{% for content in contents %}
 <div class="home-serv"  style="background-image: url('{{ 'images/yellowframe.png' | alias }}');">
-  <h1 class="serv-h1"> Our Services </h1> 
-  <p class="serv-p"> MME Wallet goes beyond traditional money transfer services,
-   offering a comprehensive suite of features tailored to your financial needs.
+  <h1 class="serv-h1"> {{content.local.servh}} </h1> 
+  <p class="serv-p">
+    {{content.local.servp}}
   </p>
+{% endfor %}
+{% endcontents %}
   <div class="serv-slider row">
      <div class="dots-col col-7">
 

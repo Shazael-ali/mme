@@ -39,8 +39,8 @@ import Login from "@/components/Login.vue";
         display: block;
         height: 200px;
         width: 100%;
-        background: url("#{$imagesPath}/logo.svg") no-repeat center;
-        background-size: auto 100%;
+        background: url("#{$imagesPath}/logo.png") no-repeat center;
+        background-size: contain;
       }
     }
   }

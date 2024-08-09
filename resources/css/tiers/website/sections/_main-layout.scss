@@ -98,11 +98,11 @@
                  .logo {
                     position: relative;
                     display: block;
-                    height: 58px;
-                    width: 142px;
+                    height: 3.8vw;
+                    width: 9vw;
                     background: url("#{$imagesPath}/logo.png") no-repeat left center;
                     background-size: 100% 100%;
-                    margin-left: 17px;
+                    margin-left: 0.1vw;
                  }
                 }
 
@@ -155,62 +155,102 @@
                     }
                 }
  
-                .col-lang{
-                  
+                .col-lang{               
                     display: flex;
-                    flex-direction: column;
                     justify-content: end;
                     height: 100%;
                     padding-bottom: 35px;
                     text-align: right;
-                    .row-lang{
-                        padding-right: 92px;
+                    
+                      padding-right: 4vw;
+                    
                     a{
                         background-color: #ffd500;
                         color: #000;
                         text-decoration: none;
                         font-size: 13px;
                         text-align: center;
-                        width: 96px;
+                        width: 100px;
                         height: 35px;
                         border-radius: 4px;
                         padding-block: 8px;
-                        font-family: "Noto Sans", sans-serif;
+                        font-family: Museo500normal;
                         font-optical-sizing: auto;
                         font-weight: 500;
                         font-style: normal;
                         font-variation-settings:
                           "wdth" 100;
                         padding-inline: 15px;
+                        margin-top: auto;
                     }
                     .lang-select{
-                        background-color: transparent;
-                        border: 0px ;
+                      margin-top: auto;
+                      position: relative;
+                       .selected-lang{
                         color: white;
-                        -webkit-appearance: none;
-                        -moz-appearance: none;
-                        appearance: none;
+                        background: transparent; 
+                        border: 0px;
+                        width:49px;
+                        height: 35px;
+                        margin-left: 13px;
+                        text-align: right;    
+                        align-items: center;
+                        display: flex;
+                        justify-content: end;
                         background: url("#{$imagesPath}/Frame.svg") no-repeat left center;
-                        width: 41px;
-                        text-align: right;
-                        margin-left: 12px;
-                        font-size: 13.5px;
-                        background-size: auto 83%;
-                        option{
-                            width: 41px;
-                            color: white;
-                            background-color: transparent;
-                            background: url("#{$imagesPath}/Frame.svg") no-repeat left center;
-                            text-align: right;
-                            // .svg-lang{
-                            //     width: 4px;
-                            //     height: 4px;
-                            //     background: url("#{$imagesPath}/Frame.svg") no-repeat center center;
-                            //     background-size: cover;
-                            // }clip-path: polygon(1% 84%, 1% 0%, 99% 0%, 100% 80%, 66% 93%, 23% 75%);
+                        font-size: 12px;
+                        background-size: auto 50%;
+                        background-position-x: 24%;
+                       }
+                       .dropdown{
+                        position: absolute;
+                        top: 100%;
+                        height: 0px;
+                        overflow: hidden;
+                        display: flex;
+                        flex-direction: column;
+                        right: 0px;
+                        button{
+                          background: url("#{$imagesPath}/Frame.svg") no-repeat left center;
+                          font-size: 12px;
+                          background-size: auto 64%;
+                          background-position-x: 12%;
+                          display: flex;
+                          justify-content: end;
+                          color: #fff;
+                          border: 0px;
+                          width: 47px;
+                          height: 35px;
+                          align-items: center;
                         }
+                       }
+                        // background-color: transparent;
+                        // border: 0px ;
+                        // color: white;
+                        // -webkit-appearance: none;
+                        // -moz-appearance: none;
+                        // appearance: none;
+                        // background: url("#{$imagesPath}/Frame.svg") no-repeat left center;
+                        // width: 41px;
+                        // text-align: right;
+                        // margin-left: 12px;
+                        // font-size: 13.5px;
+                        // background-size: auto 83%;
+                        // option{
+                        //     width: 41px;
+                        //     color: white;
+                        //     background-color: transparent !important;
+                        //     background: url("#{$imagesPath}/Frame.svg") no-repeat left center;
+                        //     text-align: right;
+                        //     // .svg-lang{
+                        //     //     width: 4px;
+                        //     //     height: 4px;
+                        //     //     background: url("#{$imagesPath}/Frame.svg") no-repeat center center;
+                        //     //     background-size: cover;
+                        //     // }clip-path: polygon(1% 84%, 1% 0%, 99% 0%, 100% 80%, 66% 93%, 23% 75%);
+                        // }
                     }
-                  }
+                  
                 }
             }
         }
@@ -249,11 +289,11 @@
                .logo {
                   position: relative;
                   display: block;
-                  height: 58px;
-                  width: 142px;
+                  height: 3.8vw;
+                  width: 9vw;
                   background: url("#{$imagesPath}/logo.png") no-repeat left center;
                   background-size: 100% 100%;
-                  margin-left: 17px;
+                  margin-left: 2vw;
                }
               }
     
@@ -320,7 +360,7 @@
                       background-color: #ffd500;
                       color: #000;
                       text-decoration: none;
-                      font-size: 13px;
+                      font-size: 0.8vw;
                       text-align: center;
                       width: 96px;
                       height: 35px;
@@ -376,43 +416,118 @@
         background: #1D1D1B;
         user-select: none;
         .container{
+          width: 69vw;
+          max-width: 1150px;
           padding-inline: 0px;
           .main-row{
             padding-top: 80px;
-            width: 82%;
             margin: auto;
             display: flex;
-            flex-direction: row;
+            height: 275px;
+            justify-content: flex-start;
             .logo-col{
               width: fit-content;
+              padding-inline: 0px;
+              padding-bottom: 55px;
+              height: 100%;
               .logo{
                 background-image:  url("#{$imagesPath}/logo.png");
                 background-repeat: no-repeat;
                 background-size: 100%;
-                width: 154px;
-                height: 85px;
+                width: 145px;
+                height: 64px;
+              }
+              .phone{
+                color: white;
+                font-size: 13px;
+                margin-top: 29px;
+              }
+              .email{
+                color: white;
+                font-size: 13px;
+                margin-top: 16px;
               }
             }
             .pages-col{
               width: fit-content;
+              height: 100%;
+              padding-inline: 124px;
+              .col-h{
+                color: white;
+                font-size: 20px;
+                font-weight: 500;
+                margin-bottom: 20px;
+              }
+              .page{
+                color: white;
+                font-size: 13px;
+                margin-top: 15px;
+              }
             }
             .locat-col{
-              width: fit-content;
+              width: 218px;
+              height: 100%;
+              padding-left: 0px;
+              .col-h{
+                color: white;
+                font-size: 20px;
+                font-weight: 500;
+                margin-bottom: 22px;
+                font-family: Museo500normal;
+              }
+              .loca{
+                color: white;
+                font-size: 13px;
+                display: flex;
+                .map-iconc{
+                  padding: 0px;
+                  gap: 0 ;
+                  margin-right: 6px;
+                }
+                font-family: Museo300normal;
+              }
             }
             .media-col{
               width: fit-content;
+              height: 100%;
+              .col-h{
+                color: white;
+                font-size: 20px;
+                font-weight: 500;
+                margin-bottom: 22px;
+                font-family: Museo500normal;
+              }
+              .row-media{
+                display: flex;
+                gap: 19px;
+                .media-icon{
+
+                }
+              }
             }
             .faq-col{
               width: fit-content;
+              height: 100%;
+              .col-h{
+                color: white;
+                font-size: 20px;
+                font-weight: 500;
+                margin-bottom: 22px;
+                font-family: Museo500normal;
+              }
             }
+          }
+          .white-line{
+            background-color: #676769;
+            height: 2px;
+            width: 100%;
           }
           .right-row{
             color: #fff;
             text-align: center;
             font-family: Museo300normal;
-            padding-bottom: 30px;
-            border-top: 2px #676769  solid;
             padding-block: 19px;
+            padding-bottom: 30px;
             .pw{
               text-align: right;
               a{

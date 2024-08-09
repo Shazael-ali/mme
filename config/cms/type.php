@@ -2,16 +2,20 @@
 
 return [
     [
-        'name' => 'real-estate',
-        'label' => 'Real Estate',
+        'name' => 'home',
+        'label' => 'Home Page',
     ],
     [
-        'name' => 'news',
-        'label' => 'News',
+        'name' => 'home-legacy',
+        'label' => 'Home Legacy',
     ],
     [
-        'name' => 'events',
-        'label' => 'Events',
+        'name' => 'home-security',
+        'label' => 'Home Security',
+    ],
+    [
+        'name' => 'faq',
+        'label' => 'FAQs',
     ],
     [
         'name' => 'services',

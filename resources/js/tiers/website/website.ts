@@ -15,7 +15,7 @@ import "@/native";
 
 	function main()
 	{
-
+		//second navabr handling part start here
 		const nav1 = document.getElementById('nav1');
 		const nav2 = document.getElementById('nav2');
 		const section1 = document.getElementById('section1');
@@ -28,18 +28,18 @@ import "@/native";
 		
 		observer.observe(section1);
 		observer.observe(section2);
-		console.log('3am ysh8l code');
+		
 		function handleIntersection(entry) {
-			console.log('3am ysh8l function');
+	
 			if (entry.target.id === 'section1') {
-				console.log('3am ysh8l 2wal if ');
+			
 			  if (entry.isIntersecting) {
 				nav2.style.transform = 'translateY(-2000px)';
 			  } else {
 				nav2.style.transform = 'translateY(0)';
 			  }
 			} else if (entry.target.id === 'section2') {
-				console.log('3am ysh8l 2wal else ');
+		
 			  if (entry.isIntersecting) {
 				nav2.style.transform = 'translateY(0)';
 			  } else {
@@ -47,6 +47,7 @@ import "@/native";
 			  }
 			}
 		}
+		//and end here
 	}
 
 	document.addEventListener("readystatechange", async (event: any) => {

@@ -25,5 +25,5 @@ TwigFilter::assign(\app\twig\filters\Nl2Br::class);
 TwigFilter::assign(\app\twig\filters\Language::class);
 TwigFilter::assign(\app\twig\filters\Cookies::class);
 TwigFilter::assign(\app\twig\filters\At::class);
-
+TwigFilter::assign(\app\twig\filters\TextStyling::class);
 return TwigFilter::filters();

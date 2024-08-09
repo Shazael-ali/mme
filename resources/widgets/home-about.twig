@@ -1,17 +1,13 @@
+{% contents type="home" limit=1 sort="position" %}
+{% for content in contents %}
 <div class="homeabout-cont" id="section2">
    <div class="homeabout-row row">
       <div class="homeabout-desc col-6">
         <h1 class="desc-h1">
-            MME is the proud ambassador <br> of MoneyGram in Lebanon
+          {{content.local.abouth1 | styletext}}
         </h1>
         <p class="desc-p">
-           We specialize in facilitating seamless money transfers 
-           between Lebanon and the world. Whether sending funds abroad or receiving 
-           from loved ones overseas, MME ensures your transactions are secure,
-           efficient, and hassle-free. Explore our user-friendly platform designed
-           to meet your diverse financial needs with ease. Join thousands of 
-           satisfied customers who rely on MME for their global money transfer
-           solutions.
+          {{content.local.excerpt}}
         </p>
         <button class="desc-btn">More About Us </button>
       </div>
@@ -20,8 +16,9 @@
          </div>
          <div class="pic-card2" style="background-image: url('{{ 'images/1.jpg' | alias }}');">
          </div>
-         <h1 class="h1-card2">Who We Are ? <br> Know Us More</h1>
+         <h1 class="h1-card2">{{content.local.abouth2 | styletext}}</h1>
       </div>
    </div>
 </div>
-<div class=" "></div>
+{% endfor %}
+{% endcontents %}
