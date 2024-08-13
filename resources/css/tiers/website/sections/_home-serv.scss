@@ -1,9 +1,25 @@
 .home-serv{
-    background-repeat: no-repeat;
-    background-size: 78%;
-    background-position-x: 212%;
-    background-position-y: 9vw;
+    // background-repeat: no-repeat;
+    // background-size: 78%;
+    // background-position-x: 212%;
+    // background-position-y: 9vw;
+    position: relative;
+    .yellow-img{
+        @media (max-width: 767px) {
+            display: none;
+           }
+        position: absolute;
+        right: 0;
+        top: 7vw;
+        height: 45vw;
+        width: 86vw;
+        z-index: -1;
+        right: -32vw;
+    }
     .serv-h1{
+        @media (max-width: 767px) {
+            font-size: 5.7vw;
+        }
         text-align: center;
         font-weight: 700;
         font-size: 1.7vw;
@@ -12,6 +28,10 @@
         letter-spacing: 0.5px;
     }
     .serv-p{
+        @media (max-width: 767px) {
+           width: 82vw;
+           margin-top: 8vw;
+        }
         width: 58%;
         text-align: center;
         margin: auto;
@@ -24,6 +44,9 @@
         .dots-col{
             padding-top: 5vw;
             .serv-dots{
+                @media (max-width: 767px) {
+                    width: 100%;
+                   }
                 width: 76%;
                 margin-bottom: 3vw;
                 border: 0px;
@@ -32,6 +55,9 @@
                 padding-inline: 0px;
                 position: relative;
                 .yellow-line{
+                    @media (max-width: 767px) {
+                      display: none;
+                     }
                     background-color: #ffd500;
                     width: 3.2px;
                     // height: 142px;
@@ -70,16 +96,33 @@
             }
         }
         .window-col{
+            @media (max-width: 767px) {
+                display: none;
+               }
             padding-top: 9vw;
+            padding-left: 4vw;
             .window-serv{
                 background-size: cover;
-                width: 37vw;
+                width: 36vw;
                 height: 23vw;
                 border-radius: 30px;
             }
         }
     }
     .serv-btn{
+        @media (max-width: 767px) {
+            display: flex;
+            text-align: center;
+            margin: auto;
+            margin-top: 5vw;
+            width: 32vw;
+            height: 9vw;
+            justify-content: center;
+            align-items: center;
+            margin: auto;
+            font-size: 2.5vw;
+            margin-top: 6vw;
+           }
         background-color: #ffd500;
         color: #000;
         border-radius: 4px;
@@ -90,5 +133,28 @@
         margin-top: 2vw;
         font-family: Museo300normal;
         font-size: 1vw;
+    }
+}
+[lang="ar"] {
+    .yellow-img{
+        transform: rotateY(180deg);
+        right: unset;
+        left: -35vw;
+        top: -3vw;
+    }
+    .window-col{
+        padding-right: 4vw;
+        padding-left: unset;
+    }
+    .serv-dots{
+        text-align: right !important;
+    }
+    .yellow-line{
+        left: 0 !important;
+        right: -1.2vw;
+    }
+    .serv-btn{
+        margin-right: 6vw ;
+        margin-left: 0 !important;
     }
 }

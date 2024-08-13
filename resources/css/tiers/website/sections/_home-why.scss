@@ -5,6 +5,10 @@
     background-size: 21% auto;
     background-position-y: -87%;
     .why-h1{
+        @media (max-width: 767px) {
+           font-size: 5.6vw;
+           margin-bottom: 6.3vw;
+        }
         text-align: center;
         font-weight: 700;
         font-size: 1.6vw;
@@ -13,20 +17,25 @@
         letter-spacing: 0.5px;
     }
     .why-p{
+        @media (max-width: 767px) {
+            width: 79%;
+            margin-bottom:9vw;
+        }
         width: 67%;
         text-align: center;
         margin: auto;
     }
     .why-row{
+        @media (max-width: 767px) {
+            margin-bottom: 22vw;
+        }
         margin-top: 4vw;
         padding-inline: 6vw;
         margin-bottom: 12vw;
-        
         .why-col{
             display: flex;
             flex-direction: column;
             padding: 7px;
-
             .why-card{
                 box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
                 border-radius: 10px; 
@@ -40,6 +49,9 @@
                 margin: auto;
               }
               .col-h{
+                @media (max-width: 767px) {
+                    font-size: 6.8vw;
+                }
                  text-align: center;
                  margin-top: 1vw;
                  color: #ffd500;

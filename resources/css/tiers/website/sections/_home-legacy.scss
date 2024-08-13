@@ -4,16 +4,84 @@
     position: relative;
     padding-bottom: 17vw;
     .legacy-h1{
+        @media (max-width: 767px) {
+            font-size: 7vw;
+            margin-bottom: 11vw;
+        }
         text-align: center;
         font-weight: 700;
         font-size: 2.2vw;
         font-family: Museo700normal;
     }
     .history{
+        @media (max-width: 767px) {
+            
+        }
         margin-top: 4vw;
         max-width: 1150px;
         margin: auto; 
+        .row1-phone{
+            @media (max-width: 767px) {
+                display: flex;
+                height: 31vw;
+                padding-inline: 9vw;
+            }
+            display: none;
+            .pic-col{
+                background-image: url("#{$imagesPath}/white-pure.png");
+                background-repeat: no-repeat;
+                background-size: contain;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                background-position-x: center;
+                padding-right: 0px;
+                color: #ffd500;
+                font-family: Museo900normal;  
+                padding-right: 1.5vw; 
+            }
+            .desc-col{
+                display: flex;
+                align-items: center;
+                font-size: 3vw;
+                padding-right: 4vw;
+                font-family: Museo500normal;  
+            }
+        }
+        .row2-phone{
+            
+                @media (max-width: 767px) {
+                    display: flex;
+                    height: 31vw;
+                    padding-inline: 9vw;
+                }
+                display: none;
+                .pic-col{
+                    background-image: url("#{$imagesPath}/white-pure.png");
+                    background-repeat: no-repeat;
+                    background-size: contain;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    background-position-x: center;
+                    padding-right: 0px;
+                    color: #ffd500;
+                    font-family: Museo900normal;   
+                    padding-left: 1.5vw;
+                }
+                .desc-col{
+                    display: flex;
+                    align-items: center;
+                    font-size: 3vw;
+                    padding-left: 4vw;
+                    font-family: Museo500normal;  
+                }
+          
+        }
         .line-special{
+            @media (max-width: 767px) {
+                display: none;
+            }
             .space1{
                 height: 30px;
                 font-family: Museo500normal; 
@@ -93,6 +161,9 @@
             }
         }
         .line-1{
+            @media (max-width: 767px) {
+                display: none;
+            }
             .space1{
                 font-weight: 500;
                 font-size: 1.2rem;
@@ -100,7 +171,7 @@
                 flex-direction: column;
                 justify-content: end;
                 font-family: Museo500normal;
-                padding-bottom: 24px;
+                padding-bottom: 56px;
                 padding-left: 0px;
             }
             .history-line{
@@ -179,6 +250,9 @@
             }
         }
         .line-2{
+            @media (max-width: 767px) {
+                display: none;
+            }
             .space1{
                 font-weight: 500;
                 font-size: 1.2rem;
@@ -280,6 +354,10 @@
 .home-privacy{
     position: relative;
     .priv-h1{
+        @media (max-width: 767px) {
+            font-size: 5vw;
+            padding-inline: 7vw;
+        }
         text-align: center;
         font-weight: 700;
         font-size: 2.2vw;
@@ -288,16 +366,26 @@
     }
 
     .priv-1{
+        @media (max-width: 767px) {
+            width:86%;
+        }
         width: 55%;
         margin: auto;
         margin-bottom: 14vw;
         .priv-img{
+            @media (max-width: 767px) {
+                background-size: contain;
+                height: 22vw;
+            }
             background-repeat: no-repeat;
             height: 15vw;
             background-size: 77%;
             background-position-x: center;
         }
         .priv-text{
+            @media (max-width: 767px) {
+                font-size: 3vw;
+            }
             font-weight: 500;
             font-size: 1.3vw;
             margin-block: auto;
@@ -305,16 +393,26 @@
         }
     }
     .priv-2{
+        @media (max-width: 767px) {
+            width:86%;
+        }
         width: 55%;
         margin: auto;
         margin-bottom: 14vw;
         .priv-img{
+            @media (max-width: 767px) {
+                background-size: contain;
+                height: 22vw;
+            }
             background-repeat: no-repeat;
             height: 15vw;
             background-size: 77%;
             background-position-x: center;
         }
         .priv-text{
+            @media (max-width: 767px) {
+                font-size: 3vw;
+            }
             font-weight: 500;
             font-size: 1.3vw;
             margin-block: auto;
@@ -341,6 +439,9 @@
     position: relative;
     margin-bottom: 12vw;
   .faq-h1{
+    @media (max-width: 767px) {
+        font-size: 5vw;
+    }
     text-align: center;
     font-weight: 700;
     font-size: 1.6em;
@@ -348,6 +449,11 @@
     font-family: Museo700normal;
   }
   .faq-sub-h1{
+    @media (max-width: 767px) {
+        padding-inline: 8vw;
+        margin-top: 4vw;
+        margin-bottom: 7vw;
+    }
     text-align: center;
     font-weight: 400;
     margin-bottom: 3.7vw;
@@ -358,6 +464,9 @@
     }
   }
   .faq-quest{
+    @media (max-width: 767px) {
+        width: 90vw;
+    }
     width: 48vw;
     max-width: 742px;
     margin: auto;
@@ -385,6 +494,10 @@
             } 
         }
         .quest-1{
+            @media (max-width: 767px) {
+            font-size: 3vw;  
+            text-align: left;
+            }
             font-size: 1.2em;
             font-weight: 500;
         }
@@ -394,9 +507,18 @@
             justify-content: center;
             align-items: top;
             transition: transform 0.1s ease-in-out;
+            svg{
+                @media (max-width: 767px) {
+                  width: 24px;
+                  height: 24px;
+                }
+            }
         }
     }
     .answer{
+        @media (max-width: 767px) {
+            font-size: 3vw;  
+        }
         font-size: 1em;
         height: 0px;
         transition: height 0.5s ease-in-out;
@@ -421,3 +543,8 @@
     width: 22vw;
 }
 } 
+[lang="ar"] {
+    .quest-icon{
+        transform: rotate(180deg);
+    }
+}

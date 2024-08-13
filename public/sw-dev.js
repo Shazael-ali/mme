@@ -97,7 +97,7 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "revision": "cb55caeae3dab0f32627283a8d801e35"
   }, {
     "url": "images/Banner.jpg",
-    "revision": "f47f560b27a42819ececdf80ab4c3e0e"
+    "revision": "3ce41af29ebbd8c68473fa314fcc6d21"
   }, {
     "url": "images/email.svg",
     "revision": "c4309055706a78f42ed840d0888caa60"
@@ -111,13 +111,13 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "url": "images/history-specialline.png",
     "revision": "ff9605b5533be181e58c3fcd178ca352"
   }, {
-    "url": "images/home-priv-1.png",
+    "url": "images/home-priv-1.jpg",
     "revision": "3415eb95c781eb3f78ea5a10a027f074"
   }, {
-    "url": "images/home-priv-2.png",
+    "url": "images/home-priv-2.jpg",
     "revision": "aacfb328a367e747df18e1c935e619bd"
   }, {
-    "url": "images/home-priv-3.png",
+    "url": "images/home-priv-3.jpg",
     "revision": "c7c254401be457385b43113b3f652362"
   }, {
     "url": "images/Instagram.svg",
@@ -127,7 +127,7 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "revision": "966d9cc7b1bae6746af6c414ad0731f9"
   }, {
     "url": "images/logo.png",
-    "revision": "d55dccde0367d424fdbfd75a0875fe56"
+    "revision": "b5c36c06932c6b9a8b41e8b97c0666e6"
   }, {
     "url": "images/logo.svg",
     "revision": "99ce866012792169de7317a2385e2c62"
@@ -143,6 +143,9 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
   }, {
     "url": "images/triangles.png",
     "revision": "60add081daf64f4b91a37fdee12838df"
+  }, {
+    "url": "images/white-pure.png",
+    "revision": "d0a8f3d11ee23c76814bc2f7884be987"
   }, {
     "url": "images/white-shape.png",
     "revision": "ab94f1dbed4219db3ef71f8aac617862"

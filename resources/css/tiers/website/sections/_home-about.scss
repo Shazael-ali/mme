@@ -1,34 +1,66 @@
 .homeabout-cont{
+    @media (max-width: 767px) {
+        min-height: 102vw;
+    }
     position: relative;
     height: 37vw;
     min-height: 580px;
     padding-inline: 7vw;
     .homeabout-row{
+        @media (max-width: 767px) {
+           width: 91vw;
+        }
         position: absolute;
         top: -7vw;
         .homeabout-desc{
+            @media (max-width: 767px) {
+                padding: 0px;
+                margin-top: 8vw;
+            }
             .desc-h1{
+                @media (max-width: 767px) {
+                  text-align: center;
+                  font-size: 5vw;
+                  margin-bottom: 5vw;
+                }
                 font-size: 1.9vw;
                 font-weight: bolder;
                 margin-bottom: 1.8vw;
                 font-family: Museo500normal;
             }
             .desc-p{
+                @media (max-width: 767px) {
+                  padding-right: 0px;
+                  text-align: center;
+                }
                 margin-bottom: 5.9vw;
                 padding-right: 11vw;
                 line-height: 27px;
             }
             .desc-btn{
+                @media (max-width: 767px) {
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    margin: auto;
+                    width: 36vw;
+                    height: 9vw;
+                    font-size: 3vw;
+                }
                 background-color: #FFD500;
                 border: 0px;
                 width: 13vw;
                 height: 3vw;
                 border-radius: 5px;
                 font-family: Museo300normal;
+                
                 font-size: 1vw;
             }
         }
         .homeabout-pic{
+            @media (max-width: 767px) {
+                display: none;
+            }
             position: relative;
             .pic-card1{
                 background-color: #ffd500;
@@ -50,7 +82,7 @@
                 transform: rotate(6deg);
                 transform-origin: bottom right;
                 top: -5vw;
-                right: 15vw;
+                left: 0vw;
             }
             .h1-card2{
                 position: absolute;
@@ -62,5 +94,21 @@
                 font-family: Museo500normal;        
             }
         }
+    }
+}
+[lang="ar"] {
+    .pic-card1{
+        left: 12vw !important;
+    }
+    .pic-card2{
+        left: 11vw !important;
+    }
+    .h1-card2{
+        left: unset;
+        right: 6vw; 
+    }
+    .desc-p{
+        padding-right: 0 !important ;
+        padding-left: 11vw ;
     }
 }

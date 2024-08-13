@@ -47,7 +47,15 @@ import "@/native";
 			  }
 			}
 		}
-		//and end here
+		//and end here it end
+		document.addEventListener("DOMContentLoaded",function(){
+			const close = document.querySelector('.close-icon');
+			const overlay = document.querySelector('overlay');
+			const open = document.querySelector('icon-menu');
+			open.addEventListener('click',function(){
+				overlay.classList.add('active');
+			})
+		})
 	}
 
 	document.addEventListener("readystatechange", async (event: any) => {

@@ -1,15 +1,15 @@
 {% contents type="home" limit=1 sort="position" %}
 {% for content in contents %}
-<div class="homeabout-cont" id="section2">
+<div class="homeabout-cont" id="section2"  lang="{{ language() }}">
    <div class="homeabout-row row">
-      <div class="homeabout-desc col-6">
+      <div class="homeabout-desc col-lg-6 col-12">
         <h1 class="desc-h1">
           {{content.local.abouth1 | styletext}}
         </h1>
         <p class="desc-p">
           {{content.local.excerpt}}
         </p>
-        <button class="desc-btn">More About Us </button>
+        <button class="desc-btn">{{"More About Us" | t}}</button>
       </div>
       <div class="homeabout-pic col-6">
          <div class="pic-card1">
