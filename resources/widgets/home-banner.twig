@@ -79,7 +79,7 @@
 
 <script>
 
-   document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function() {
     const dots = document.querySelectorAll('.dots button');
     const heroSection = document.querySelector('.homebanner');
     let currentIndex = 0;
@@ -90,17 +90,23 @@
         '{{content.banner2.url}}',
         '{{content.banner3.url}}'
     ];
+    const phoneImages = [
+        '{{content.bannerphone1.url}}',
+        '{{content.bannerphone2.url}}',
+        '{{content.bannerphone3.url}}'
+    ];
     let intervalId;
+    let isPhoneScreen = window.matchMedia('(max-width: 767px)').matches; 
 
-    function changeBackground(index) {
-        heroSection.style.backgroundImage = `url(${images[index]})`;
+    function changeBackground(index, usePhoneImages) {
+        heroSection.style.backgroundImage = `url(${usePhoneImages ? phoneImages[index] : images[index]})`;
         dots.forEach(dot => dot.classList.remove('active'));
         dots[index].classList.add('active');
     }
 
     function nextSlide() {
-        currentIndex = (currentIndex + 1) % images.length;
-        changeBackground(currentIndex);
+        currentIndex = (currentIndex + 1) % (isPhoneScreen ? phoneImages.length : images.length);
+        changeBackground(currentIndex, isPhoneScreen);
     }
 
     function startInterval() {
@@ -113,7 +119,7 @@
     dots.forEach((dot, index) => {
         dot.addEventListener('click', function() {
             currentIndex = index;
-            changeBackground(currentIndex);
+            changeBackground(currentIndex, isPhoneScreen);
             clearInterval(intervalId);
             animationPaused = true;
 
@@ -123,8 +129,15 @@
             }, pauseTime);
         });
     });
-    changeBackground(0)
-   });
+
+    window.matchMedia('(max-width: 767px)').addEventListener('change', (event) => {
+        isPhoneScreen = event.matches;
+        currentIndex = 0; 
+        changeBackground(currentIndex, isPhoneScreen);
+    });
+
+    changeBackground(0, isPhoneScreen);
+});
 
 </script>
 

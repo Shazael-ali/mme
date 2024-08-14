@@ -18,13 +18,13 @@
 	{{ "Locations" | link("/default/content", {id: 'cms.contents.default.about'})}}
 	{{ "FAQ" | link("/default/content", {id: 'cms.contents.default.about'})}}
 	{{ "Contact Us" | link("/default/content", {id: 'cms.contents.default.about'})}}	
-	<button class="close-icon">FF</button>	
+	<button class="close-icon">&times;</button>	
   </div>	
 </div>
 <script>
 
 </script>
-<header class="header-wrapper">
+<header class="header-wrapper" lang="{{ language() }}">
 		<div class="container" id="nav1">
 			<div class="row">
 				<div class="col-5 col-md-2 col-logo">
@@ -45,9 +45,9 @@
 <div class="lang-select">
 {% if language() == "ar" %}
     <button class="selected-lang" 
-	style="justify-content:start ; 
-	margin-left:0px;
-	margin-right:13px ; ">
+	        style="justify-content:start ; 
+	               margin-left:0px;
+	               margin-right:13px ; ">
 	  {% if language() == "ar" %}
 	    ع
       {% else %}

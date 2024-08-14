@@ -22,14 +22,6 @@ return [
         'label' => 'Services',
     ],
     [
-        'name' => 'products',
-        'label' => 'Products',
-    ],
-    [
-        'name' => 'websites',
-        'label' => 'Websites',
-    ],
-    [
         'name' => 'default',
         'label' => 'Contents',
     ],

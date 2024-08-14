@@ -72,8 +72,6 @@
 .main-layout {
 
   .overlay{
-
-    background: white;
     position: fixed;
     top: 0;
     right: 0;
@@ -83,6 +81,7 @@
     z-index: 444;
     overflow: hidden;
     transition: width 0.6s ease-in-out;
+    background: linear-gradient(to bottom, white, white, #FFD500);
     .overlay-cont{
       position: relative;
       display: flex;
@@ -94,12 +93,16 @@
         text-decoration: none;
         font-size: 6.5vw;
         font-family: 'Museo500normal';
+        font-weight: bolder;
+        color: black;
       }
       .close-icon{
         position: absolute;
         top: 2vw;
         right: 6vw;
-        font-size: 10vw;
+        font-size: 51px;
+        background: transparent;
+        border: 0;
       }
     }
     &.active{
@@ -274,7 +277,16 @@
                         display: flex;
                         flex-direction: column;
                         right: 0px;
+                        @media (max-width: 767px) {
+                          width: 67px;            
+                        }
                         button{
+                          @media (max-width: 767px) {
+                            font-size: 18px;
+                            background-size: auto 22px;
+                            width: 54px;
+                            margin-left: 6px;                
+                          }
                           background: url("#{$imagesPath}/Frame.svg") no-repeat left center;
                           font-size: 12px;
                           background-size: auto 17px;
@@ -490,7 +502,16 @@
                     display: flex;
                     flex-direction: column;
                     right: 0px;
+                    @media (max-width: 767px) {
+                      width: 67px;              
+                    }
                     button{
+                      @media (max-width: 767px) {
+                        font-size: 18px;
+                        background-size: auto 22px;    
+                        width: 54px;  
+                        margin-left: 6px;          
+                      }
                       background: url("#{$imagesPath}/Frame.svg") no-repeat left center;
                       font-size: 12px;
                       background-size: auto 17px;
@@ -760,4 +781,18 @@
             }
         }
     }
+}
+[lang="ar"] {
+  .dropdown2{
+    button{
+      background-position-x: 0px;
+    }
+  }
+  .dropdown{
+    button{
+      background-position-x: 0px !important;
+      width: 60px !important;
+      
+    }
+  }
 }
