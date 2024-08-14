@@ -6,83 +6,11 @@
 {{ use('app/widgets/HomeServ')}}
 {{ use('app/widgets/HomeLegacy')}}
 
-
+{{'secondnav' | vue}}
 {{home_banner_widget()}}
 {{home_about_widget()}}
 {{home_why_widget()}}
 {{home_serv_widget()}}
 {{home_legacy_widget()}}
 
-<script>
-const nav1 = document.getElementById('nav1');
-const nav2 = document.getElementById('nav2');
-const section1 = document.getElementById('section1');
-const section2 = document.getElementById('section2');
-
-const observer = new IntersectionObserver(handleIntersection, {
-  root: null,
-  threshold: 0.5,
-});
-
-observer.observe(section1);
-observer.observe(section2);
-
-function handleIntersection(entries) {
- 
-  entries.forEach((entry) => {
-    if (entry.target.id === 'section1') {
-      if (entry.isIntersecting) {
-        nav2.style.transform = 'translateY(-2000px)';
-		nav2.style.height="0px"; 
-      } else {
-        nav2.style.transform = 'translateY(0)';
-		nav2.style.height="95px"; 
-      }
-    } else if (entry.target.id === 'section2') {
-   
-      if (entry.isIntersecting) {
-		
-        nav2.style.transform = 'translateY(0)';
-		nav2.style.height="95px";
-      } else {
-		
-       
-      }
-    }
-  });
-}
-</script>
-
-{# <div class="container py-5">
-	{% content "cms.contents.default.about" %}
-	<div class="row">
-		<div class="col-md-5">
-			<web-icon path="mdiAccount" color="warning"></web-icon>
-			<p>{{ content.local.excerpt | nl2br }}</p>
-		</div>
-		<div
-			class="col-md-7">
-			<web-view blocks="{{ content.local.blocks | json }}"></web-view>
-		</div>
-	</div>
-	{% endcontent %} 
-    {% contents type="real-estate" sort="-position,local.title" limit="3" category="1" %}
-    {% for content in contents %}
-        <h2>{{ content.local.title | nl2br }}</h2> 
-		<web-image meta="{{ content.attrs.image | json }}" fancybox></web-image>
-		{% for image in content.attrs.gallery %}
-			<web-image meta="{{ image | json }}" fancybox="gallery"></web-image>
-		{% endfor %}
-        <web-view blocks="{{ content.local.blocks | json }}"></web-view>
-    {% endfor %}
-    {% endcontents %}
-	{% categories type="real-estate" sort="local.title" limit="100" %}
-		{% for category in categories %}
-			<h3>{{ category.local.title }}</h3>
-		{% endfor %}
-	{% endcategories %}
-	{% category 1 %} 
-		<h4>{{ category.id }} -.. {{ category.local.title }}</h4>
-	{% endcategory %} 
-</div>  #}
 

@@ -21,9 +21,7 @@
 	<button class="close-icon">&times;</button>	
   </div>	
 </div>
-<script>
 
-</script>
 <header class="header-wrapper" lang="{{ language() }}">
 		<div class="container" id="nav1">
 			<div class="row">
@@ -55,22 +53,12 @@
       {% endif %}
 	</button>
     <div class="dropdown" style="right:unset ; left:4px ; "> 
-	  {% if language() == "ar" %}
         <button href='' class="en" style="justify-content:start; ">En</button>
 		<button href='' class="ar" style="height: 0px ; 
 		                                  overflow:hidden ; 
 										  padding:0px;
 										  justify-content:start; ">
 										  ع</button>
-	  {% else %}
-	    <button href='' class="en"  style="height: 0px ; 
-		                                   overflow:hidden ; 
-										   padding:0px; 
-										   justify-content:start; ">
-										   En
-		</button>
-		<button href='' class="ar" style="justify-content:start; ">ع</button>
-	  {% endif %}
     </div>
 {% else %}
     <button class="selected-lang">
@@ -81,23 +69,16 @@
       {% endif %}
 	</button>
     <div class="dropdown"> 
-	  {% if language() == "ar" %}
-        <button href='' class="en">En</button>
-		<button href='' class="ar" style="height: 0px ; 
-		                                  overflow:hidden ; 
-										  padding:0px; ">
-										  ع</button>
-	  {% else %}
 	    <button href='' class="en"  style="height: 0px ; 
 		                                   overflow:hidden ; 
 										   padding:0px; ">
 										   En
 		</button>
-		<button href='' class="ar">ع</button>
-	  {% endif %}
+		<button href='' class="ar">ع</button>  
     </div>
 {% endif %}
 </div>
+{# {{"langselector" |}} #}
 <script>
 document.addEventListener("DOMContentLoaded", function() {
     const languageSelect = document.querySelector('.lang-select');
@@ -156,13 +137,10 @@ document.addEventListener("DOMContentLoaded", function() {
 			const close = document.querySelector('.close-icon');
 			const overlay = document.querySelector('.overlay');
 			const open = document.querySelector('.icon-menu');
-			console.log('3am ysh8le code');
 			open.addEventListener('click',function(){
-				console.log('3am yfot 3al open');
 				overlay.classList.add('active');
 			})
 			close.addEventListener('click',function(){
-				console.log('3am yfot 3al open');
 				overlay.classList.remove('active');
 			})
 		})
@@ -190,7 +168,6 @@ document.addEventListener("DOMContentLoaded", function() {
 						{{ "News" | link("/default/content", {id: 'cms.contents.default.about'})}}
 						{{ "Locations" | link("/default/content", {id: 'cms.contents.default.about'})}}
 						{{ "FAQ" | link("/default/content", {id: 'cms.contents.default.about'})}}
-						
 					</div>
 				</div>
 				{% if language() == "ar" %}
@@ -203,14 +180,14 @@ document.addEventListener("DOMContentLoaded", function() {
 <div class="lang-select2">
 {% if language() == "ar" %}
     <button class="selected-lang2" 
-	style="justify-content:start ; 
-	margin-left:0px;
-	margin-right:13px ; ">
-	  {% if language() == "ar" %}
-	    ع
-      {% else %}
-	   En
-      {% endif %}
+	        style="justify-content:start; 
+	               margin-left:0px;
+	               margin-right:13px;">
+	               {% if language() == "ar" %}
+	                 ع
+                   {% else %}
+	                 En
+                   {% endif %}
 	</button>
     <div class="dropdown2" style="right:unset ; left:4px ; "> 
 	  {% if language() == "ar" %}

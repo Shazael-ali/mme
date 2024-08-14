@@ -790,9 +790,11 @@
   }
   .dropdown{
     button{
-      background-position-x: 0px !important;
-      width: 60px !important;
-      
+      background-position-x: 3px !important;
+      @media (max-width: 767px) {
+        width: 60px !important;
+        background-position-x: 0px !important;
+      }
     }
   }
 }

@@ -85,6 +85,20 @@
     "isEntry": true,
     "src": "resources/js/tiers/website/startup/Content.ts"
   },
+  "resources/js/tiers/website/startup/Langselector.ts": {
+    "file": "apps/langselector.01628617.js",
+    "imports": [
+      "_app.221768bb.js",
+      "_m0361d74c90921ad7.22266193.js",
+      "_m3f30a9aba5a92860.71ba0ef2.js",
+      "_m05d145dba0ac72e9.348c396b.js",
+      "_m68705abf88c5baf4.36f088d8.js",
+      "_m502f33b25d7248f3.a3cdbce6.js",
+      "_m597d4b2d54932809.eaed0894.js"
+    ],
+    "isEntry": true,
+    "src": "resources/js/tiers/website/startup/Langselector.ts"
+  },
   "resources/js/tiers/website/startup/Navbar.ts": {
     "file": "apps/navbar.6813f901.js",
     "imports": [
@@ -100,8 +114,22 @@
     "isEntry": true,
     "src": "resources/js/tiers/website/startup/Navbar.ts"
   },
+  "resources/js/tiers/website/startup/Secondnav.ts": {
+    "file": "apps/secondnav.846813d7.js",
+    "imports": [
+      "_app.221768bb.js",
+      "_m0361d74c90921ad7.22266193.js",
+      "_m3f30a9aba5a92860.71ba0ef2.js",
+      "_m05d145dba0ac72e9.348c396b.js",
+      "_m68705abf88c5baf4.36f088d8.js",
+      "_m502f33b25d7248f3.a3cdbce6.js",
+      "_m597d4b2d54932809.eaed0894.js"
+    ],
+    "isEntry": true,
+    "src": "resources/js/tiers/website/startup/Secondnav.ts"
+  },
   "resources/js/tiers/website/website.ts": {
-    "file": "website.41bf237e.js",
+    "file": "website.21c2a314.js",
     "imports": [
       "_m502f33b25d7248f3.a3cdbce6.js",
       "_m4b0a411a2715d124.59c4217e.js",
