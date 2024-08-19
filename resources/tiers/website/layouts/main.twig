@@ -230,6 +230,7 @@
 			   {% content "cms.contents.default.contactus" %}
 				<div class="row-media">
 
+				 {% if content.insta  %}
 				  <a href={{content.insta}} class="media-icon">
 				    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <g clip-path="url(#clip0_178_2795)">
@@ -244,7 +245,9 @@
                       </defs>
                     </svg>
 				  </a>
+				  {% endif %}
 
+				  {% if content.facebook %}
 				  <a href={{content.facebook}} class="media-icon">
 				    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <g clip-path="url(#clip0_178_2800)">
@@ -257,7 +260,9 @@
                       </defs>
                     </svg>
 				  </a>
+				  {% endif %}
 
+				  {% if content.youtube %}
 				  <a href={{content.youtube}} class="media-icon">
 				    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <g clip-path="url(#clip0_178_2803)">
@@ -271,7 +276,9 @@
                       </defs>
                     </svg>
 				  </a>
+				  {% endif %}
 
+                  {% if content.tiktok %}
 				  <a href={{content.tiktok}} class="media-icon">
 				    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <g clip-path="url(#clip0_178_2791)">
@@ -284,7 +291,7 @@
                       </defs>
                     </svg>
 				  </a>
-
+				  {% endif %}
 				</div>
 			   {% endcontent %}
 
