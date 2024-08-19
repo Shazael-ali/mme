@@ -8,6 +8,7 @@
         @media (max-width: 767px) {
            font-size: 5.6vw;
            margin-bottom: 6.3vw;
+           
         }
         text-align: center;
         font-weight: 700;
@@ -51,6 +52,7 @@
               .col-h{
                 @media (max-width: 767px) {
                     font-size: 6.8vw;
+                    text-align: center !important;
                 }
                  text-align: center;
                  margin-top: 1vw;

@@ -793,7 +793,10 @@
     }
 }
 [lang="ar"] {
-
+  .overlay{
+    left: 0;
+    right: unset;
+  }
   .dropdown{
     button{
       background-position-x: 3px !important;
@@ -804,23 +807,29 @@
     }
   }
 
-  .col-h{
-    @media (max-width: 767px) {
-      text-align: left !important;
-    }
-  }
+  // .col-h{
+  //   @media (max-width: 767px) {
+  //     text-align: left !important;
+  //   }
+  // }
 
   .page{
     @media (max-width: 767px) {
       text-align: left;
-      margin-right: auto;
-      margin-left: 0;
+      margin-right: auto !important;
+      margin-left: 0 !important;
     }
   }
   .mm{
+    @media (max-width: 767px) {
+       text-align: center !important;
+    }
     text-align: right !important;
   }
   .pw{
+    @media (max-width: 767px) {
+       text-align: center !important;
+    }
     text-align: left !important;
   }
 }

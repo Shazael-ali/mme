@@ -109,4 +109,15 @@
             transform:unset;
         }
     }
+    .first-part{
+        @media (max-width: 767px) {
+           text-align: right !important;
+        }
+      
+    }
+    .second-part{
+        @media (max-width: 767px) {
+            text-align: right;
+         }
+    }
 }

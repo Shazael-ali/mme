@@ -9,4 +9,11 @@ return [
     //     ],
     // ],
     // 'Contents/<id:.+>' => '/default/content',
+    [
+        "route" => "/default/content",
+        "pattern" => "about",
+        "defaults" => [
+            "id" => "cms.contents.default.about",
+        ],
+    ],
 ];

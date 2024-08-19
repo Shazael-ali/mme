@@ -6,7 +6,7 @@ $setting = new ContentType();
 
 $setting->col1()->field("imgmain")->label("Service Main Image")->type("image");
 
-$setting->col1()->field("homeserv")->label("Appear in the Home")
+$setting->col1()->field("homeserv")->label("Display on the Home page")
 ->type("toggle")->prop("trueValue", "appear");
 
 
