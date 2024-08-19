@@ -1,0 +1,96 @@
+.location-page{
+
+ .section1{
+   @media (max-width: 767px) {
+      height: 195vw;
+   }
+   position: relative;
+   height:59vw;
+   width: 100%;
+    .locationbanner{
+      @media (max-width: 767px) {
+         background-size: auto;
+         padding-left: 0px;
+         padding-top: 43vw;
+      }
+      height: 100%;
+      width: 100%;
+      background-size: cover ;
+      background-position: center;
+      padding-top: 18vw;
+      padding-left: 5vw;
+      filter: brightness(0.7);
+    }
+    .custom-shape-divider-bottom-1722925591 {
+      position: absolute;
+      bottom: -1px;
+      left: -50vw;
+      width: 151vw;
+      overflow: hidden;
+      line-height: 0;
+      svg{
+          transform:rotateY(180deg)  ;
+      }
+    }
+ }  
+
+ .section2{
+   height: 20vw;
+   position: relative;
+   display: flex;
+   justify-content: center;
+   .map-sec{
+      background-color: #fff;
+      border-radius: 30px;
+      width: 90%;
+      max-width: 1252px;
+      margin: auto;
+      height: 25vw;
+      position: absolute;
+      top: -30vw;
+      .form-col{
+         .locations{
+            .branches{
+               .selectbranche{
+
+               }
+               .selectbranches2{
+
+               }
+               .branch-data{
+                  .data-h4{
+                     font-size: 17px;
+                  }
+                  .data-pic{
+                     width: 23vw;
+                     height: 13vw;
+                     background-size: cover;
+                     border-radius: 10px;
+                  }
+                  .data-info{
+                     display: flex;
+                  }
+               }
+            }
+         }
+      }
+      .map-col{
+         .map-img{
+           width: 91%;
+           margin-top: 3vw;
+         }
+      }
+   }
+ }
+ .locations{
+    width: 100%;
+    margin-top: 21px;
+    .branches{
+        
+    }
+    .map{
+
+    }
+ }
+
+}

@@ -90,6 +90,9 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "url": "images/3.jpg",
     "revision": "23cae6b334b957666c6a61c68b717213"
   }, {
+    "url": "images/about-home.jpg",
+    "revision": "db8d5538747b35ee4537719fd5a8b2d6"
+  }, {
     "url": "images/arrow-circle-right.svg",
     "revision": "524297a8758c70559f6cc8567c2742e9"
   }, {
@@ -123,6 +126,12 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "url": "images/Instagram.svg",
     "revision": "6aae702b76e74825b7d267720086664e"
   }, {
+    "url": "images/location.svg",
+    "revision": "c0d2d29eaab9380145d3bbc74c6ab1c4"
+  }, {
+    "url": "images/locationbanner.jpg",
+    "revision": "1159521c04b32d0214e0d15d1e72eabd"
+  }, {
     "url": "images/logo-h.svg",
     "revision": "966d9cc7b1bae6746af6c414ad0731f9"
   }, {
@@ -132,11 +141,23 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "url": "images/logo.svg",
     "revision": "99ce866012792169de7317a2385e2c62"
   }, {
+    "url": "images/map.png",
+    "revision": "9b0f74387278858b9191d42235fbab3a"
+  }, {
     "url": "images/map.svg",
     "revision": "91a2b296d654fe5e7acb076b2965add8"
   }, {
+    "url": "images/map1.svg",
+    "revision": "33ab36d9197bd5b3d47ad26babcbb470"
+  }, {
+    "url": "images/mobile.svg",
+    "revision": "1b648315d3849635390ec183c4a89e7a"
+  }, {
     "url": "images/phone.svg",
     "revision": "93b6c4adf74c64d9a886ff2267114453"
+  }, {
+    "url": "images/sms.svg",
+    "revision": "de14b001a2967fd45d4737980f99de81"
   }, {
     "url": "images/tiktok.svg",
     "revision": "3ffe41cda86ebad8c7a4c30466b505bd"

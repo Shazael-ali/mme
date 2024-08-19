@@ -22,6 +22,10 @@ return [
         'label' => 'Services',
     ],
     [
+        'name' => 'location',
+        'label' => 'Locations',
+    ],
+    [
         'name' => 'default',
         'label' => 'Contents',
     ],

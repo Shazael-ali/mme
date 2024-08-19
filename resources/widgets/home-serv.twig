@@ -59,6 +59,9 @@
      </div>
 
   </div>
+  {# {{'homeservices' | vue ({imag1:content.banner1.url ,
+                         imag2:content.banner2.url ,
+                         imag3:content.banner3.url  }) }} #}
   <script>
     document.addEventListener('DOMContentLoaded', function() {
     const dots = document.querySelectorAll('.serv-dots');
@@ -68,7 +71,7 @@
         '{{ "images/1.jpg" | alias }}',
         '{{ "images/2.jpg" | alias }}',
         '{{ "images/3.jpg" | alias }}'
-    ];
+    ];//ma tnsa bas t3ml images lal services dynamic t3ml homeserivces vue w tshil hal script mn hon
     let intervalId;
 
     function changeBackground(index) {

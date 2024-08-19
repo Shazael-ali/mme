@@ -46,7 +46,8 @@
             .serv-dots{
                 @media (max-width: 767px) {
                     width: 100%;
-                   }
+                    margin-bottom: 35px;
+                }
                 width: 76%;
                 margin-bottom: 3vw;
                 border: 0px;
@@ -115,12 +116,12 @@
             text-align: center;
             margin: auto;
             margin-top: 5vw;
-            width: 32vw;
-            height: 9vw;
+            width: 40vw;
+            height: 11vw;
             justify-content: center;
             align-items: center;
             margin: auto;
-            font-size: 2.5vw;
+            font-size: 16px;
             margin-top: 6vw;
            }
         background-color: #ffd500;

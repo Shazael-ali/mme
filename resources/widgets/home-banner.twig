@@ -76,8 +76,13 @@
             }
     }
 </style>
-
-<script>
+{{'bannerslider' | vue ({imag1:content.banner1.url ,
+                         imag2:content.banner2.url ,
+                         imag3:content.banner3.url ,
+                         imagphone1:content.bannerphone1.url , 
+                         imagphone2:content.bannerphone2.url ,
+                         imagphone3:content.bannerphone3.url }) }}
+{# <script>
 
 document.addEventListener('DOMContentLoaded', function() {
     const dots = document.querySelectorAll('.dots button');
@@ -139,7 +144,18 @@ document.addEventListener('DOMContentLoaded', function() {
     changeBackground(0, isPhoneScreen);
 });
 
-</script>
+const props = defineProps({
+  jobname: {
+    type: String,
+    required: true,
+  },
+  jobid: {
+    type: Number ,
+    required: true,
+  },
+});
+{{ "formcv" | vue ({jobid:jobname , jobname:careername}) }}
+</script> #}
 
 {% endfor %}
 {% endcontents %}

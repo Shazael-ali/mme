@@ -95,6 +95,7 @@
         font-family: 'Museo500normal';
         font-weight: bolder;
         color: black;
+        min-width: 150px;
       }
       .close-icon{
         position: absolute;
@@ -194,20 +195,19 @@
                     //       color: $info;
                     //   }
 
-                    //   &.active {
-                    //       color: $orange;
-                    //       background: white;
-                    //       &:before {
-                    //           content: "";
-                    //           display: block;
-                    //           position: absolute;
-                    //           top: 0;
-                    //           left: 0;
-                    //           height: 6px;
-                    //           width: 100%;
-                    //           background: $blue;
-                    //       }
-                    //    }
+                      &.active {
+                          color: #FFD500;
+                          // &:before {
+                          //     content: "";
+                          //     display: block;
+                          //     position: absolute;
+                          //     top: 0;
+                          //     left: 0;
+                          //     height: 6px;
+                          //     width: 100%;
+                          //     background: $blue;
+                          // }
+                       }
                       }
                     }
                 }
@@ -475,10 +475,10 @@
                     padding-inline: 15px;
                     margin-top: auto;
                 }
-                .lang-select2{
+                .lang-select{
                   margin-top: auto;
                   position: relative;
-                   .selected-lang2{
+                   .selected-lang{
                     color: white;
                     background: transparent; 
                     border: 0px;
@@ -494,7 +494,7 @@
                     background-size: auto 50%;
                     background-position-x: 24%;
                    }
-                   .dropdown2{
+                   .dropdown{
                     position: absolute;
                     top: 100%;
                     height: 0px;
@@ -724,7 +724,6 @@
                 color: $primary;
             }
         }
-
         .copy{
           color: white;
         }
@@ -750,7 +749,6 @@
                 }
             }
         }
-
         .languages {
             position: relative;
             height: 50px;
@@ -783,11 +781,7 @@
     }
 }
 [lang="ar"] {
-  .dropdown2{
-    button{
-      background-position-x: 0px;
-    }
-  }
+
   .dropdown{
     button{
       background-position-x: 3px !important;
@@ -797,4 +791,19 @@
       }
     }
   }
+
+  .col-h{
+    @media (max-width: 767px) {
+      text-align: left !important;
+    }
+  }
+
+  .page{
+    @media (max-width: 767px) {
+      text-align: left;
+      margin-right: auto;
+      margin-left: 0;
+    }
+  }
+
 }

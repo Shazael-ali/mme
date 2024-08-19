@@ -47,8 +47,11 @@ $setting->local()->field("faqh")->label("FAQ Header")->type("string");
 $setting->local()->field("faqp")->label("FAQ sub-header")->type("string");
 
 $setting->local()->field("footerpages")->label("Footer Pages Header")->type("string");
+
 $setting->local()->field("footeroffice")->label("Footer Office Header")->type("string");
+
 $setting->local()->field("footersocial")->label("Footer Social Header")->type("string");
+
 $setting->local()->field("footerfaq")->label("Footer FAQ Header")->type("string");
 
 return $setting();
