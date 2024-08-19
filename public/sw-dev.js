@@ -100,7 +100,7 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "revision": "cb55caeae3dab0f32627283a8d801e35"
   }, {
     "url": "images/Banner.jpg",
-    "revision": "3ce41af29ebbd8c68473fa314fcc6d21"
+    "revision": "930a4cfdbe55d3789f3c5a7d8072e19a"
   }, {
     "url": "images/email.svg",
     "revision": "c4309055706a78f42ed840d0888caa60"
@@ -122,6 +122,9 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
   }, {
     "url": "images/home-priv-3.jpg",
     "revision": "c7c254401be457385b43113b3f652362"
+  }, {
+    "url": "images/images.jpg",
+    "revision": "05035cb60972256d3d9fb43d4b268ace"
   }, {
     "url": "images/Instagram.svg",
     "revision": "6aae702b76e74825b7d267720086664e"

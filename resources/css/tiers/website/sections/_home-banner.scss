@@ -20,6 +20,7 @@
     padding-left: 5vw;//lang change
     .homebanner-h1{
         margin-bottom: 3vw;
+        width: fit-content;
         .first-part{
             @media (max-width: 767px) {
                display: block;

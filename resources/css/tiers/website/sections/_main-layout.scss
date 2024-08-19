@@ -128,7 +128,7 @@
           @media (max-width: 767px) {
         
           }
-            max-width: unset;
+            max-width: 1500px;
             width: 91.5vw;
             margin: auto;
             height: 100%;
@@ -158,9 +158,11 @@
                     background: url("#{$imagesPath}/logo.png") no-repeat left center;
                     background-size: 100% 100%;
                     margin-left: 0.1vw;
+                    max-width: 181px;
+                    max-height: 75px;
+                
                  }
                 }
-
                 .col-menu{
                   @media (max-width: 767px) {
                     display: none;
@@ -211,7 +213,6 @@
                       }
                     }
                 }
- 
                 .col-lang{      
                   @media (max-width: 767px) {
                     padding-bottom: 10vw;
@@ -395,6 +396,8 @@
                   background: url("#{$imagesPath}/logo.png") no-repeat left center;
                   background-size: 100% 100%;
                   margin-left: 2vw;
+                  max-height: 58px;
+                  max-width: 138px;
                }
               }
     
@@ -569,6 +572,7 @@
                 color: white;
                 font-size: 13px;
                 margin-top: 29px;
+                text-decoration: none;
               }
               .email{
                 color: white;
@@ -605,6 +609,10 @@
                 margin-bottom: 0vw;
                 text-align: left;
                 width: fit-content;
+                a{
+                  color: white;
+                  text-decoration: none;              
+                }
               }
             }
             .locat-col{
@@ -673,6 +681,10 @@
                 font-weight: 500;
                 margin-bottom: 22px;
                 font-family: Museo500normal;
+                a{
+                  color: white;
+                  text-decoration: none;
+                }
               }
 
             }
@@ -805,5 +817,10 @@
       margin-left: 0;
     }
   }
-
+  .mm{
+    text-align: right !important;
+  }
+  .pw{
+    text-align: left !important;
+  }
 }

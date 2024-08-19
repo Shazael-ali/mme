@@ -1,5 +1,6 @@
 <?php
 
+
 namespace app\widgets;
 
 use app\components\inherits\base\Widget;
@@ -9,41 +10,15 @@ use yii\web\View;
 class PageLoader extends Widget
 {
 
-  public bool $once = false;
-
-  protected bool $canLoad = false;
-
   public function init()
   {
     parent::init();
-    $this->canLoad = $this->_canLoad();
-    if ($this->canLoad) {
-      $this->_loadCss();
-    }
+    $this->_loadCss();
   }
 
   public function run()
   {
-    if ($this->canLoad) {
-      return $this->_minifierHtml($this->render("page-loader.twig"));
-    }
-    return "";
-  }
-
-  private function _canLoad()
-  {
-    if ($this->once) {
-      if (!request()->cookies->has("page-loader")) {
-        response()->cookies->add(new \yii\web\Cookie([
-          'name' => 'page-loader',
-          'value' => 'loaded',
-          'expire' => 60 * 60 * 24 * 366 * 100,
-        ]));
-        return true;
-      }
-      return false;
-    }
-    return true;
+    return $this->_minifierHtml($this->render("page-loader.twig"));
   }
 
   private function _minifierHtml($code)
@@ -75,7 +50,9 @@ class PageLoader extends Widget
     $js = <<< JS
         document.addEventListener("readystatechange", async (event) => {
             if (event.target.readyState === "complete") {
-              document.querySelector(".page-loader")?.classList?.add("loaded");
+              setTimeout(() => {
+                document.querySelector(".page-loader")?.classList?.add("loaded");
+              }, 500);
             }
         });
         addEventListener("beforeunload",  () => {
@@ -105,7 +82,8 @@ class PageLoader extends Widget
         flex-direction: column;
         gap: 50px;
         font: 1em/1.5 "Varela Round", sans-serif;
-        background-color: var(--bg);
+        /* background-color: var(--bg); */
+        background-color:white;
         font-size: calc(16px + (20 - 16) * (100vw - 320px) / (1280 - 320));
         z-index: 99999;
         transition: all .5s linear;
@@ -126,20 +104,24 @@ class PageLoader extends Widget
         margin: 0 auto;
         flex: auto;
         display: flex;
-        flex-direction: row;
-        gap: 100px;
+        flex-direction: column;
+        /* gap: 100px; */
         padding-top: 44px;
         justify-content: center;
+        text-align: center; 
         align-items: center;
+        background-size:100%;
       }
 
       .page-loader .loader-wrapper .loader {
-        width: 65px;
-        height: 65px;
+        width: 200px;
+        height: 120px;
         aspect-ratio: 1;
         position: relative;
+        background:url('images/logo.png') no-repeat center left;
       }
-      .page-loader .loader-wrapper .loader:before,
+  
+      /* .page-loader .loader-wrapper .loader:before,
       .page-loader .loader-wrapper .loader:after {
         content: "";
         position: absolute;
@@ -149,7 +131,8 @@ class PageLoader extends Widget
       }
       .page-loader .loader-wrapper .loader:after {
         animation-delay: -1.25s;
-      }
+      } */
+ 
       @keyframes loaderAnimation {
         0% {
           inset: 0 35px 35px 0;

@@ -77,6 +77,10 @@
                 .serv-desc{
                     color: #999;
                     font-family: Museo300normal;
+                    display: -webkit-box ;
+                    -webkit-line-clamp: 2;
+                    -webkit-box-orient: vertical;
+                    overflow-y: hidden;
                 }
                 .serv-a{
                     text-decoration: none;
@@ -87,10 +91,7 @@
                     .yellow-line{
                         height: 142px;
                     }
-                    .serv-h3{
-                        color: #000000;
-                    }
-                    .serv-desc{
+                    .serv-h3,.serv-desc{
                         color: #000000;
                     }
                 }
@@ -102,11 +103,16 @@
                }
             padding-top: 9vw;
             padding-left: 4vw;
+           
             .window-serv{
                 background-size: cover;
                 width: 36vw;
                 height: 23vw;
                 border-radius: 30px;
+            }
+            .window-serv-non{
+                width: 0vw;
+                height:0vw;
             }
         }
     }
@@ -141,7 +147,6 @@
         transform: rotateY(180deg);
         right: unset;
         left: -35vw;
-        top: -3vw;
     }
     .window-col{
         padding-right: 4vw;
