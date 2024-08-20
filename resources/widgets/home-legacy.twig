@@ -28,16 +28,20 @@
 {% contents type="home-legacy" sort="position" %}
 {% for content in contents %}
 {% if loop.index is even %} 
+
+    <div class='yellow-row2'>
+      <img class="yellow-line2" src='{{ 'images/yellow-line.png' | alias }}'/>
+    </div>
     <div class='row2-phone'>
      <div class="desc-col col-8">
         {{content.local.excerpt}}
      </div>
-      <div class="pic-col col-4">
+     <div class="pic-col col-4">
        {{content.local.title}}
      </div>
     </div>
 
-<div class="line-1 row">
+    <div class="line-1 row">
         <div class="space1 col-md-5">
           {{content.local.excerpt}}
         </div>
@@ -50,18 +54,22 @@
 
       <div class="space2 col-md-5">
       </div>
-</div>
-{% else %}
-    <div class='row1-phone row'>
-     <div class="pic-col col-4">
-       {{content.local.title}}
-     </div>
-     <div class="desc-col col-8">
-        {{content.local.excerpt}}
-     </div>
     </div>
-{% if loop.first %}
-<div class="line-special row">
+{% else %}
+ 
+
+    {% if loop.first %}
+
+     <div class='row1-phone row'>
+      <div class="pic-col col-4">
+       {{content.local.title}}
+      </div>
+      <div class="desc-col col-8">
+        {{content.local.excerpt}}
+      </div>
+     </div>
+
+     <div class="line-special row">
       <div class="space1 col-md-5">
      
       </div>
@@ -75,9 +83,22 @@
       <div class="space2 col-md-5">
         {{content.local.excerpt}}
       </div>
-    </div>
-{% else %}
-<div class="line-2 row">
+     </div>
+    {% else %}
+    
+     <div class='yellow-row1'>
+      <img class="yellow-line1" src='{{ 'images/yellow-line.png' | alias }}'/>
+     </div>
+     <div class='row1-phone row'>
+      <div class="pic-col col-4">
+       {{content.local.title}}
+      </div>
+      <div class="desc-col col-8">
+        {{content.local.excerpt}}
+      </div>
+     </div>
+
+     <div class="line-2 row">
       <div class="space1 col-md-5">
        
       </div>
@@ -91,15 +112,11 @@
       <div class="space2 col-md-5">
        {{content.local.excerpt}}
       </div>
-</div>
-{% endif %}
+     </div>
+    {% endif %}
 {% endif %}
 {% endfor %}
 {% endcontents %}
-
-
-
-
 
     {# <div class="line-2 row">
       <div class="space1 col-md-5">

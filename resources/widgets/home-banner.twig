@@ -1,11 +1,8 @@
 {% contents type="home" limit=1 sort="position" %}
 {% for content in contents %}
 <div class="homebanner-cont" id="section1" lang="{{ language() }}" >
-{% if language() == "ar" %}
-  <div class="homebanner" style="padding-left:0px; padding-right:5vw; ">
-{% else %}
+
  <div class="homebanner">
-{% endif %}
   <h1 class="homebanner-h1">
     <span class="first-part"> 
       {{content.local.bannertxt1 | styletext}}
@@ -76,86 +73,13 @@
             }
     }
 </style>
+
 {{'bannerslider' | vue ({imag1:content.banner1.url ,
                          imag2:content.banner2.url ,
                          imag3:content.banner3.url ,
                          imagphone1:content.bannerphone1.url , 
                          imagphone2:content.bannerphone2.url ,
                          imagphone3:content.bannerphone3.url }) }}
-{# <script>
-
-document.addEventListener('DOMContentLoaded', function() {
-    const dots = document.querySelectorAll('.dots button');
-    const heroSection = document.querySelector('.homebanner');
-    let currentIndex = 0;
-    let animationPaused = false;
-    const pauseTime = 5000;
-    const images = [
-        '{{content.banner1.url}}',
-        '{{content.banner2.url}}',
-        '{{content.banner3.url}}'
-    ];
-    const phoneImages = [
-        '{{content.bannerphone1.url}}',
-        '{{content.bannerphone2.url}}',
-        '{{content.bannerphone3.url}}'
-    ];
-    let intervalId;
-    let isPhoneScreen = window.matchMedia('(max-width: 767px)').matches; 
-
-    function changeBackground(index, usePhoneImages) {
-        heroSection.style.backgroundImage = `url(${usePhoneImages ? phoneImages[index] : images[index]})`;
-        dots.forEach(dot => dot.classList.remove('active'));
-        dots[index].classList.add('active');
-    }
-
-    function nextSlide() {
-        currentIndex = (currentIndex + 1) % (isPhoneScreen ? phoneImages.length : images.length);
-        changeBackground(currentIndex, isPhoneScreen);
-    }
-
-    function startInterval() {
-        clearInterval(intervalId);
-        intervalId = setInterval(nextSlide, pauseTime);
-    }
-
-    startInterval();
-
-    dots.forEach((dot, index) => {
-        dot.addEventListener('click', function() {
-            currentIndex = index;
-            changeBackground(currentIndex, isPhoneScreen);
-            clearInterval(intervalId);
-            animationPaused = true;
-
-            setTimeout(function() {
-                animationPaused = false;
-                startInterval();
-            }, pauseTime);
-        });
-    });
-
-    window.matchMedia('(max-width: 767px)').addEventListener('change', (event) => {
-        isPhoneScreen = event.matches;
-        currentIndex = 0; 
-        changeBackground(currentIndex, isPhoneScreen);
-    });
-
-    changeBackground(0, isPhoneScreen);
-});
-
-const props = defineProps({
-  jobname: {
-    type: String,
-    required: true,
-  },
-  jobid: {
-    type: Number ,
-    required: true,
-  },
-});
-{{ "formcv" | vue ({jobid:jobname , jobname:careername}) }}
-</script> #}
 
 {% endfor %}
 {% endcontents %}

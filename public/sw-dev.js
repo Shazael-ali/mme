@@ -93,6 +93,15 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "url": "images/about-home.jpg",
     "revision": "db8d5538747b35ee4537719fd5a8b2d6"
   }, {
+    "url": "images/about-sec2-img1.png",
+    "revision": "b82714252a804e0d41dcf369674b02e7"
+  }, {
+    "url": "images/about-sec2-img2.png",
+    "revision": "076e61c46d4cf2700f204411ae814db1"
+  }, {
+    "url": "images/aboutbanner.png",
+    "revision": "0f3131e7fc4f0f7bf602230117617cc4"
+  }, {
     "url": "images/arrow-circle-right.svg",
     "revision": "524297a8758c70559f6cc8567c2742e9"
   }, {
@@ -168,7 +177,7 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "url": "images/triangles.png",
     "revision": "60add081daf64f4b91a37fdee12838df"
   }, {
-    "url": "images/white-pure.png",
+    "url": "images/white-pure.jpg",
     "revision": "d0a8f3d11ee23c76814bc2f7884be987"
   }, {
     "url": "images/white-shape.png",
@@ -188,6 +197,9 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
   }, {
     "url": "images/why-4.svg",
     "revision": "77109bd3c8e181bce1b3f36671a8cdeb"
+  }, {
+    "url": "images/yellow-line.png",
+    "revision": "149b976e0b19352c4c3518bb18b77e70"
   }, {
     "url": "images/yellowframe.png",
     "revision": "9f7aa9fdbcf0193b8143a2c12636558c"
