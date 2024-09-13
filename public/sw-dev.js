@@ -168,6 +168,9 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "url": "images/phone.svg",
     "revision": "93b6c4adf74c64d9a886ff2267114453"
   }, {
+    "url": "images/serv1.jpg",
+    "revision": "c132baabf39f55b0864ee175a4d725e3"
+  }, {
     "url": "images/sms.svg",
     "revision": "de14b001a2967fd45d4737980f99de81"
   }, {

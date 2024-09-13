@@ -43,53 +43,41 @@
 				</div>
 				<div class="col-5 col-md-4 col-lang">  
 					{{ "Contact Us" | t | link("/default/contact")}}
-<div class="lang-select">
-{% if language() == "ar" %}
-    <button class="selected-lang" 
-	        style="justify-content:start ; 
-	               margin-left:0px;
-	               margin-right:13px ; ">
-	    ع
-	</button>
+                    <div class="lang-select">
+                       {% if language() == "ar" %}
+                           <button class="selected-lang" 
+	                               style="justify-content:start ; 
+	                                      margin-left:0px;
+	                                      margin-right:13px ; "> ع</button>
 
-    <div class="dropdown" style="right:unset ; left:4px ; "> 
-        <button href={{ url.current({language: "en"}) }} class="en" style="justify-content:start; ">En</button>
-		<button href={{ url.current({language: "ar"}) }} class="ar" style="height: 0px ; 
-		                                  overflow:hidden ; 
-										  padding:0px;
-										  justify-content:start; ">
-										  ع</button>
-    </div>
+                                <div class="dropdown" style="right:unset ; left:4px ; "> 
 
-{% else %}
+                                    <button href={{ url.current({language: "en"}) }} class="en" style="justify-content:start; ">En</button>
+		                            <button href={{ url.current({language: "ar"}) }} class="ar" style="height: 0px ; overflow:hidden ; padding:0px; justify-content:start; "> ع</button>
 
-    <button class="selected-lang">	
-	   En
-	</button>
+                                </div>
 
-    <div class="dropdown"> 
-	    <button href={{ url.current({language: "en"}) }} class="en"  style="height: 0px ; overflow:hidden ; padding:0px; ">En
-		</button>
-		<button href={{ url.current({language: "ar"}) }} class="ar">ع</button>  
-    </div>
-
-{% endif %}
-</div>
-{{"langselector" | vue}}
-</div>
-
-<div class="col-2 col-mobile-header">
-
-  <button class="icon-menu">
-    <div class="icon-row"></div>
-	<div class="icon-row"></div>
-    <div class="icon-row"></div>
-  </button>
-
-</div>
-{{'overlay' | vue }}
-</div>
-</div>	
+                        {% else %}
+                          <button class="selected-lang">En</button>
+                               <div class="dropdown"> 
+                                    <button href={{ url.current({language: "en"}) }} class="en"  style="height: 0px ; overflow:hidden ; padding:0px; ">En</button>
+		                            <button href={{ url.current({language: "ar"}) }} class="ar">ع</button>  
+                              </div>
+                        {% endif %}
+                    </div>
+                    
+                </div>		   
+                <div class="col-2 col-mobile-header">
+                    <button class="icon-menu">
+		            	<div class="icon-row"></div>
+	                    <div class="icon-row"></div>
+                        <div class="icon-row"></div>
+                    </button>
+                </div>
+			   {{"langselector" | vue}}
+               {{'overlay' | vue }}
+            </div>
+        </div>	
 </header>
 	<main class="body-wrapper"  lang="{{ language() }}">
 
@@ -131,7 +119,7 @@
 
     <div class="dropdown" style="right:unset ; left:4px ; "> 
         <button href={{ url.current({language: "en"}) }} class="en" style="justify-content:start; ">En</button>
-		<button href=href={{ url.current({language: "ar"}) }} class="ar" style="height: 0px ; 
+		<button href={{ url.current({language: "ar"}) }} class="ar" style="height: 0px ; 
 		                                  overflow:hidden ; 
 										  padding:0px;
 										  justify-content:start; ">
