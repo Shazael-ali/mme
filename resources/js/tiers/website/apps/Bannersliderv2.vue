@@ -40,7 +40,9 @@ const isMobile = () => {
         return false;
     }
 }
-
+const formatDescription = (description: string) => {
+  return description.replace(/\/nextline\//g, '<br>');
+};
 const changeSlide = (index: number) => {
     currentSlideIndex.value = index;
     resetAutoSlideTimer();
@@ -87,12 +89,11 @@ onUnmounted(() => {
     <div class="homebanner-cont" id="section1" v-if="slides.length" :style="{ backgroundImage: currentBackgroundImage }">
         <div class="homebanner" >
             <h1 class="homebanner-h1">
-                <span class="first-part">
-                    {{ slides[0].local.attrs.bannertxt1 }}
+                
+                <span class="first-part" v-html="formatDescription(slides[0].local.attrs.bannertxt1)">
                 </span>
                 <br>
-                <span class="second-part">
-                    {{ slides[0].local.attrs.bannertxt2 }}
+                <span class="second-part" v-html="formatDescription(slides[0].local.attrs.bannertxt2)">
                 </span>
             </h1>
             <div class="dots">
