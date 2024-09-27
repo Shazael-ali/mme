@@ -1,3 +1,5 @@
 <?php 
 
-return [];
+return [
+    'GET slider' => '/slider/slides',
+];

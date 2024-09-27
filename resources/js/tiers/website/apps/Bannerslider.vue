@@ -7,9 +7,10 @@ const props = defineProps({
   imag3: { type: String, required: true },
   imagphone1: { type: String, required: true },
   imagphone2: { type: String, required: true },
-  imagphone3: { type: String, required: true }
+  imagphone3: { type: String, required: true },
+  content:{type : Object , required : true}
 });
-
+console.log(props.content)
 const currentIndex = ref(0);
 const animationPaused = ref(false);
 const isPhoneScreen = ref(false);
@@ -97,3 +98,6 @@ function handleMediaQueryChange(event: MediaQueryListEvent) {
   updateBackground();
 }
 </script>
+<style lang="scss">
+
+</style>
