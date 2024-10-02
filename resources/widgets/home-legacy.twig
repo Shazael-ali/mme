@@ -4,8 +4,8 @@
   <h1 class="legacy-h1">
     {{content.local.legacyh1}}
   </h1>
-{% endfor %}
-{% endcontents %}
+  {% endfor %}
+  {% endcontents %}
   <div class="history">
 
     {# <div class="line-special row">
@@ -20,31 +20,31 @@
       </div>
 
       <div class="space2 col-md-5">
-         MME established a partnership with MoneyGram 
-         and secured licensing from the Central Bank.
+        MME established a partnership with MoneyGram
+        and secured licensing from the Central Bank.
       </div>
 
     </div> #}
-{% contents type="home-legacy" sort="position" %}
-{% for content in contents %}
-{% if loop.index is even %} 
+    {% contents type="home-legacy" sort="position" %}
+    {% for content in contents %}
+    {% if loop.index is even %}
 
     <div class='yellow-row2'>
-      <img class="yellow-line2" src='{{ 'images/yellow-line.png' | alias }}'/>
+      <img class="yellow-line2" src='{{ ' images/yellow-line.png' | alias }}' />
     </div>
     <div class='row2-phone'>
-     <div class="desc-col col-8">
+      <div class="desc-col col-8">
         {{content.local.excerpt}}
-     </div>
-     <div class="pic-col col-4">
-       {{content.local.title}}
-     </div>
+      </div>
+      <div class="pic-col col-4">
+        {{content.local.title}}
+      </div>
     </div>
 
     <div class="line-1 row">
-        <div class="space1 col-md-5">
-          {{content.local.excerpt}}
-        </div>
+      <div class="space1 col-md-5">
+        {{content.local.excerpt}}
+      </div>
 
       <div class="history-line col-md-2">
         <div class="histor-line">
@@ -55,257 +55,160 @@
       <div class="space2 col-md-5">
       </div>
     </div>
-{% else %}
- 
+    {% else %}
+
 
     {% if loop.first %}
 
-     <div class='row1-phone row'>
+    <div class='row1-phone row'>
       <div class="pic-col col-4">
-       {{content.local.title}}
-      </div>
-      <div class="desc-col col-8">
-        {{content.local.excerpt}}
-      </div>
-     </div>
-
-     <div class="line-special row">
-      <div class="space1 col-md-5">
-     
-      </div>
-
-      <div class="history-line col-md-2">
-        <div class="histor-line">
         {{content.local.title}}
-        </div>
-      </div>
-
-      <div class="space2 col-md-5">
-        {{content.local.excerpt}}
-      </div>
-     </div>
-    {% else %}
-    
-     <div class='yellow-row1'>
-      <img class="yellow-line1" src='{{ 'images/yellow-line.png' | alias }}'/>
-     </div>
-     <div class='row1-phone row'>
-      <div class="pic-col col-4">
-       {{content.local.title}}
       </div>
       <div class="desc-col col-8">
         {{content.local.excerpt}}
-      </div>
-     </div>
-
-     <div class="line-2 row">
-      <div class="space1 col-md-5">
-       
-      </div>
-
-      <div class="history-line col-md-2">
-         <div class="histor-line">
-         {{content.local.title}}
-        </div>
-      </div>
-
-      <div class="space2 col-md-5">
-       {{content.local.excerpt}}
-      </div>
-     </div>
-    {% endif %}
-{% endif %}
-{% endfor %}
-{% endcontents %}
-
-    {# <div class="line-2 row">
-      <div class="space1 col-md-5">
-       
-      </div>
-
-      <div class="history-line col-md-2">
-         <div class="histor-line">
-          2016
-        </div>
-      </div>
-
-      <div class="space2 col-md-5">
-       MME expanded its coverage to encompass 80% of all regions in Lebanon.
       </div>
     </div>
 
-    <div class="line-1 row">
+    <div class="line-special row">
       <div class="space1 col-md-5">
-       MME launched a customer call center with extended service availability, 
-       now operational for over 16 hours daily, to better accommodate client needs.
+
       </div>
 
       <div class="history-line col-md-2">
         <div class="histor-line">
-          2019
+          {{content.local.title}}
         </div>
       </div>
 
       <div class="space2 col-md-5">
+        {{content.local.excerpt}}
+      </div>
+    </div>
+    {% else %}
+
+    <div class='yellow-row1'>
+      <img class="yellow-line1" src='{{ ' images/yellow-line.png' | alias }}' />
+    </div>
+    <div class='row1-phone row'>
+      <div class="pic-col col-4">
+        {{content.local.title}}
+      </div>
+      <div class="desc-col col-8">
+        {{content.local.excerpt}}
       </div>
     </div>
 
     <div class="line-2 row">
       <div class="space1 col-md-5">
-       
+
       </div>
 
       <div class="history-line col-md-2">
-         <div class="histor-line">
-          2024
+        <div class="histor-line">
+          {{content.local.title}}
         </div>
       </div>
 
       <div class="space2 col-md-5">
-       MME expanded its coverage to encompass 80% of all regions in Lebanon.
+        {{content.local.excerpt}}
       </div>
-    </div> #}
-
-  </div>
-
-  <img class="img-hist-1" src="{{ 'images/triangles.png' | alias }}"/>
-  <img class="img-hist-2" src="{{ 'images/triangles.png' | alias }}"/>
-</div>
-{% if language() == "ar" %}
-<div class="home-privacy" style = "overflow:hidden; ">
-{% else %}
-<div class="home-privacy">
-{% endif %}
-{% contents type="home" limit=1 sort="position" %}
-{% for content in contents %}  
- <h1 class='priv-h1'>
-   {{content.local.securh1}}
- </h1>
-{% endfor %}
-{% endcontents %}
-{% contents type="home-security" sort="position" %}
-{% for content in contents %}
- {% if loop.index is even %}
- <div class="priv-2 row">
-   <div class="priv-text col-8">
-    {{content.local.excerpt}}
-   </div>
-   <div class="priv-img col-4" 
-        style="background-image: url('{{content.picsec.url}}');">
-   </div>
- </div>
- {% else %}
- <div class="priv-1 row">
-   <div class="priv-img col-4" 
-        style="background-image: url('{{content.picsec.url}}');">
-   </div>
-   <div class="priv-text col-8">
-    {{content.local.excerpt}}
-   </div>
- </div>
- {% endif %}
-{% endfor %}
-{% endcontents %}
- {# <div class="priv-2 row ">
-   <div class="priv-text col-8">
-     We pride ourselves on a culture of compliance and security, 
-     ensuring peace of mind for every transaction
-   </div>
-   <div class="priv-img col-4" 
-        style="background-image: url('{{ 'images/home-priv-2.png' | alias }}');">
-   </div>
- </div>
-
-  <div class="priv-1 row">
-   <div class="priv-img col-4" 
-        style="background-image: url('{{ 'images/home-priv-3.png' | alias }}');">
-   </div>
-   <div class="priv-text col-8">
-     Through collaboration and a shared vision, 
-     they drive the company forward, upholding our 
-     commitment to empower customers with reliable 
-     and efficient financial services
-   </div>
-  </div> #}
-
-  <img class="img-priv-1" src="{{ 'images/triangles.png' | alias }}"/>
-  <img class="img-priv-2" src="{{ 'images/triangles.png' | alias }}"/>
-
-</div>
-
-<div class="home-faq" lang="{{ language() }}">
-{% contents type="home" limit=1 sort="position" %}
-{% for content in contents %}  
- <h1 class="faq-h1">
-   {{content.local.faqh}}
- </h1>
- <p class="faq-sub-h1">
-   {{content.local.faqp | styletext}}
-    {# Find answers to commonly raised concerns about using 
-    <span class="mme-faq">MME</span> #}
- </p>
-{% endfor %}
-{% endcontents %}
-
-{% contents type="faq" sort="position" %}
-{% for content in contents %}
-<div class="faq-quest">
-  <button class="quest">
-    <p class="quest-1">{{content.local.title}}</p>
-    <div class="quest-icon">
-      <svg width="38" height="38" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-        <path d="M24 4C12.98 4 4 12.98 4 24C4 35.02 12.98 44 24 44C35.02 44 44 35.02 44 24C44 12.98 35.02 4 24 4ZM29.58 25.06L22.52 32.12C22.22 32.42 21.84 32.56 21.46 32.56C21.08 32.56 20.7 32.42 20.4 32.12C19.82 31.54 19.82 30.58 20.4 30L26.4 24L20.4 18C19.82 17.42 19.82 16.46 20.4 15.88C20.98 15.3 21.94 15.3 22.52 15.88L29.58 22.94C30.18 23.52 30.18 24.48 29.58 25.06Z"
-       />
-      </svg>
     </div>
-  </button>
-  <div class="answer">
-    {{content.local.excerpt}}
-    <div class="answ-space"></div>
+    {% endif %}
+    {% endif %}
+    {% endfor %}
+    {% endcontents %}
   </div>
- </div>
-{% endfor %}
-{% endcontents %}
 
-<img class="img-faq-1" src="{{ 'images/triangles.png' | alias }}"/>
-<img class="img-faq-2" src="{{ 'images/triangles.png' | alias }}"/>
-
+  <img class="img-hist-1" src="{{ 'images/triangles3.png' | alias }}" />
+  <img class="img-hist-2" src="{{ 'images/triangles3.png' | alias }}" />
 </div>
-{{'faq' | vue}}
-{# <script>
-document.addEventListener('DOMContentLoaded', function() {
-  const quests = document.querySelectorAll('.quest');
-  const answs = document.querySelectorAll('.answer');
-  const faqs = document.querySelectorAll('.faq-quest');
 
-  quests.forEach((quest, index) => {
-    quest.addEventListener('click', function() {
-      const answ = answs[index];
-      const faq = faqs[index];
+  {% if language() == "ar" %}
+  <div class="home-privacy" style="overflow:hidden; ">
+  {% else %}
+  <div class="home-privacy">
+    {% endif %}
+    {% contents type="home" limit=1 sort="position" %}
+    {% for content in contents %}
+    <h1 class='priv-h1'>
+      {{content.local.securh1}}
+    </h1>
+    {% endfor %}
+    {% endcontents %}
+    {% contents type="home-security" sort="position" %}
+    {% for content in contents %}
+    {% if loop.index is even %}
+    {% if isMobile() %}
+    <div class="priv-2 row">
+      <div class="priv-img col-md-4 col-12" 
+           style="background-image: url('{{content.picsec.url}}');">
+      </div>
+      <div class="priv-text col-md-8 col-12">
+        {{content.local.excerpt}}
+      </div>
+    </div>
+    {% else %}
+    <div class="priv-2 row">
+      <div class="priv-text col-md-8 col-12">
+        {{content.local.excerpt}}
+      </div>
+      <div class="priv-img col-md-4 col-12" style="background-image: url('{{content.picsec.url}}');">
+      </div>
+    </div>
+    {% endif %}
+    {% else %}
+    <div class="priv-1 row">
+      <div class="priv-img col-md-4 col-12" style="background-image: url('{{content.picsec.url}}');">
+      </div>
+      <div class="priv-text col-md-8 col-12">
+        {{content.local.excerpt}}
+      </div>
+    </div>
+    {% endif %}
+    {% endfor %}
+    {% endcontents %}
 
-      answ.classList.toggle('active');
-      quest.classList.toggle('active');
-      faq.classList.toggle('active');
+    <img class="img-priv-1" src="{{ 'images/triangles3.png' | alias }}" />
+    <img class="img-priv-2" src="{{ 'images/triangles3.png' | alias }}" />
 
-      quests.forEach((otherQuest, otherIndex) => {
-        if (otherIndex !== index) { // Compare the indices
-          const otherAnsw = answs[otherIndex];
-          const otherFaq = faqs[otherIndex];
+  </div>
 
-          otherAnsw.classList.remove('active');
-          otherQuest.classList.remove('active');
-          otherFaq.classList.remove('active');
-          otherAnsw.style.height = "0px";
-        }
-      });
+  <div class="home-faq" lang="{{ language() }}">
+    {% contents type="home" limit=1 sort="position" %}
+    {% for content in contents %}
+    <h1 class="faq-h1">
+      {{content.local.faqh}}
+    </h1>
+    <p class="faq-sub-h1">
+      {{content.local.faqp | styletext}}
+      {# Find answers to commonly raised concerns about using
+      <span class="mme-faq">MME</span> #}
+    </p>
+    {% endfor %}
+    {% endcontents %}
 
-      if (answ.classList.contains('active')) {
-        const height = answ.scrollHeight + 20;
-        answ.style.height = height + "px";
-      } else {
-        answ.style.height = "0px";
-      }
-    });
-  });
-});
-</script> #}
+    {% contents type="faq" sort="position" %}
+    {% for content in contents %}
+    <div class="faq-quest">
+      <button class="quest">
+        <p class="quest-1">{{content.local.title}}</p>
+        <div class="quest-icon">
+          <svg width="38" height="38" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M24 4C12.98 4 4 12.98 4 24C4 35.02 12.98 44 24 44C35.02 44 44 35.02 44 24C44 12.98 35.02 4 24 4ZM29.58 25.06L22.52 32.12C22.22 32.42 21.84 32.56 21.46 32.56C21.08 32.56 20.7 32.42 20.4 32.12C19.82 31.54 19.82 30.58 20.4 30L26.4 24L20.4 18C19.82 17.42 19.82 16.46 20.4 15.88C20.98 15.3 21.94 15.3 22.52 15.88L29.58 22.94C30.18 23.52 30.18 24.48 29.58 25.06Z" />
+          </svg>
+        </div>
+      </button>
+      <div class="answer">
+        {{content.local.excerpt}}
+        <div class="answ-space"></div>
+      </div>
+    </div>
+    {% endfor %}
+    {% endcontents %}
+
+    <img class="img-faq-1" src="{{ 'images/triangles3.png' | alias }}" />
+    <img class="img-faq-2" src="{{ 'images/triangles3.png' | alias }}" />
+
+  </div>
+  {{'faq' | vue}}

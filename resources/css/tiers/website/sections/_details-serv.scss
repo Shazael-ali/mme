@@ -1,0 +1,25 @@
+.main-details{
+    position: relative;
+    padding-inline: 6%;
+    .main-details-header{
+        font-family: 'Museo700normal';
+    }
+    .main-details-p{
+        font-family: Museo300normal;
+        font-size: 25px;
+        margin-top: 23px;
+    }
+    .main-details-img{
+        width: 100%;
+        height: 36vw;
+        max-height: 700px;
+        border-radius: 20px;
+    }
+    .triangle-main-details{
+        position: absolute;
+        left: -11px;
+        top: 110px;
+        z-index: -3;
+        width: 400px;
+    }
+}

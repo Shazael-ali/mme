@@ -198,32 +198,36 @@ onUnmounted(() => {
             display: flex;
             gap: 2px;
             button {
-                background: transparent;
-                border: 1px white solid;
+                background: rgb(0, 0, 0);
+                //border: 1px rgb(0, 0, 0) solid;
+                border: 0;
                 height: 13px;
                 width: 13px;
                 border-radius: 50%;
                 margin-right: 8px;
                 cursor: pointer;
+                opacity: 0.2;
                 .sub-dot {
                     display: none;
                 }
                 &.active {
-                    border: #FFD500 1px solid;
-                    justify-content: center;
-                    align-items: center;
-                    padding: 0px;
-                    height: 13px;
-                    width: 13px;
-                    .sub-dot {
-                        background-color: #FFD500;
-                        height: 80%;
-                        width: 80%;
-                        border-radius: 50%;
-                        display: block;
-                        margin: auto;
-                        margin-top: 0px;
-                    }
+                    //border: #000000 1px solid;
+                    // justify-content: center;
+                    // align-items: center;
+                    // padding: 0px;
+                    // height: 13px;
+                    // width: 13px;
+                    background: black;
+                    opacity: 1;
+                    // .sub-dot {
+                    //     background-color: #020201;
+                    //     height: 80%;
+                    //     width: 80%;
+                    //     border-radius: 50%;
+                    //     display: block;
+                    //     margin: auto;
+                    //     margin-top: 0px;
+                    // }
                 }
             }
         }

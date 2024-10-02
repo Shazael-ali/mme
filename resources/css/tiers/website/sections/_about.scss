@@ -1,71 +1,209 @@
-.aboutbanner-cont{
-    @media (max-width: 767px) {
-        height: 195vw;
-    }
-    position: relative;
-    height:59vw;
-    width: 100%;
-.aboutbanner{
-    @media (max-width: 767px) {
-        background-size: cover !important;
-        padding-left: 0px;
-        padding-top: 81vw;
-    }
-    height: 100%;
-    width: 100%;
-    background-size: 100% 100% !important;
-    background-position: center;
-    background: linear-gradient(90deg, rgba(0,0,0,0.5242471988795518) 100%, rgba(0,212,255,1) 100%);
-    padding-top: 18vw;
-    padding-left: 5vw;//lang change
-    .aboutbanner-h1{
-        margin-bottom: 3vw;
-        width: fit-content;
-        .first-part{
-            @media (max-width: 767px) {
-               display: block;
-            //    text-align: center;
-               font-size: 22px;
-               width: 88%;
-               margin: auto;
-               margin-bottom: 28px;
-            }
-            color:  #FFD500;
-            text-align: left;
-            font-weight: bold;
-            font-size: 2vw;
-            font-family: 'Museo700normal';
-        }
-        .second-part{
-            @media (max-width: 767px) {
-                display: block;
-                // text-align: center;
-                font-size: 22px;
-                width: 88%;
-                margin: auto;
-                margin-bottom: 28px;              
-             }
-            color: white;
-            font-weight: lighter;
-            font-size: 2vw;
-        }
-
-    }
-}
-
-.custom-shape-divider-bottom-1722925591 {
-    position: absolute;
-    bottom: -1px;
-    left: -50vw;
-    width: 151vw;
-    overflow: hidden;
-    line-height: 0;
-    svg{
-        transform:rotateY(180deg)  ;
-    }
-}
-
-}
 .about-section2{
     position: relative;
+    width: 100%;
+    margin: 0;
+    margin-bottom: 240px;
+    .triangle-abt-row{
+        position: absolute;
+        left: -3vw;
+        top: -13vw;
+        z-index: 1;
+        width: 529px;
+        transform: rotate(-7deg);
+    }
+    .abt-row{
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        padding-inline: 6vw;
+        .abt-row-pic-1{
+            position: relative;
+            .img-abt-row1{
+                width: 100%;
+                height: 100%;
+                border-radius: 15px;
+                position: absolute;
+                right: 10px;
+                top: -80px;
+                z-index: 2;
+            }
+        }
+        .abt-row-pic-2{
+            .img-abt-row2{
+                width: 100%;
+                height: 100%;
+                border-radius: 15px;
+            }
+        }
+        .abt-row-text{
+            padding-top: 45px;
+            display: flex;
+            flex-direction: column;
+            .abt-row-h2{
+                font-weight: 600;
+                font-family: 'Museo700normal';
+                font-size: 23px;
+            }
+            .abt-row-subh{
+                font-family: 'Museo500normal';
+                font-size: 18px;
+            }
+            .abt-row-txt{
+                font-family: 'Museo300normal';
+            }
+        }
+    }
+}
+
+.about-legacy{
+    position: relative;
+    .triangle-abt-legacy{
+        position: absolute;
+        top: -15vw;
+        right: 0;
+        transform: rotate(3deg) rotateY(0deg);
+        width: 336px;
+        z-index: -3;
+    }
+    .abt-legacy-h2{
+        text-align: center;
+        font-family: 'Museo700normal';
+        font-size: 28px;
+        margin-bottom: 20px;
+    }
+    .abt-legacy-main{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 98%;
+        margin: auto;
+        gap: 6px;
+        .abt-legacy-card{
+            width: 33%;
+            margin-bottom: 131px;
+            .legacy-card-year{
+                font-size: 76px;
+                text-align: center;
+                font-family: 'Museo700normal';
+                color: rgb(255, 255, 255);
+                -webkit-text-stroke: 2px #000;          
+            }
+            .legacy-card-p{
+                font-family: 'Museo300normal';
+                font-size: 18px;
+                text-align: center;
+                width: 60%;
+                margin: auto;
+            }
+        }
+    }
+}
+
+.about-values{
+    background-image: url("#{$imagesPath}/yellow-shap.png");
+    background-repeat: no-repeat;
+    background-size: 77% 785px;
+    padding-top: 72px;
+    padding-bottom: 145px;
+    position: relative;
+    .abt-values-h1{
+        text-align: center;
+        font-family: 'Museo700normal';
+        font-size: 28px;
+        margin-bottom: 20px;
+    }
+    .triangle-abt-values{
+        position: absolute;
+        right: -205px;
+        top: 298px;
+        z-index: -3;
+        transform: rotateY(180deg);
+        width: 310px;
+    }
+    .abt-values-row{
+        width: 90%;
+        margin: auto;
+         .abt-values-card-col{
+            margin: auto;
+              .abt-values-card{
+                background-color: white;
+                border-radius: 18px;
+                padding-inline: 30px;
+                padding-block: 38px;
+                margin-bottom: 20px;
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+                box-shadow: 0 4px 16px #c8c8cd66;
+                   .abt-values-pic{
+                     background-size: 100% 100%;
+                     width: 80px;
+                     height: 80px;
+                     margin: auto;
+                   }
+                   .abt-values-header{
+                       text-align: center;
+                       font-family: 'Museo700normal';
+                       font-size: 18px;
+                       color: black;
+                       display: -webkit-box ;
+                       -webkit-line-clamp: 1;
+                       -webkit-box-orient: vertical;
+                       overflow: hidden;
+                   }
+                   .abt-values-p{
+                       text-align: center;
+                       font-family: 'Museo300normal';
+                       font-size: 13px;
+                       display: -webkit-box ;
+                       -webkit-line-clamp: 3;
+                       -webkit-box-orient: vertical;
+                       overflow-y: hidden;
+                       min-height: 59px;
+                   }
+              }
+         }
+    }
+
+}
+.about-mission-vision{
+    width: 89%;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 175px;
+    padding-bottom: 355px;
+    position: relative;
+    .m-v-row{
+        .m-v-text{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            .m-v-header{
+                font-family: 'Museo700normal';
+                font-size: 26px;
+                color: black;
+                margin-bottom: 20px;
+            }
+            .m-v-desc{
+                font-family: 'Museo300normal';
+                color: black;
+                font-size: 18px;
+            }
+        }
+        .m-v-pic-cont{
+            .m-v-pic{
+                width: 100%;
+                height: 100%;
+                border-radius: 20px;
+            }
+        }
+    }
+    .triangle-abt-m-v{
+        position: absolute;
+        right: -7%;
+        bottom: 0px;
+        z-index: -3;
+        width: 360px;
+    }
 }

@@ -1,0 +1,80 @@
+{% content "cms.contents.default.details-service" %}
+
+{% set lang = language() %}
+{{"banner" | vue ({text1 : content.local.excerpt , 
+                   text2:content.local.text2 ,
+                   img:content.pic.url ,
+                   lang:lang}) }}
+{% endcontent %}
+
+<section class="main-details">
+    <h2 class="main-details-header">
+        Corporate Payments
+    </h2>
+    <p class="main-details-p">
+        You can conveniently make corporate payments at any MME branch. our branches provide 
+        a secure environment to manage and process payments efficiently, ensuring you can 
+        meet your financial obligations with ease.
+    </p>
+    <img src="{{ 'images/about-vision.jpg' | alias }}" 
+         alt="Service Image"
+         class="main-details-img">
+    <img class="triangle-main-details" src="{{ 'images/triangles.png' | alias }}" />
+</section>
+
+<section class="details-list">
+    <h2 class="details-list-h2">
+        What do our Corporate Payments services include
+    </h2>
+    <p class="details-list-p">
+        MME offers a comprehensive suite of corporate payment services designed 
+        to facilitate efficient and secure transactions for businesses. 
+        The following services are included:
+    </p>
+    <div class="point">
+        <div class="list-point-header">
+            1. Bulk Payments:
+        </div>
+        <div class="list-point-text">
+            Streamline payroll processing by making bulk payments to employees 
+            or contractors quickly and efficiently.
+        </div>
+    </div>
+    <div class="point">
+        <div class="list-point-header">
+            1. Bulk Payments:
+        </div>
+        <div class="list-point-text">
+            Streamline payroll processing by making bulk payments to employees 
+            or contractors quickly and efficiently.
+        </div>
+    </div>
+    <div class="point">
+        <div class="list-point-header">
+            1. Bulk Payments:
+        </div>
+        <div class="list-point-text">
+            Streamline payroll processing by making bulk payments to employees 
+            or contractors quickly and efficiently.
+        </div>
+    </div>
+    <div class="point">
+        <div class="list-point-header">
+            1. Bulk Payments:
+        </div>
+        <div class="list-point-text">
+            Streamline payroll processing by making bulk payments to employees 
+            or contractors quickly and efficiently.
+        </div>
+    </div>
+    <div class="point">
+        <div class="list-point-header">
+            1. Bulk Payments:
+        </div>
+        <div class="list-point-text">
+            Streamline payroll processing by making bulk payments to employees 
+            or contractors quickly and efficiently.
+        </div>
+    </div>
+
+</section>

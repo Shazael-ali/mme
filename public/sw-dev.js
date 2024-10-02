@@ -93,20 +93,29 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "url": "images/about-home.jpg",
     "revision": "db8d5538747b35ee4537719fd5a8b2d6"
   }, {
-    "url": "images/about-sec2-img1.png",
-    "revision": "b82714252a804e0d41dcf369674b02e7"
+    "url": "images/about-mission.jpg",
+    "revision": "7adcd07454fe96302fdfdea9379d6a72"
   }, {
-    "url": "images/about-sec2-img2.png",
-    "revision": "076e61c46d4cf2700f204411ae814db1"
+    "url": "images/about-row-1.jpg",
+    "revision": "e6201514d98934acb786279bb2855234"
   }, {
-    "url": "images/aboutbanner.png",
-    "revision": "0f3131e7fc4f0f7bf602230117617cc4"
+    "url": "images/about-row-2.jpg",
+    "revision": "046de7b6e4d327f65a03aee3918e003b"
+  }, {
+    "url": "images/about-vision.jpg",
+    "revision": "190cee9e641ab611f4509f0d72484836"
+  }, {
+    "url": "images/aboutbanner.jpg",
+    "revision": "24cc08a5d49d8f40cb5c887a728a037f"
   }, {
     "url": "images/arrow-circle-right.svg",
     "revision": "524297a8758c70559f6cc8567c2742e9"
   }, {
     "url": "images/arrow-right.svg",
     "revision": "cb55caeae3dab0f32627283a8d801e35"
+  }, {
+    "url": "images/arrow-up-right.svg",
+    "revision": "d707a330819b7deecb09e0df82c10e11"
   }, {
     "url": "images/Banner.jpg",
     "revision": "930a4cfdbe55d3789f3c5a7d8072e19a"
@@ -144,6 +153,12 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "url": "images/locationbanner.jpg",
     "revision": "1159521c04b32d0214e0d15d1e72eabd"
   }, {
+    "url": "images/logo-black.png",
+    "revision": "cd2ef84a587568b29c34c51d85b3ec40"
+  }, {
+    "url": "images/logo-black2.png",
+    "revision": "622f696ecc98d99527881b2cb7025c11"
+  }, {
     "url": "images/logo-h.svg",
     "revision": "966d9cc7b1bae6746af6c414ad0731f9"
   }, {
@@ -165,6 +180,24 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "url": "images/mobile.svg",
     "revision": "1b648315d3849635390ec183c4a89e7a"
   }, {
+    "url": "images/our-serv1.jpg",
+    "revision": "2d7f22b06176d45b486b3a55100e22c3"
+  }, {
+    "url": "images/our-serv2.jpg",
+    "revision": "9912e1dae8aaee97806c6d2f26abdcc4"
+  }, {
+    "url": "images/our-serv3.jpg",
+    "revision": "13da23db852f71747d7f2888af69942b"
+  }, {
+    "url": "images/our-serv4.jpg",
+    "revision": "ff19c938554c68d8aa31a73eb9155e2b"
+  }, {
+    "url": "images/our-serv5.jpg",
+    "revision": "d9891bcdd1f1226543e0cb6ca59babae"
+  }, {
+    "url": "images/our-serv6.jpg",
+    "revision": "6fbc87f5f028d04caaa4359f03beaae8"
+  }, {
     "url": "images/phone.svg",
     "revision": "93b6c4adf74c64d9a886ff2267114453"
   }, {
@@ -178,7 +211,34 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "revision": "3ffe41cda86ebad8c7a4c30466b505bd"
   }, {
     "url": "images/triangles.png",
-    "revision": "60add081daf64f4b91a37fdee12838df"
+    "revision": "351689b7cc61364cb6c3ae340fd4730f"
+  }, {
+    "url": "images/triangles2.png",
+    "revision": "73b01a75cc619e5ff01878ee7b640aa0"
+  }, {
+    "url": "images/triangles3.png",
+    "revision": "a5213c1da20d86db1a03442896001fe5"
+  }, {
+    "url": "images/triangles4.png",
+    "revision": "9e94d7ff424c20a5957cac2587fa4855"
+  }, {
+    "url": "images/values-1.jpg",
+    "revision": "70a599f5f70df1177b273c8c5e30fbc3"
+  }, {
+    "url": "images/values-2.jpg",
+    "revision": "1701218e79e939eadba441e852aeb9c2"
+  }, {
+    "url": "images/values-3.jpg",
+    "revision": "9f49ed7463204406d82c12681f615fdd"
+  }, {
+    "url": "images/values-4.jpg",
+    "revision": "4a8de29d1e142dc13bd69a3a805a70c2"
+  }, {
+    "url": "images/values-5.jpg",
+    "revision": "9b18ab9c3b8609734b729dfa1799011b"
+  }, {
+    "url": "images/values-6.jpg",
+    "revision": "691be9eadcc1fb8540442642e3832bd1"
   }, {
     "url": "images/white-pure.jpg",
     "revision": "d0a8f3d11ee23c76814bc2f7884be987"
@@ -203,6 +263,9 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
   }, {
     "url": "images/yellow-line.png",
     "revision": "149b976e0b19352c4c3518bb18b77e70"
+  }, {
+    "url": "images/yellow-shap.png",
+    "revision": "cb6f7936ed2506231eb1154e8e049e3e"
   }, {
     "url": "images/yellowframe.png",
     "revision": "9f7aa9fdbcf0193b8143a2c12636558c"

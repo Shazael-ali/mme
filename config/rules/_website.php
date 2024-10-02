@@ -11,9 +11,23 @@ return [
     // 'Contents/<id:.+>' => '/default/content',
     [
         "route" => "/default/content",
-        "pattern" => "about",
+        "pattern" => "about-us",
         "defaults" => [
             "id" => "cms.contents.default.about",
+        ],
+    ],
+    [
+        "route" => "/default/content",
+        "pattern" => "services",
+        "defaults" => [
+            "id" => "cms.contents.default.service",
+        ],
+    ],
+    [
+        "route" => "/default/content",
+        "pattern" => "details-service",
+        "defaults" => [
+            "id" => "cms.contents.default.details-service",
         ],
     ],
 ];

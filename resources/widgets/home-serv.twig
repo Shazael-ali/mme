@@ -71,7 +71,7 @@
 
   {{'homeservices' | vue ({imageUrls}) }}
   <button class="serv-btn">
-    {{"View More Services" | t}}
+    {{ "View More Services" | t | link("/default/content", {id: 'cms.contents.default.service'})}}
   </button>
 
 </div>

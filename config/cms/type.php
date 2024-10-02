@@ -14,6 +14,10 @@ return [
         'label' => 'Home Security',
     ],
     [
+        'name' => 'about-values',
+        'label' => 'Our Values',
+    ],
+    [
         'name' => 'faq',
         'label' => 'FAQs',
     ],

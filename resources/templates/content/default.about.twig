@@ -1,84 +1,194 @@
-<div class="aboutbanner-cont" id="section1" lang="{{ language() }}" >
 
-  <div class="aboutbanner" style="background-image: url('{{ 'images/aboutbanner.png' | alias }}');">
- 
-  <h1 class="aboutbanner-h1">
-    <span class="first-part"> 
-      
-    </span>
-    <span class="second-part"> 
-      
-    </span>
-  </h1>
+{% content "cms.contents.default.about" %}
 
- </div>
-
- <div class="custom-shape-divider-bottom-1722925591">
-  {% if language() == "en" %}
-    <svg data-name="Layer 1" 
-         xmlns="http://www.w3.org/2000/svg" 
-         viewBox="0 0 1200 120" 
-         preserveAspectRatio="none">
-        <path d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z"
-              class="shape-fill"
-              fill="white">
-        </path>
-    </svg>
-  {% else %}
-    <svg data-name="Layer 1" 
-         xmlns="http://www.w3.org/2000/svg" 
-         viewBox="0 0 1200 120" 
-         preserveAspectRatio="none">
-        <path d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z" 
-           class="shape-fill"
-           fill="white">
-        </path>
-    </svg>
-  {% endif %}
- </div>
-
-</div>
+{% set lang = language() %}
+{{"banner" | vue ({text1 : content.local.bannertxt1 , 
+                   text2:content.local.bannertxt2 ,
+                   img:content.bannerimg.url ,
+                   lang:lang}) }}
 
 <div class="about-section2 row" id="section2">
-
-  <div class="sec2-col col-md-4">
-    <div class='sec2-img1' style="background-image: url('{{ 'images/about-sec2-img1.png' | alias }}');">
+  <img class="triangle-abt-row" src="{{ 'images/triangles2.png' | alias }}" />
+  <div class="abt-row row">
+    <div class="col-lg-4 col-12 abt-row-pic-1">
+      <img class="img-abt-row1" src='{{ content.abtusimg1.url }}'>
+    </div>
+    <div class="col-lg-4 col-12 abt-row-pic-2">
+      <img class="img-abt-row2" src='{{ content.abtusimg2.url }}'>
+    </div>
+    <div class="col-lg-4 col-12 abt-row-text">
+      <h2 class="abt-row-h2">
+        {{content.local.abtush1}}
+      </h2>
+      <p class="abt-row-subh">
+       {{content.local.abtussubh1}}
+      </p>
+      <p class="abt-row-txt">
+        {{content.local.excerpt}}
+      </p>
     </div>
   </div>
+</div>
 
-  <div class="sec2-col col-md-4">
-    <div class='sec2-img2' style="background-image: url('{{ 'images/about-sec2-img2.png' | alias }}');">
+{% endcontent %}
+
+
+<div class="about-legacy">
+  <img class="triangle-abt-legacy" src="{{ 'images/triangles3.png' | alias }}" />
+  {% contents type="home" limit=1 sort="position" %}
+  {% for content in contents %}
+  <h2 class="abt-legacy-h2">
+    {{content.local.legacyh1}}
+  </h2>
+  {% endfor %}
+  {% endcontents %}
+
+  <div class="abt-legacy-main">
+    {% contents type="home-legacy" sort="position" %}
+    {% for content in contents %}
+    <div class="abt-legacy-card">
+      <h1 class="legacy-card-year">
+        {{content.local.title}}
+      </h1>
+      <p class="legacy-card-p">
+        {{content.local.excerpt}}
+      </p>
     </div>
+    {% endfor %}
+    {% endcontents %}
   </div>
 
-  <div class="sec2-col col-md-4">
-    <div class='sec2-desc'>
-      <h3 class="sec2-h1">
-        About Us
+</div>
+
+<div class="about-values">
+  {% content "cms.contents.default.about" %}
+  <h1 class="abt-values-h1">
+    {{content.local.ourvalue}}
+  </h1>
+  {% endcontent %}
+
+  <img class="triangle-abt-values" src="{{ 'images/triangles3.png' | alias }}" />
+  <div class="abt-values-row row">
+    {% contents type="about-values" sort="position" %}
+    {% for content in contents %}
+    <div class="abt-values-card-col col-4">
+      <div class="abt-values-card">
+        <div class="abt-values-pic" 
+        style="background-image: url('{{ content.pic.url }}');">
+
+        </div>
+        <div class="abt-values-header">
+          {{content.local.title}}
+        </div>
+        <p class="abt-values-p">
+          {{content.local.excerpt}}
+        </p>
+      </div>
+    </div>
+    {% endfor %}
+    {% endcontents %}
+    {# <div class="abt-values-card-col col-4">
+      <div class="abt-values-card">
+        <div class="abt-values-pic" style="background-image: url('{{ 'images/values-1.png' | alias }}');">
+
+        </div>
+        <div class="abt-values-header">
+          Customer Centricity
+        </div>
+        <p class="abt-values-p">
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quam quos voluptates recusandae id sed labore quidem! Consequatur deleniti ducimus et!
+        </p>
+      </div>
+    </div> #}
+    {# <div class="abt-values-card-col col-4">
+      <div class="abt-values-card">
+        <div class="abt-values-pic" style="background-image: url('{{ 'images/values-1.png' | alias }}');">
+
+        </div>
+        <div class="abt-values-header">
+          Customer Centricity
+        </div>
+        <p class="abt-values-p">
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quam quos voluptates recusandae id sed labore quidem! Consequatur deleniti ducimus et!
+        </p>
+      </div>
+    </div>
+    <div class="abt-values-card-col col-4">
+      <div class="abt-values-card">
+        <div class="abt-values-pic" style="background-image: url('{{ 'images/values-1.png' | alias }}');">
+
+        </div>
+        <div class="abt-values-header">
+          Customer Centricity
+        </div>
+        <p class="abt-values-p">
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quam quos voluptates recusandae id sed labore quidem! Consequatur deleniti ducimus et!
+        </p>
+      </div>
+    </div>
+    <div class="abt-values-card-col col-4">
+      <div class="abt-values-card">
+        <div class="abt-values-pic" style="background-image: url('{{ 'images/values-1.png' | alias }}');">
+
+        </div>
+        <div class="abt-values-header">
+          Customer Centricity
+        </div>
+        <p class="abt-values-p">
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quam quos voluptates recusandae id sed labore quidem! Consequatur deleniti ducimus et!
+        </p>
+      </div>
+    </div>
+    <div class="abt-values-card-col col-4">
+      <div class="abt-values-card">
+        <div class="abt-values-pic" style="background-image: url('{{ 'images/values-1.png' | alias }}');">
+
+        </div>
+        <div class="abt-values-header">
+          Customer Centricity
+        </div>
+        <p class="abt-values-p">
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quam quos voluptates recusandae id sed labore quidem! Consequatur deleniti ducimus et!
+        </p>
+      </div>
+    </div> #}
+  </div>
+</div>
+
+<div class="about-mission-vision">
+  {% content "cms.contents.default.about" %}
+
+  <div class="m-v-row row">
+    <div class="col-md-5 m-v-text">
+      <h3 class="m-v-header">
+        {{content.local.visionh1}}
       </h3>
-      <p class="sec2-subh1">
-        MME is the proud ambassador of MoneyGram in Lebanon
+      <p class="m-v-desc">
+        {{content.local.visionp | styletext}}
       </p>
-      <p class="sec2-text">
-          MME is a premier money transfer service dedicated to 
-          making financial transactions easier, faster, and more
-          secure for our customers. Based in Lebanon, we have
-          established ourselves as a trusted partner in the 
-          realm of financial connectivity. Our diverse team 
-          comprises experienced professionals who bring expertise 
-          in customer service, financial solutions, and operational
-          excellence. We are not just a financial service provider
-          but a community of passionate individuals who understand 
-          the stories and dreams behind each transaction we 
-          facilitate.
+    </div>
+    <div class="col-md-7 m-v-pic-cont">
+      <img src="{{ content.visionimg.url }}" alt="Vision Picture" class="m-v-pic">
+    </div>
+  </div>
+
+  <div class="m-v-row row">
+    <div class="col-md-7 m-v-pic-cont">
+      <img src="{{ content.missionimg.url }}" alt="Mission Picture" class="m-v-pic">
+    </div>
+    <div class="col-md-5 m-v-text">
+      <h3 class="m-v-header">
+        {{content.local.missionh1}}
+      </h3>
+      <p class="m-v-desc">
+        {{content.local.missionp | styletext}}
       </p>
     </div>
   </div>
 
+  {% endcontent %}
+  <img class="triangle-abt-m-v" src="{{ 'images/triangles3.png' | alias }}" />
 </div>
 
 
 
-<div class=" ">
-
-</div>

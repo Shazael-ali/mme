@@ -23,7 +23,7 @@
                   font-size: 5vw;
                   margin-bottom: 5vw;
                 }
-                font-size: 1.9vw;
+                font-size: clamp(19px, 1.9vw, 46px);
                 font-weight: bolder;
                 margin-bottom: 1.8vw;
                 font-family: Museo500normal;
@@ -34,9 +34,10 @@
                   text-align: center;
                   padding-left: 0px;
                 }
+                font-size: clamp(16px, 1.1vw, 31px);
                 margin-bottom: 5.9vw;
                 padding-right: 11vw;
-                line-height: 27px;
+               // line-height: 27px;
             }
             .desc-btn{
                 @media (max-width: 767px) {
@@ -54,8 +55,7 @@
                 height: 3vw;
                 border-radius: 5px;
                 font-family: Museo300normal;
-                
-                font-size: 1vw;
+                font-size: clamp(14px, 1vw, 28px);
             }
         }
         .homeabout-pic{

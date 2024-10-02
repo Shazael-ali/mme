@@ -88,6 +88,7 @@ class PageLoader extends Widget
         z-index: 99999;
         transition: all .5s linear;
         opacity: 1;
+        background-color:black ; 
       }
 
       .page-loader.open {
@@ -106,7 +107,7 @@ class PageLoader extends Widget
         display: flex;
         flex-direction: column;
         /* gap: 100px; */
-        padding-top: 44px;
+       /*  padding-top: 44px; */
         justify-content: center;
         text-align: center; 
         align-items: center;
@@ -119,6 +120,7 @@ class PageLoader extends Widget
         aspect-ratio: 1;
         position: relative;
         background:url('images/logo.png') no-repeat center left;
+        background-size: 100%;
       }
   
       /* .page-loader .loader-wrapper .loader:before,
