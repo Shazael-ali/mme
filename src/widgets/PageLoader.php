@@ -88,7 +88,7 @@ class PageLoader extends Widget
         z-index: 99999;
         transition: all .5s linear;
         opacity: 1;
-        background-color:black ; 
+        background-color:white ; 
       }
 
       .page-loader.open {
@@ -119,7 +119,7 @@ class PageLoader extends Widget
         height: 120px;
         aspect-ratio: 1;
         position: relative;
-        background:url('images/logo.png') no-repeat center left;
+        background:url('images/logo-black2.png') no-repeat center left;
         background-size: 100%;
       }
   

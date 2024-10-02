@@ -139,7 +139,7 @@
     "src": "resources/js/tiers/website/startup/Bannerslider.ts"
   },
   "resources/js/tiers/website/startup/Bannersliderv2.ts": {
-    "file": "apps/bannersliderv2.5a4d8c4c.js",
+    "file": "apps/bannersliderv2.1aaad4d6.js",
     "imports": [
       "_app.a2539ea7.js",
       "_api.5048e876.js",

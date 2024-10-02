@@ -1,8 +1,4 @@
 .home-serv {
-  // background-repeat: no-repeat;
-  // background-size: 78%;
-  // background-position-x: 212%;
-  // background-position-y: 9vw;
   position: relative;
   .yellow-img {
     @media (max-width: 991px) {
@@ -11,7 +7,9 @@
     @media (max-width: 1270px) {
       height: 48vw;
     }
-
+    @media (min-width: 1800px) {
+        top: 6vw;
+    }
     position: absolute;
     top: 7vw;
     height: 46vw;

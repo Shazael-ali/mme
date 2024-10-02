@@ -158,7 +158,7 @@ onUnmounted(() => {
         background-size: 100% 100% !important;
         background-position: center;
         transition: background-image 0.5s ease-in-out;
-        padding-top: 18vw;
+        padding-top: 33vw;
         padding-left: 5vw;
         .homebanner-h1 {
             margin-bottom: 3vw;
