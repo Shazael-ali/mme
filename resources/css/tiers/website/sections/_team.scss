@@ -1,0 +1,54 @@
+.main-team{
+    width: 81%;
+    margin: auto;
+    max-width: 1350px;
+    padding-bottom: 125px;
+    .main-team-row{
+        .founder-pic-col{
+            @media (max-width: 991px) {
+                margin-top: 0;
+                display: flex;
+                justify-content: center;
+                margin-bottom: 35px;
+            }
+            margin-top: 15px;
+            .founder-pic{
+                width: 430px;
+                border-radius: 50%;
+                z-index: 8;
+                position: relative;
+            }
+        }
+        .founder-desc-col{
+            border-radius: 20px;
+            padding: 9% 126px 3% 260px;
+            box-shadow: 0px 2px 34px 0px rgba(0, 0, 0, 0.1);
+            margin-top: 15px;
+            @media (max-width: 991px) {
+                padding-inline: 126px;
+                text-align: center;
+            }
+            .founder-desc{
+                .founder-h1{
+                    font-family: "Montserrat", sans-serif;
+                    font-weight: 700;
+                    font-size: 50px;
+                    margin-bottom: 38px;
+                    color: #1D1D1B;
+                }    
+                .founder-p{
+                    font-family: 'Museo500normal';
+                }
+                .founder-name{
+                    font-family: 'Museo700normal';
+                }
+                .founder-sub-name{
+                    font-family: 'Museo300italic';
+                }
+                .signature{
+
+                }
+            }
+        }
+    }
+}

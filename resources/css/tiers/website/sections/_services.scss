@@ -86,10 +86,24 @@
     }
     .triangle-serv-featured{
         position: absolute;
-        width: 357px;
-        left: 0px;
+        width: 7vw;
+        left: -1px;
         z-index: 0;
-        top: -228px;
+        top: -244px;
+        height: 612px;
+        max-width: 95px;
+        @media (max-width: 1450px) {
+            width: 6vw;
+            left: 2px;
+            top: -222px;   
+            max-width: 82px;
+        }
+        @media (max-width: 1220px) {
+            top: -195px;
+        }
+        @media (max-width: 991px) {
+            display: none;
+        }
     }
 }
 .our-serv{
@@ -113,7 +127,7 @@
                 border-radius: 20px;
                 overflow: hidden;
                 height: 313px;
-                width: 432px;
+                width: auto;
                 a{
                     position: absolute;
                     width: 100% ;
@@ -134,7 +148,7 @@
                     background-color: #fed500;
                     font-family: 'Museo500normal';
                     font-size: 21px;
-                    width: 290px;
+                    width: 70%;
                     padding-block: 7px;
                     color: black;
                     padding-inline: 12px;

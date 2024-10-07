@@ -123,8 +123,14 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "url": "images/email.svg",
     "revision": "c4309055706a78f42ed840d0888caa60"
   }, {
+    "url": "images/event.jpg",
+    "revision": "c0955a20ebe7adea714732fcfc46cfbd"
+  }, {
     "url": "images/Facebook.svg",
     "revision": "fa6b8fd422ec711a3c996c7e7386201c"
+  }, {
+    "url": "images/founder.jpg",
+    "revision": "718fd12997cee744d2206caa9c118f89"
   }, {
     "url": "images/Frame.svg",
     "revision": "f2b8fba07876e896aeb64080574f1f0c"
@@ -146,6 +152,9 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
   }, {
     "url": "images/Instagram.svg",
     "revision": "6aae702b76e74825b7d267720086664e"
+  }, {
+    "url": "images/loader.png",
+    "revision": "23ba66005695acf3306830a159da45c0"
   }, {
     "url": "images/location.svg",
     "revision": "c0d2d29eaab9380145d3bbc74c6ab1c4"
@@ -204,23 +213,38 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "url": "images/serv1.jpg",
     "revision": "c132baabf39f55b0864ee175a4d725e3"
   }, {
+    "url": "images/signature.jpg",
+    "revision": "ab4415d806e1617058d5cd9ecc31b6a8"
+  }, {
     "url": "images/sms.svg",
     "revision": "de14b001a2967fd45d4737980f99de81"
+  }, {
+    "url": "images/team-banner.jpg",
+    "revision": "9d4dccff45ae88f680afb9787a8c2611"
   }, {
     "url": "images/tiktok.svg",
     "revision": "3ffe41cda86ebad8c7a4c30466b505bd"
   }, {
     "url": "images/triangles.png",
-    "revision": "351689b7cc61364cb6c3ae340fd4730f"
+    "revision": "770483c9921cb3ab6427f98fa78cf180"
   }, {
     "url": "images/triangles2.png",
-    "revision": "73b01a75cc619e5ff01878ee7b640aa0"
+    "revision": "3de6d16f5f8ffd5009b97bb2442b8278"
   }, {
     "url": "images/triangles3.png",
     "revision": "a5213c1da20d86db1a03442896001fe5"
   }, {
     "url": "images/triangles4.png",
-    "revision": "9e94d7ff424c20a5957cac2587fa4855"
+    "revision": "050f7075af03bcad37f5e32313018243"
+  }, {
+    "url": "images/triangles5.png",
+    "revision": "f9d6905c6e5253211f96dca3bfe0d885"
+  }, {
+    "url": "images/triangles6.png",
+    "revision": "885a244ebd28f0595b1e9bc7950546f9"
+  }, {
+    "url": "images/triangles7.png",
+    "revision": "db7b8003823eaa94d347d148af248525"
   }, {
     "url": "images/values-1.jpg",
     "revision": "70a599f5f70df1177b273c8c5e30fbc3"

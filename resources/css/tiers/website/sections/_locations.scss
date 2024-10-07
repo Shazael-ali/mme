@@ -43,36 +43,44 @@
       background-color: #fff;
       border-radius: 30px;
       width: 90%;
-      max-width: 1252px;
+      max-width: 1345px;
       margin: auto;
       height: 25vw;
       position: absolute;
       top: -30vw;
-      .form-col{
-         .locations{
-            .branches{
-               .selectbranche{
-
-               }
-               .selectbranches2{
-
-               }
-               .branch-data{
-                  .data-h4{
-                     font-size: 17px;
-                  }
-                  .data-pic{
-                     width: 23vw;
-                     height: 13vw;
-                     background-size: cover;
-                     border-radius: 10px;
-                  }
-                  .data-info{
-                     display: flex;
-                  }
-               }
-            }
+      .form-location-col{
+         padding-top: 80px;
+         padding-left: 80px;
+         .form-location-h2{
+            font-size: 26px;
+            font-weight: 600;
+            font-family:Museo500normal; 
+            color: #1D1D1B;
          }
+         // .locations{
+         //    .branches{
+         //       .selectbranche{
+
+         //       }
+         //       .selectbranches2{
+
+         //       }
+         //       .branch-data{
+         //          .data-h4{
+         //             font-size: 17px;
+         //          }
+         //          .data-pic{
+         //             width: 23vw;
+         //             height: 13vw;
+         //             background-size: cover;
+         //             border-radius: 10px;
+         //          }
+         //          .data-info{
+         //             display: flex;
+         //          }
+         //       }
+         //    }
+         // }
       }
       .map-col{
          .map-img{

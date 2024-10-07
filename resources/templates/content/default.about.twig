@@ -8,9 +8,9 @@
                    lang:lang}) }}
 
 <div class="about-section2 row" id="section2">
-  <img class="triangle-abt-row" src="{{ 'images/triangles2.png' | alias }}" />
   <div class="abt-row row">
     <div class="col-lg-4 col-12 abt-row-pic-1">
+      <img class="triangle-abt-row" src="{{ 'images/triangles2.png' | alias }}" />
       <img class="img-abt-row1" src='{{ content.abtusimg1.url }}'>
     </div>
     <div class="col-lg-4 col-12 abt-row-pic-2">
@@ -61,13 +61,14 @@
 </div>
 
 <div class="about-values">
+
   {% content "cms.contents.default.about" %}
   <h1 class="abt-values-h1">
     {{content.local.ourvalue}}
   </h1>
   {% endcontent %}
 
-  <img class="triangle-abt-values" src="{{ 'images/triangles3.png' | alias }}" />
+  <img class="triangle-abt-values" src="{{ 'images/triangles6.png' | alias }}" />
   <div class="abt-values-row row">
     {% contents type="about-values" sort="position" %}
     {% for content in contents %}
@@ -87,71 +88,6 @@
     </div>
     {% endfor %}
     {% endcontents %}
-    {# <div class="abt-values-card-col col-4">
-      <div class="abt-values-card">
-        <div class="abt-values-pic" style="background-image: url('{{ 'images/values-1.png' | alias }}');">
-
-        </div>
-        <div class="abt-values-header">
-          Customer Centricity
-        </div>
-        <p class="abt-values-p">
-          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quam quos voluptates recusandae id sed labore quidem! Consequatur deleniti ducimus et!
-        </p>
-      </div>
-    </div> #}
-    {# <div class="abt-values-card-col col-4">
-      <div class="abt-values-card">
-        <div class="abt-values-pic" style="background-image: url('{{ 'images/values-1.png' | alias }}');">
-
-        </div>
-        <div class="abt-values-header">
-          Customer Centricity
-        </div>
-        <p class="abt-values-p">
-          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quam quos voluptates recusandae id sed labore quidem! Consequatur deleniti ducimus et!
-        </p>
-      </div>
-    </div>
-    <div class="abt-values-card-col col-4">
-      <div class="abt-values-card">
-        <div class="abt-values-pic" style="background-image: url('{{ 'images/values-1.png' | alias }}');">
-
-        </div>
-        <div class="abt-values-header">
-          Customer Centricity
-        </div>
-        <p class="abt-values-p">
-          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quam quos voluptates recusandae id sed labore quidem! Consequatur deleniti ducimus et!
-        </p>
-      </div>
-    </div>
-    <div class="abt-values-card-col col-4">
-      <div class="abt-values-card">
-        <div class="abt-values-pic" style="background-image: url('{{ 'images/values-1.png' | alias }}');">
-
-        </div>
-        <div class="abt-values-header">
-          Customer Centricity
-        </div>
-        <p class="abt-values-p">
-          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quam quos voluptates recusandae id sed labore quidem! Consequatur deleniti ducimus et!
-        </p>
-      </div>
-    </div>
-    <div class="abt-values-card-col col-4">
-      <div class="abt-values-card">
-        <div class="abt-values-pic" style="background-image: url('{{ 'images/values-1.png' | alias }}');">
-
-        </div>
-        <div class="abt-values-header">
-          Customer Centricity
-        </div>
-        <p class="abt-values-p">
-          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quam quos voluptates recusandae id sed labore quidem! Consequatur deleniti ducimus et!
-        </p>
-      </div>
-    </div> #}
   </div>
 </div>
 
@@ -170,6 +106,7 @@
     <div class="col-md-7 m-v-pic-cont">
       <img src="{{ content.visionimg.url }}" alt="Vision Picture" class="m-v-pic">
     </div>
+    <img class="triangle-abt-m-v-1" src="{{ 'images/triangles3.png' | alias }}" />
   </div>
 
   <div class="m-v-row row">

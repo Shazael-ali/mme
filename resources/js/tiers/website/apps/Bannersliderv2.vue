@@ -145,12 +145,14 @@ onUnmounted(() => {
     background-size: 100% 100% ;
     height: 59vw;
     width: 100%;
+    -webkit-transition: all 0.5s ease-in-out;
+    -o-transition: all 0.5s ease-in-out;
     transition: all 0.5s ease-in-out;
     .homebanner {
         @media (max-width: 767px) {
             background-size: 100% 100% !important;
             padding-left: 0px;
-            padding-top: 81vw;
+            padding-top: 135vw;
             background: linear-gradient(90deg, rgba(0,0,0,0.5242471988795518) 100%, rgba(0,212,255,1) 100%);
         }
         height: 100%;
@@ -199,9 +201,8 @@ onUnmounted(() => {
             gap: 2px;
             button {
                 background: rgb(0, 0, 0);
-                //border: 1px rgb(0, 0, 0) solid;
                 border: 0;
-                height: 13px;
+                height: 13px !important;
                 width: 13px;
                 border-radius: 50%;
                 margin-right: 8px;
@@ -211,23 +212,8 @@ onUnmounted(() => {
                     display: none;
                 }
                 &.active {
-                    //border: #000000 1px solid;
-                    // justify-content: center;
-                    // align-items: center;
-                    // padding: 0px;
-                    // height: 13px;
-                    // width: 13px;
                     background: black;
                     opacity: 1;
-                    // .sub-dot {
-                    //     background-color: #020201;
-                    //     height: 80%;
-                    //     width: 80%;
-                    //     border-radius: 50%;
-                    //     display: block;
-                    //     margin: auto;
-                    //     margin-top: 0px;
-                    // }
                 }
             }
         }

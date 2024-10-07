@@ -20,18 +20,12 @@ onMounted(() => {
     selectElement.value.addEventListener('change', (event) => {
       if (selectElement.value && stateSelected.value) {
         const selectedOption = selectElement.value.options[selectElement.value.selectedIndex];
-        //console.log(`Option with id ${selectedOption.id} is selected.`);
-        
         stateSelected.value.id = selectedOption.id;
-        //console.log(`stateSelected id is now set to: ${stateSelected.value.id}`);
-        //console.log(`Structure of branches: `, brancheOptions);
-
         filterBrancheOptions(selectedOption.id);
         hideAllBranchData(); 
       }
     });
   } else {
-    //console.error('Select element not found.');
   }
 
   if (stateSelected.value) {

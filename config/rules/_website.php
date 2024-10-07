@@ -30,4 +30,18 @@ return [
             "id" => "cms.contents.default.details-service",
         ],
     ],
+    [
+        "route" => "/default/content",
+        "pattern" => "team",
+        "defaults" => [
+            "id" => "cms.contents.default.team",
+        ],
+    ],
+    [
+        "route" => "/default/content",
+        "pattern" => "news",
+        "defaults" => [
+            "id" => "cms.contents.default.news",
+        ],
+    ],
 ];

@@ -24,7 +24,7 @@
             width: 79%;
             margin-bottom:9vw;
         }
-        width: 67%;
+        width: 59%;
         text-align: center;
         margin: auto;
         font-size: clamp(13px, 1.1vw, 31px);
@@ -51,10 +51,10 @@
             position: relative;
             .triangle-home-why{
                 position: absolute;
-                left: -76px;          
+                left: -80px;
                 top: -91px;
                 z-index: -3;
-                width: 348px;
+                width: 278px;
                 @media (max-width: 991px) {
                     display: none;
                 }

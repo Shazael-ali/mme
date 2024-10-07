@@ -16,7 +16,7 @@ const isMobile = () => {
         return false;
     }
 }
-
+console.log(props)
 const formatDescription = (description: string) => {
   return description.replace(/\/nextline\//g, '<br>');
 };
@@ -86,6 +86,7 @@ const formatDescription = (description: string) => {
     background: linear-gradient(90deg, rgba(0,0,0,0.5242471988795518) 100%, rgba(0,212,255,1) 100%);
     padding-top: 18vw;
     padding-inline: 5vw;
+    
     .aboutbanner-h1{
         margin-bottom: 3vw;
         width: fit-content;

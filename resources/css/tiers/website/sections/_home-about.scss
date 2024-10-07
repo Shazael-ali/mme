@@ -26,7 +26,7 @@
                 font-size: clamp(19px, 1.9vw, 46px);
                 font-weight: bolder;
                 margin-bottom: 1.8vw;
-                font-family: Museo500normal;
+                font-family: 'Museo500normal';
             }
             .desc-p{
                 @media (max-width: 767px) {
@@ -54,8 +54,9 @@
                 width: 13vw;
                 height: 3vw;
                 border-radius: 5px;
-                font-family: Museo300normal;
+                font-family: 'Museo300normal';
                 font-size: clamp(14px, 1vw, 28px);
+                color: black !important;
             }
         }
         .homeabout-pic{

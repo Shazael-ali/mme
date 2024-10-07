@@ -119,15 +119,12 @@
     {% endcontents %}
   </div>
 
-  <img class="img-hist-1" src="{{ 'images/triangles3.png' | alias }}" />
-  <img class="img-hist-2" src="{{ 'images/triangles3.png' | alias }}" />
+  <img class="img-hist-1" alt="image" src="{{ 'images/triangles3.png' | alias }}" />
+  <img class="img-hist-2" alt="image" src="{{ 'images/triangles3.png' | alias }}" />
 </div>
 
-  {% if language() == "ar" %}
-  <div class="home-privacy" style="overflow:hidden; ">
-  {% else %}
+
   <div class="home-privacy">
-    {% endif %}
     {% contents type="home" limit=1 sort="position" %}
     {% for content in contents %}
     <h1 class='priv-h1'>
@@ -168,8 +165,8 @@
     {% endfor %}
     {% endcontents %}
 
-    <img class="img-priv-1" src="{{ 'images/triangles3.png' | alias }}" />
-    <img class="img-priv-2" src="{{ 'images/triangles3.png' | alias }}" />
+    <img class="img-priv-1" alt="image" src="{{ 'images/triangles3.png' | alias }}" />
+    <img class="img-priv-2" alt="image" src="{{ 'images/triangles3.png' | alias }}" />
 
   </div>
 
@@ -207,8 +204,8 @@
     {% endfor %}
     {% endcontents %}
 
-    <img class="img-faq-1" src="{{ 'images/triangles3.png' | alias }}" />
-    <img class="img-faq-2" src="{{ 'images/triangles3.png' | alias }}" />
+    <img class="img-faq-1" alt="image" src="{{ 'images/triangles3.png' | alias }}" />
+    <img class="img-faq-2" alt="image" src="{{ 'images/triangles3.png' | alias }}" />
 
   </div>
   {{'faq' | vue}}

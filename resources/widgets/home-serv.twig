@@ -1,7 +1,7 @@
 {% contents type="home" limit=1 sort="position" %}
 {% for content in contents %}
 <div class="home-serv"  lang="{{ language() }}">
-  <img src="{{ 'images/yellowframe.png' | alias }}" class="yellow-img"/>
+  <img src="{{ 'images/yellowframe.png' | alias }}" alt="Image" class="yellow-img"/>
   <h1 class="serv-h1"> {{content.local.servh}} </h1> 
   <p class="serv-p">
     {{content.local.servp}}

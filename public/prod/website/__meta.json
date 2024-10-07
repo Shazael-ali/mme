@@ -110,7 +110,7 @@
     "file": "chunk/strings.bf0433fd.js"
   },
   "resources/js/tiers/website/startup/Banner.ts": {
-    "file": "apps/banner.a45091c1.js",
+    "file": "apps/banner.d73416ae.js",
     "imports": [
       "_app.a2539ea7.js",
       "_m597d4b2d54932809.c1ec8696.js",
@@ -139,7 +139,7 @@
     "src": "resources/js/tiers/website/startup/Bannerslider.ts"
   },
   "resources/js/tiers/website/startup/Bannersliderv2.ts": {
-    "file": "apps/bannersliderv2.1aaad4d6.js",
+    "file": "apps/bannersliderv2.dea5e4e4.js",
     "imports": [
       "_app.a2539ea7.js",
       "_api.5048e876.js",
@@ -171,6 +171,25 @@
     ],
     "isEntry": true,
     "src": "resources/js/tiers/website/startup/Branches.ts"
+  },
+  "resources/js/tiers/website/startup/Branches_v2.ts": {
+    "file": "apps/branches_v2.a9367843.js",
+    "imports": [
+      "_app.a2539ea7.js",
+      "_api.5048e876.js",
+      "_m597d4b2d54932809.c1ec8696.js",
+      "_m05d145dba0ac72e9.24b7bdf3.js",
+      "_m0361d74c90921ad7.5491ccc8.js",
+      "_m3f30a9aba5a92860.71ba0ef2.js",
+      "_m502f33b25d7248f3.551bf7ec.js",
+      "_m68705abf88c5baf4.3657d846.js",
+      "_mb65ad4d611c0eddb.9a34c1d6.js",
+      "_m110db13e4dc1cf62.8746c87e.js",
+      "_CloseButton.vue_vue_type_script_setup_true_lang.f6b31744.js",
+      "_m7ff43e3c2ceb3da7.a8f58263.js"
+    ],
+    "isEntry": true,
+    "src": "resources/js/tiers/website/startup/Branches_v2.ts"
   },
   "resources/js/tiers/website/startup/Content.ts": {
     "file": "apps/content.05228dcf.js",

@@ -99,7 +99,14 @@ class PageLoader extends Widget
         pointer-events: none;
         opacity: 0;
       }
-
+      @keyframes scale {
+        from {
+        transform: scale(0.8);
+       }
+       to {
+         transform: scale(0.7);
+        }
+        }
       .page-loader .loader-wrapper{
         position: relative;
         margin: 0 auto;
@@ -111,16 +118,18 @@ class PageLoader extends Widget
         justify-content: center;
         text-align: center; 
         align-items: center;
-        background-size:100%;
+        background-size:contain;
+        animation: scale 1.7s infinite alternate;
+        /* animation : rotate 5s linear infinite */
       }
 
       .page-loader .loader-wrapper .loader {
-        width: 200px;
-        height: 120px;
+        width: 214px;
+        height: 178px;
         aspect-ratio: 1;
         position: relative;
-        background:url('images/logo-black2.png') no-repeat center left;
-        background-size: 100%;
+        background:url('images/loader.png') no-repeat center left;
+        background-size: contain ;
       }
   
       /* .page-loader .loader-wrapper .loader:before,
