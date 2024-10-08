@@ -14,7 +14,7 @@
       faq.classList.toggle('active');
 
       quests.forEach((otherQuest, otherIndex) => {
-        if (otherIndex !== index) { // Compare the indices
+        if (otherIndex !== index) { 
           const otherAnsw = answs[otherIndex]as HTMLElement;
           const otherFaq = faqs[otherIndex];
 

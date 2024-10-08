@@ -7,11 +7,12 @@ use DeviceDetector\Parser\Device\Console;
 class FormController extends Controller
 {
     public function actionSendForm()
-    { 
+    {
+        
         $data = post('formData');
-        $subject = 'MME Form Message';
+        $subject = 'MME  Form Message';
         sendEmail([param('senderEmail') => param('senderName')], $subject, 'contact-form', ['data' => $data]);
-        return 'success';
+        return  "success";
     }
 
 }

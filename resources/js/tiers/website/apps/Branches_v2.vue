@@ -1,27 +1,353 @@
 <script setup lang="ts">
 import { api } from '@/lib/api';
-import { onMounted, ref } from 'vue';
+import { onMounted, ref, watch } from 'vue';
 import { defineProps } from "vue";
 
 const props = defineProps({
-   lang:{type:String , required : true }
+    lang: { type: String, required: true }
 });
 
 const branches = ref<any>([]);
+const filteredBranches = ref<any>([]);
+const selectedCity = ref('');
+const isFirstSelection = ref(true);
+
 const fetchbranches = () => {
     let apiUrl = `/branches?expand=local&sort=position,local.titl&lang=${props.lang}`;
     api().get(apiUrl).then(({ data }: any) => {
         branches.value = data;
-        console.log(branches.value);
+        filteredBranches.value = data;
+        console.log('Fetched branches:', branches.value);
     });
+};
+
+const hideDefaultOption = () => {
+    const defaultOption = document.getElementById('default');
+    if (!defaultOption) return;
+
+    if (isFirstSelection.value) {
+        defaultOption.style.display = "none";
+        isFirstSelection.value = false;
+    } else {
+        defaultOption.textContent = 'All';
+        defaultOption.style.display = 'block';
+    }
+};
+
+const filterBranches = (event: Event) => {
+    const target = event.target as HTMLSelectElement;
+    const selectedCityId = target.value;
+    selectedCity.value = selectedCityId;
+    hideDefaultOption();
+
+    if (selectedCityId === 'default' || selectedCityId === '') {
+        filteredBranches.value = branches.value;
+    } else {
+        filteredBranches.value = branches.value.filter((branch: any) =>
+            branch.attrs.city === selectedCityId
+        );
+    }
+
+    //console.log('Selected city:', selectedCityId);
+    //console.log('Filtered branches:', filteredBranches.value);
+};
+
+const showBranche = (event: Event) => {
+    const showArea: HTMLElement | null = document.getElementById('branche');
+
+    const selectedBranchId = (event.target as HTMLSelectElement).value;
+    const selectedBranch = filteredBranches.value.find((branch: any) => branch.id == selectedBranchId);
+    if (selectedBranch) {
+
+        if (showArea) {
+            showArea.style.display = 'block';
+            const imgElement = showArea.querySelector('.branche-img') as HTMLImageElement;
+            if (imgElement) {
+                imgElement.src = selectedBranch.attrs.brancheimg.url;
+            } else {
+                console.error('Image element not found');
+            }
+
+            const LocationElement = showArea.querySelector('.data-location') as HTMLImageElement;
+            if (LocationElement) {
+                LocationElement.textContent = selectedBranch.local.excerpt;
+            } else {
+                console.error('Location element not found');
+            }
+
+            const emailElement = showArea.querySelector('.data-email') as HTMLImageElement;
+            if (emailElement) {
+                emailElement.textContent = selectedBranch.local.attrs.locaemail;
+            } else {
+                console.error('Email element not found');
+            }
+
+            const phoneElement = showArea.querySelector('.data-phone') as HTMLImageElement;
+            if (phoneElement) {
+                phoneElement.textContent = selectedBranch.local.attrs.locaphone;
+            } else {
+                console.error('Phone element not found');
+            }
+        }
+    }
 };
 onMounted(() => {
     fetchbranches();
-});
-</script>
-<template>
+    const defaultOption = document.getElementById('default');
+    const defaultOptionBranche = document.getElementById('default-branche');
 
+    if (defaultOption) {
+        defaultOption.style.display = "none";
+    }
+
+    if (defaultOptionBranche) {
+        defaultOptionBranche.style.display = 'none';
+    }
+
+});
+
+</script>
+
+<template>
+    <div class="map-sec row">
+        <div class="form-location-col col-6">
+            <h2 class="form-location-h2">
+                Visit your nearset branch
+            </h2>
+            <div class='locations'>
+                <h4 class="branches_v2-h4">City</h4>
+                <select class='selectcity' @change="filterBranches">
+                    <option id='default' value="default">
+                        Choose the city
+                    </option>
+                    <option id='beirut' value="beirut">
+                        Beirut
+                    </option>
+                    <option id='mount' value="mount">
+                        Mount Lebanon
+                    </option>
+                    <option id='north' value="north">
+                        North Governorate
+                    </option>
+                    <option id='south' value="south">
+                        South Governorate
+                    </option>
+                    <option id='bekaa' value="bekaa">
+                        Bekaa
+                    </option>
+                    <option id='nabatieh' value="nabatieh">
+                        Nabatieh
+                    </option>
+                    <option id='akkar' value="akkar">
+                        Akkar
+                    </option>
+                    <option id='baalbek' value="baalbek">
+                        Baalbek-El Hermel
+                    </option>
+                </select>
+
+                <h4 class="branches_v2-h4">Branches</h4>
+                <select class='selectbranche' @change="showBranche">
+                    <option id='default-branche' value="default">
+
+                    </option>
+                    <option v-for="branch in filteredBranches" :key="branch.id" :value="branch.id">
+                        {{ branch.local.title }}
+                    </option>
+                </select>
+
+                <h4 class="branches_details-h4">Branche Details</h4>
+                <div class="branche" id="branche">
+                    <img src="" alt="Branche Image" loading="eager" class="branche-img">
+                    <div class="data-line">
+                        <div class="svg-data">
+                            <svg width="18" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M9.9999 11.8083C8.2249 11.8083 6.7749 10.3667 6.7749 8.58334C6.7749 6.8 8.2249 5.36667 9.9999 5.36667C11.7749 5.36667 13.2249 6.80834 13.2249 8.59167C13.2249 10.375 11.7749 11.8083 9.9999 11.8083ZM9.9999 6.61667C8.91657 6.61667 8.0249 7.5 8.0249 8.59167C8.0249 9.68334 8.90824 10.5667 9.9999 10.5667C11.0916 10.5667 11.9749 9.68334 11.9749 8.59167C11.9749 7.5 11.0832 6.61667 9.9999 6.61667Z"
+                                    fill="#292D32" />
+                                <path
+                                    d="M9.9999 18.9667C8.76657 18.9667 7.5249 18.5 6.55824 17.575C4.0999 15.2083 1.38324 11.4333 2.40824 6.94166C3.33324 2.86666 6.89157 1.04166 9.9999 1.04166C9.9999 1.04166 9.9999 1.04166 10.0082 1.04166C13.1166 1.04166 16.6749 2.86666 17.5999 6.94999C18.6166 11.4417 15.8999 15.2083 13.4416 17.575C12.4749 18.5 11.2332 18.9667 9.9999 18.9667ZM9.9999 2.29166C7.5749 2.29166 4.45824 3.58332 3.63324 7.21666C2.73324 11.1417 5.1999 14.525 7.43324 16.6667C8.8749 18.0583 11.1332 18.0583 12.5749 16.6667C14.7999 14.525 17.2666 11.1417 16.3832 7.21666C15.5499 3.58332 12.4249 2.29166 9.9999 2.29166Z"
+                                    fill="#292D32" />
+                            </svg>
+                        </div>
+                        <div class="data-location">
+
+                        </div>
+                    </div>
+                    <div class="data-line">
+                        <div class="svg-data">
+                            <svg width="18" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M14.1665 17.7083H5.83317C2.7915 17.7083 1.0415 15.9583 1.0415 12.9167V7.08332C1.0415 4.04166 2.7915 2.29166 5.83317 2.29166H14.1665C17.2082 2.29166 18.9582 4.04166 18.9582 7.08332V12.9167C18.9582 15.9583 17.2082 17.7083 14.1665 17.7083ZM5.83317 3.54166C3.44984 3.54166 2.2915 4.69999 2.2915 7.08332V12.9167C2.2915 15.3 3.44984 16.4583 5.83317 16.4583H14.1665C16.5498 16.4583 17.7082 15.3 17.7082 12.9167V7.08332C17.7082 4.69999 16.5498 3.54166 14.1665 3.54166H5.83317Z"
+                                    fill="#1D1D1B" />
+                                <path
+                                    d="M9.99998 10.725C9.29998 10.725 8.59165 10.5083 8.04998 10.0666L5.44164 7.98331C5.17498 7.76664 5.12498 7.37497 5.34165 7.10831C5.55831 6.84164 5.94998 6.79164 6.21665 7.00831L8.82497 9.09164C9.45831 9.59998 10.5333 9.59998 11.1666 9.09164L13.775 7.00831C14.0416 6.79164 14.4416 6.83331 14.65 7.10831C14.8666 7.37497 14.825 7.77498 14.55 7.98331L11.9416 10.0666C11.4083 10.5083 10.7 10.725 9.99998 10.725Z"
+                                    fill="#1D1D1B" />
+                            </svg>
+                        </div>
+                        <div class="data-email">
+
+
+                        </div>
+                    </div>
+                    <div class="data-line">
+                        <div class="svg-data">
+                            <svg width="18" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M12.5002 18.9583H7.50016C3.82516 18.9583 2.7085 17.8417 2.7085 14.1667V5.83332C2.7085 2.15832 3.82516 1.04166 7.50016 1.04166H12.5002C16.1752 1.04166 17.2918 2.15832 17.2918 5.83332V14.1667C17.2918 17.8417 16.1752 18.9583 12.5002 18.9583ZM7.50016 2.29166C4.51683 2.29166 3.9585 2.85832 3.9585 5.83332V14.1667C3.9585 17.1417 4.51683 17.7083 7.50016 17.7083H12.5002C15.4835 17.7083 16.0418 17.1417 16.0418 14.1667V5.83332C16.0418 2.85832 15.4835 2.29166 12.5002 2.29166H7.50016Z"
+                                    fill="#1D1D1B" />
+                                <path
+                                    d="M11.6668 5.20834H8.3335C7.99183 5.20834 7.7085 4.92501 7.7085 4.58334C7.7085 4.24168 7.99183 3.95834 8.3335 3.95834H11.6668C12.0085 3.95834 12.2918 4.24168 12.2918 4.58334C12.2918 4.92501 12.0085 5.20834 11.6668 5.20834Z"
+                                    fill="#292D32" />
+                                <path
+                                    d="M10.0002 16.55C8.94183 16.55 8.0835 15.6917 8.0835 14.6333C8.0835 13.575 8.94183 12.7167 10.0002 12.7167C11.0585 12.7167 11.9168 13.575 11.9168 14.6333C11.9168 15.6917 11.0585 16.55 10.0002 16.55ZM10.0002 13.9583C9.6335 13.9583 9.3335 14.2583 9.3335 14.625C9.3335 14.9917 9.6335 15.2917 10.0002 15.2917C10.3668 15.2917 10.6668 14.9917 10.6668 14.625C10.6668 14.2583 10.3668 13.9583 10.0002 13.9583Z"
+                                    fill="#292D32" />
+                            </svg>
+                        </div>
+                        <div class="data-phone">
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="map-col col-6">
+            <iframe  class='map-img' 
+                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1696158.2703091716!2d34.52800720798199!3d33.86880979884295!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x151f17028422aaad%3A0xcc7d34096c00f970!2sLebanon!5e0!3m2!1sen!2slb!4v1728304974413!5m2!1sen!2slb&zoom=6" 
+                     width="400" 
+                     height="800" 
+                     style="border:0;border-radius: 6px;"  
+                     loading="lazy" 
+                     referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </div>
 </template>
 <style scoped lang="scss">
-    
+   .map-sec{
+      background-color: #fff;
+      border-radius: 30px;
+      width: 90%;
+      max-width: 1345px;
+      margin: auto;
+      height: fit-content;
+      position: absolute;
+      top: -30vw;
+      box-shadow: 0px 2px 34px #0000001f;
+      right: 0;
+      left: 0;
+      .form-location-col{
+         padding-top: 80px;
+         padding-left: 80px;
+         .form-location-h2{
+            font-size: 26px;
+            font-weight: 600;
+            font-family:Museo500normal; 
+            color: #1D1D1B;
+            margin-bottom: 42px;
+         }
+         .locations{
+            
+            .branches_v2-h4 {
+               font-size: 17px;
+               color: #1D1D1B;
+               font-family: Museo500normal;
+           }
+           
+           .selectcity {
+               background-color: #F2F2F2;
+               border: 0;
+               width: 90%;
+               height: 53px;
+               margin-top: 3px;
+               border-radius: 7px;
+               font-size: 18px;
+               padding-inline: 14px;
+               color: #868686;
+               -webkit-appearance: none;
+               -moz-appearance: none;
+               appearance: none;
+               background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23000000' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+               background-repeat: no-repeat;
+               background-position: right 0.5rem center;
+               background-size: 1.5em;
+               margin-bottom: 30px;
+           
+               &:focus {
+                   outline: none;
+                   border-color: transparent;
+               }
+           }
+           
+           .selectbranche {
+               background-color: #F2F2F2;
+               border: 0;
+               width: 90%;
+               height: 53px;
+               margin-top: 3px;
+               border-radius: 7px;
+               font-size: 18px;
+               padding-inline: 14px;
+               color: #868686;
+               -webkit-appearance: none;
+               -moz-appearance: none;
+               appearance: none;
+               background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23000000' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+               background-repeat: no-repeat;
+               background-position: right 0.5rem center;
+               background-size: 1.5em;
+               margin-bottom: 30px;
+           
+               &:focus {
+                   outline: none;
+                   border-color: transparent;
+               }
+           }
+           
+           .branche {
+               display: none;
+               border: 1px solid #E6E6E6;
+               width: 60%;
+               overflow: hidden;
+               margin-top: 20px;
+               border-radius: 8px;
+               padding-bottom: 18px;
+               margin-bottom: 90px;
+               .branche-img {
+                   width: 100%;
+                   max-height: 325px;
+               }
+           
+               .data-line {
+                   display: flex;
+                   gap: 12px;
+                   margin-top: 12px;
+           
+                   .svg-data {
+                       display: flex;
+                       justify-content: center;
+                       align-items: center;
+                       background: #FFD500;
+                       padding: 3px;
+                       border-radius: 5px;
+                       margin-left: 14px;
+                   }
+               }
+           }
+           
+           .branches_details-h4 {
+               display: none;
+           }
+         }
+      }
+      .map-col{
+         margin-bottom: 20px;
+         .map-img{
+           width: 91%;
+           margin-top: 3vw;
+         }
+      }
+   }
+
 </style>

@@ -44,4 +44,12 @@ return [
             "id" => "cms.contents.default.news",
         ],
     ],
+    [
+        "route" => "/default/content",
+        "pattern" => "faq",
+        "defaults" => [
+            "type" => "faq",
+        ],
+    ],
+
 ];

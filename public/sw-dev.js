@@ -111,6 +111,9 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "url": "images/arrow-circle-right.svg",
     "revision": "524297a8758c70559f6cc8567c2742e9"
   }, {
+    "url": "images/arrow-down.png",
+    "revision": "0b7fde32bdfdd62d2e7a4638f3e63f2e"
+  }, {
     "url": "images/arrow-right.svg",
     "revision": "cb55caeae3dab0f32627283a8d801e35"
   }, {
@@ -120,6 +123,12 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "url": "images/Banner.jpg",
     "revision": "930a4cfdbe55d3789f3c5a7d8072e19a"
   }, {
+    "url": "images/details-banner.jpg",
+    "revision": "e72714e83cc035e871106c7a3383a52f"
+  }, {
+    "url": "images/email-svg.svg",
+    "revision": "ba3e9b0bc3307c6892bbe180b1b3e501"
+  }, {
     "url": "images/email.svg",
     "revision": "c4309055706a78f42ed840d0888caa60"
   }, {
@@ -128,6 +137,15 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
   }, {
     "url": "images/Facebook.svg",
     "revision": "fa6b8fd422ec711a3c996c7e7386201c"
+  }, {
+    "url": "images/faq-1.jpg",
+    "revision": "0c8b3190640130a89b32be2231875953"
+  }, {
+    "url": "images/faq-banner.jpg",
+    "revision": "ba7f39b89a72c1827a818c278c206a9a"
+  }, {
+    "url": "images/form-pic.jpg",
+    "revision": "cdbe3104807953ef84430214cf2180de"
   }, {
     "url": "images/founder.jpg",
     "revision": "718fd12997cee744d2206caa9c118f89"
@@ -155,6 +173,9 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
   }, {
     "url": "images/loader.png",
     "revision": "23ba66005695acf3306830a159da45c0"
+  }, {
+    "url": "images/location-svg.svg",
+    "revision": "5639938d43252477f2e1d4f5c14628c9"
   }, {
     "url": "images/location.svg",
     "revision": "c0d2d29eaab9380145d3bbc74c6ab1c4"
@@ -207,6 +228,9 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "url": "images/our-serv6.jpg",
     "revision": "6fbc87f5f028d04caaa4359f03beaae8"
   }, {
+    "url": "images/phone-svg.svg",
+    "revision": "f114c3f7088a4b60b587ca3e8163e167"
+  }, {
     "url": "images/phone.svg",
     "revision": "93b6c4adf74c64d9a886ff2267114453"
   }, {
@@ -228,6 +252,9 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "url": "images/triangles.png",
     "revision": "770483c9921cb3ab6427f98fa78cf180"
   }, {
+    "url": "images/triangles10.png",
+    "revision": "e245dc2bdb4a4b568651c11eed6c5282"
+  }, {
     "url": "images/triangles2.png",
     "revision": "3de6d16f5f8ffd5009b97bb2442b8278"
   }, {
@@ -245,6 +272,12 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
   }, {
     "url": "images/triangles7.png",
     "revision": "db7b8003823eaa94d347d148af248525"
+  }, {
+    "url": "images/triangles8.png",
+    "revision": "8f249ffced090d0bef0a95e9c8482787"
+  }, {
+    "url": "images/triangles9.png",
+    "revision": "3aad110c5b6cacc4df30fbb596fad91b"
   }, {
     "url": "images/values-1.jpg",
     "revision": "70a599f5f70df1177b273c8c5e30fbc3"

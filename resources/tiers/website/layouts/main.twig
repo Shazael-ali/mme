@@ -18,7 +18,7 @@
 		{{ "Team" | t | link("/default/content", {id: 'cms.contents.default.team'})}}
 		{{ "News" | t | link("/default/content", {id: 'cms.contents.default.news'})}}
 		{{ "Locations" | t | link("/default/contents", {type : 'location'})}}
-		{{ "FAQ" | t | link("/default/content", {id: 'cms.contents.default.about'})}}
+		{{ "FAQ" | t | link("/default/content", {type : 'faq'})}}
 		{{ "Contact Us" | t | link("/default/content", {id: 'cms.contents.default.about'})}}
 		<button class="close-icon">&times;</button>
 	</div>
@@ -38,7 +38,7 @@
 					{{ "Team" | t | link("/default/content", {id: 'cms.contents.default.team'})}}
 					{{ "News" | t | link("/default/content", {id: 'cms.contents.default.news'})}}
 					{{ "Locations" | t | link("/default/contents", {type : 'location'})}}
-					{{ "FAQ" | t | link("/default/content", {id: 'cms.contents.default.about'})}}
+					{{ "FAQ" | t | link("/default/content", {type : 'faq'})}}
 				</div>
 			</div>
 			<div class="col-5 col-lg-4 col-lang">
@@ -100,7 +100,7 @@
 						{{ "Team" | t | link("/default/content", {id: 'cms.contents.default.team'})}}
 						{{ "News" | t | link("/default/content", {id: 'cms.contents.default.news'})}}
 						{{ "Locations" | t | link("/default/contents", {type : 'location'})}}
-						{{ "FAQ" | t | link("/default/content", {id: 'cms.contents.default.about'})}}
+						{{ "FAQ" | t | link("/default/content", {type : 'faq'})}}
 					</div>
 				</div>
 				{% if language() == "ar" %}
@@ -328,7 +328,7 @@
 				Copyright &copy; {{ '2024. All rights reserved' | t }}
 			</div>
 			<div class="col-12 col-lg-4 pw">
-				{{ 'Powerd by' | t }}<a href="https://codendot.com" target="_blank"> Codendot</a>
+				{{ 'Powered by' | t }}<a href="https://codendot.com" target="_blank"> Codendot</a>
 			</div>
 		</div>
 	</div>

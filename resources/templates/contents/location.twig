@@ -25,150 +25,21 @@
   </div>
 
   <div class="section2">
-    <div class="map-sec row">
-
-      <div class="form-location-col col-6">
-        <h2 class="form-location-h2">
-          Visit your nearset branch
-        </h2>
-        <div class='locations'>
-          {% set lang = language() %}
-          {{'branches_v2' | vue ({lang : lang}) }}
-          {# <div class='branches '>
-
-            <select class='selectbranche'>
-
-              <option id='default'>
-                Choose the city
-              </option>
-
-              <option id='beirut'>
-                Beirut
-              </option>
-
-              <option id='mount'>
-                Mount Lebanon
-              </option>
-
-              <option id='north'>
-                North Governorate
-              </option>
-
-              <option id='south'>
-                South Governorate
-              </option>
-
-              <option id='bekaa'>
-                Bekaa
-              </option>
-
-              <option id='nabatieh'>
-                Nabatieh
-              </option>
-
-              <option id='akkar'>
-                Akkar
-              </option>
-
-              <option id='baalbek'>
-                Baalbek-Hermel
-              </option>
-
-            </select>
-
-            <br>
-
-            <select class='selectbranches2' id='default'>
-              {% contents type="location" sort="position" %}
-              {% for content in contents %}
-              <option class='branche' id='{{ content.city }}' value='{{ content.id }}'>
-                {{content.local.title}}
-              </option>
-              {% endfor %}
-              {% endcontents %}
-            </select>
-
-            <br>
-
-            {% contents type="location" sort="position" %}
-            {% for content in contents %}
-            <div class='branch-data' data-id='{{ content.id }}'>
-
-              <h4 class='data-h4'>
-                Branches Result
-              </h4>
-
-              <div class='data-pic' style="background-image: url('{{content.brancheimg.url}}');">
-              </div>
-
-              <div class="data-info">
-                <div class="info-icon">
-                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path
-                      d="M10.0004 11.8084C8.22539 11.8084 6.77539 10.3667 6.77539 8.58337C6.77539 6.80003 8.22539 5.3667 10.0004 5.3667C11.7754 5.3667 13.2254 6.80837 13.2254 8.5917C13.2254 10.375 11.7754 11.8084 10.0004 11.8084ZM10.0004 6.6167C8.91706 6.6167 8.02539 7.50003 8.02539 8.5917C8.02539 9.68337 8.90872 10.5667 10.0004 10.5667C11.0921 10.5667 11.9754 9.68337 11.9754 8.5917C11.9754 7.50003 11.0837 6.6167 10.0004 6.6167Z"
-                      fill="#292D32" />
-                    <path
-                      d="M9.99941 18.9665C8.76608 18.9665 7.52441 18.4998 6.55775 17.5748C4.09941 15.2082 1.38275 11.4332 2.40775 6.9415C3.33275 2.8665 6.89108 1.0415 9.99941 1.0415C9.99941 1.0415 9.99941 1.0415 10.0077 1.0415C13.1161 1.0415 16.6744 2.8665 17.5994 6.94984C18.6161 11.4415 15.8994 15.2082 13.4411 17.5748C12.4744 18.4998 11.2327 18.9665 9.99941 18.9665ZM9.99941 2.2915C7.57441 2.2915 4.45775 3.58317 3.63275 7.2165C2.73275 11.1415 5.19941 14.5248 7.43275 16.6665C8.87441 18.0582 11.1327 18.0582 12.5744 16.6665C14.7994 14.5248 17.2661 11.1415 16.3827 7.2165C15.5494 3.58317 12.4244 2.2915 9.99941 2.2915Z"
-                      fill="#292D32" />
-                  </svg>
-                </div>
-                <div class="info-details">{{content.local.excerpt}}</div>
-              </div>
-
-              <div class="data-info">
-                <div class="info-icon">
-                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path
-                      d="M14.166 17.7082H5.83268C2.79102 17.7082 1.04102 15.9582 1.04102 12.9165V7.08317C1.04102 4.0415 2.79102 2.2915 5.83268 2.2915H14.166C17.2077 2.2915 18.9577 4.0415 18.9577 7.08317V12.9165C18.9577 15.9582 17.2077 17.7082 14.166 17.7082ZM5.83268 3.5415C3.44935 3.5415 2.29102 4.69984 2.29102 7.08317V12.9165C2.29102 15.2998 3.44935 16.4582 5.83268 16.4582H14.166C16.5493 16.4582 17.7077 15.2998 17.7077 12.9165V7.08317C17.7077 4.69984 16.5493 3.5415 14.166 3.5415H5.83268Z"
-                      fill="#1D1D1B" />
-                    <path
-                      d="M9.999 10.725C9.299 10.725 8.59067 10.5083 8.049 10.0666L5.44067 7.98331C5.174 7.76664 5.124 7.37497 5.34067 7.10831C5.55734 6.84164 5.94901 6.79164 6.21567 7.00831L8.824 9.09164C9.45733 9.59998 10.5323 9.59998 11.1657 9.09164L13.774 7.00831C14.0407 6.79164 14.4407 6.83331 14.649 7.10831C14.8657 7.37497 14.824 7.77498 14.549 7.98331L11.9407 10.0666C11.4073 10.5083 10.699 10.725 9.999 10.725Z"
-                      fill="#1D1D1B" />
-                  </svg>
-                </div>
-                <div class="info-details">{{content.local.locaemail}}</div>
-              </div>
-
-              <div class="data-info">
-                <div class="info-icon">
-                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path
-                      d="M12.5007 18.9582H7.50065C3.82565 18.9582 2.70898 17.8415 2.70898 14.1665V5.83317C2.70898 2.15817 3.82565 1.0415 7.50065 1.0415H12.5007C16.1757 1.0415 17.2923 2.15817 17.2923 5.83317V14.1665C17.2923 17.8415 16.1757 18.9582 12.5007 18.9582ZM7.50065 2.2915C4.51732 2.2915 3.95898 2.85817 3.95898 5.83317V14.1665C3.95898 17.1415 4.51732 17.7082 7.50065 17.7082H12.5007C15.484 17.7082 16.0423 17.1415 16.0423 14.1665V5.83317C16.0423 2.85817 15.484 2.2915 12.5007 2.2915H7.50065Z"
-                      fill="#1D1D1B" />
-                    <path
-                      d="M11.6673 5.2085H8.33398C7.99232 5.2085 7.70898 4.92516 7.70898 4.5835C7.70898 4.24183 7.99232 3.9585 8.33398 3.9585H11.6673C12.009 3.9585 12.2923 4.24183 12.2923 4.5835C12.2923 4.92516 12.009 5.2085 11.6673 5.2085Z"
-                      fill="#292D32" />
-                    <path
-                      d="M10.0007 16.5501C8.94232 16.5501 8.08398 15.6918 8.08398 14.6335C8.08398 13.5751 8.94232 12.7168 10.0007 12.7168C11.059 12.7168 11.9173 13.5751 11.9173 14.6335C11.9173 15.6918 11.059 16.5501 10.0007 16.5501ZM10.0007 13.9585C9.63398 13.9585 9.33398 14.2585 9.33398 14.6251C9.33398 14.9918 9.63398 15.2918 10.0007 15.2918C10.3673 15.2918 10.6673 14.9918 10.6673 14.6251C10.6673 14.2585 10.3673 13.9585 10.0007 13.9585Z"
-                      fill="#292D32" />
-                  </svg>
-                </div>
-                <div class="info-details"> {{content.local.locaphone}} </div>
-              </div>
-            </div>
-            {% endfor %}
-            {% endcontents %}
-
-            <div class='barncheselected'>
-
-              {{'branches' | vue }}
-
-            </div>
-
-          </div> #}
-        </div>
-      </div>
-
-      <div class="map-col col-6">
-        <img src="{{ 'images/map.png' | alias }}" 
-             class='map-img'>
-      </div>
-
-    </div>
+    <img class="triangle-loca-1" src="{{ 'images/triangles8.png' | alias }}" />
+    <img class="triangle-loca-2" src="{{ 'images/triangles9.png' | alias }}" />
+    {% set lang = language() %}
+    {{'branches_v2' | vue ({lang : lang}) }}
   </div>
 
-  <div class="form-sec">
-    {{'form' | vue}}
+  <div class="form-sec row">
+    <div class="pic-sec col-lg-6 col-12">
+      <img src="{{'images/form-pic.jpg' | alias}}" alt="Form Picture" class="pic">
+    </div>
+    <div class="form-main col-lg-6 col-12">
+      {{'form' | vue ({header:'Tell Us What You Need' ,
+       text:'We look forward to hearing from you and starting.'})}}
+    </div>
+
   </div>
 
 </div>

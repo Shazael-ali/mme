@@ -266,6 +266,11 @@
       "_StringInput.vue_vue_type_script_setup_true_lang.b2702e1b.js"
     ]
   },
+  "resources/js/dev/go/vite/legacy-polyfills": {
+    "file": "polyfills.74397305.js",
+    "isEntry": true,
+    "src": "resources/js/dev/go/vite/legacy-polyfills"
+  },
   "resources/js/tiers/admin/admin.ts": {
     "dynamicImports": [
       "_index.14e3d54b.js"

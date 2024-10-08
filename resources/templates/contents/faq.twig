@@ -1,0 +1,39 @@
+{% content "cms.contents.default.faq" %}
+
+{% set lang = language() %}
+{{"banner" | vue ({text1 : content.local.bannertxt1 ,
+text2:content.local.bannertxt2 ,
+img:content.bannerimg.url ,
+lang:lang}) }}
+
+
+<section class="sec1">
+    <img class="triangle-page-faq" src="{{ 'images/triangles10.png' | alias }}" />
+    <div class="sec1-desc">
+        <h1 class="sec1h">
+            {{content.local.faqh}}
+        </h1>
+        <p class="sec1p">
+            {{content.local.excerpt | styletext}}
+        </p>
+        <button class="sec1-btn">
+            Contact Us
+            {{ "" | t | link("/default/content", {id: 'cms.contents.default.about'})}}
+        </button>
+    </div>
+    <div class="sec1-pic-col">
+        <img src="{{content.img1.url}}" alt="Faq Image" class="sec1-pic">
+    </div>
+</section>
+
+<section class="most">
+    <h1 class="most-h1">
+        {{content.local.mosth}}
+    </h1>
+    <h3 class="most-subh">
+        {{content.local.mostp}}
+    </h3>
+    {% endcontent %}
+    {% set lang = language() %}
+    {{"faq_v2" | vue ({lang : lang}) }}
+</section>
