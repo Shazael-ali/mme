@@ -13,6 +13,11 @@
         right: -10vw;
         width: 10vw;
         top: 103px;
+        @include ar {
+            right: unset;
+            left: -10vw;
+            transform: rotateY(180deg);
+        }
         @media (max-width: 1350px) {
             top: 120px;
         }
@@ -77,8 +82,9 @@
     font-family: 'Museo700normal';
     }
     .most-subh{
-        color: black;
-        font-family: 'Museo300normal';
+        color: #000;
+        font-family: 'Museo700normal';
         margin-bottom: 36px;
+        font-size: 32px;
     }
 }

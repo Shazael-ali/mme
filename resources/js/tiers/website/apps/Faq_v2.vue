@@ -77,6 +77,7 @@ onMounted(() => {
 </template>
 
 <style scoped lang="scss">
+@import "@scss/bootstrap";
 .faq-quest_v2 {
     @media (max-width: 991px) {
         width: 90vw;
@@ -140,6 +141,9 @@ onMounted(() => {
     }
 
     .answV2er {
+        @include ar {
+            text-align: right;
+        }
         @media (max-width: 991px) {
             font-size: 3vw;
         }

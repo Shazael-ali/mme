@@ -1,8 +1,9 @@
+{% content "cms.contents.default.location" %}
 <div class="location-page">
 
   <div class="section1">
 
-    <div class="locationbanner" style="background-image: url('{{ 'images/locationbanner.jpg' | alias }}');"></div>
+    <div class="locationbanner" style="background-image: url('{{ content.bannerimg.url }}');"></div>
 
     <div class="custom-shape-divider-bottom-1722925591">
       {% if language() == "en" %}
@@ -28,7 +29,11 @@
     <img class="triangle-loca-1" src="{{ 'images/triangles8.png' | alias }}" />
     <img class="triangle-loca-2" src="{{ 'images/triangles9.png' | alias }}" />
     {% set lang = language() %}
-    {{'branches_v2' | vue ({lang : lang}) }}
+    {{'branches_v2' | vue ({lang : lang ,
+                            excerpt : content.local.excerpt , 
+                            sSelect : content.local.statesSelect , 
+                            bSelect : content.local.branchesSelect , 
+                            rSelect : content.local.branchesResult}) }}
   </div>
 
   <div class="form-sec row">
@@ -36,10 +41,11 @@
       <img src="{{'images/form-pic.jpg' | alias}}" alt="Form Picture" class="pic">
     </div>
     <div class="form-main col-lg-6 col-12">
-      {{'form' | vue ({header:'Tell Us What You Need' ,
-       text:'We look forward to hearing from you and starting.'})}}
+      {{'form' | vue ({header:content.local.formHeader ,
+       text:content.local.formP})}}
     </div>
 
   </div>
 
 </div>
+{% endcontent %}

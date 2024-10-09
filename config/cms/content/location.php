@@ -4,8 +4,8 @@ use app\lib\cms\ContentType;
 
 $setting = new ContentType();
 
-$setting->local()->field("locaphone")->label("Branche Phone Number")->type("string");
-$setting->local()->field("locaemail")->label("Branche Email")->type("string");
+$setting->col1()->field("locaphone")->label("Branche Phone Number")->type("string");
+$setting->col1()->field("locaemail")->label("Branche Email")->type("string");
 $setting->col1()->field("city")->label("The City")->type("select")->prop('options', fn() => [
 
     ["value" => "#", "label" => "Choose the city"],
@@ -21,8 +21,8 @@ $setting->col1()->field("city")->label("The City")->type("select")->prop('option
 ]);
 $setting->col1()->field("brancheimg")->label("Branche Image")->type("image");
 
-$setting->local()->field("latitude")->label("Latitude lines")->type("string");
-$setting->local()->field("longitude")->label("Longitude lines")->type("string");
+$setting->col2()->field("latitude")->label("Latitude lines")->type("string");
+$setting->col2()->field("longitude")->label("Longitude lines")->type("string");
 
 return $setting();
 

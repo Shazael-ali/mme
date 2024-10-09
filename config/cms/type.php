@@ -14,6 +14,10 @@ return [
         'label' => 'Home Security',
     ],
     [
+        'name' => 'why',
+        'label' => 'Why Us',
+    ],
+    [
         'name' => 'about-values',
         'label' => 'Our Values',
     ],
@@ -24,6 +28,10 @@ return [
     [
         'name' => 'services',
         'label' => 'Services',
+    ],
+    [
+        'name' => 'event',
+        'label' => 'Events',
     ],
     [
         'name' => 'location',

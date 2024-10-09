@@ -102,6 +102,9 @@
       overflow: hidden;
       padding: 0;
       height: auto;
+      @include ar {
+        border-radius: 0px 24px 24px 0px;
+      }
       .pic {
         width: 100%;
         height: 100%;
@@ -109,6 +112,10 @@
     }
 
     .form-main {
+      @include ar {
+        padding-left: unset;
+        padding-right: 55px;
+      }
       padding-top: 40px;
       padding-left: 55px;
     }

@@ -2,9 +2,14 @@
 import { api } from '@/lib/api';
 import { onMounted, ref, watch } from 'vue';
 import { defineProps } from "vue";
+import { translate } from "@/lib/metadata";
 
 const props = defineProps({
-    lang: { type: String, required: true }
+    lang: { type: String, required: true },
+    excerpt: { type: String, required: true },
+    sSelect: { type: String, required: true },
+    bSelect: { type: String, required: true },
+    rSelect: { type: String, required: true }
 });
 
 const branches = ref<any>([]);
@@ -21,24 +26,24 @@ const fetchbranches = () => {
     });
 };
 
-const hideDefaultOption = () => {
-    const defaultOption = document.getElementById('default');
-    if (!defaultOption) return;
+// const hideDefaultOption = () => {
+//     const defaultOption = document.getElementById('default');
+//     if (!defaultOption) return;
 
-    if (isFirstSelection.value) {
-        defaultOption.style.display = "none";
-        isFirstSelection.value = false;
-    } else {
-        defaultOption.textContent = 'All';
-        defaultOption.style.display = 'block';
-    }
-};
+//     if (isFirstSelection.value) {
+//         defaultOption.style.display = "none";
+//         isFirstSelection.value = false;
+//     } else {
+//         defaultOption.textContent = 'All';
+//         defaultOption.style.display = 'block';
+//     }
+// };
 
 const filterBranches = (event: Event) => {
     const target = event.target as HTMLSelectElement;
     const selectedCityId = target.value;
     selectedCity.value = selectedCityId;
-    hideDefaultOption();
+    //hideDefaultOption();
 
     if (selectedCityId === 'default' || selectedCityId === '') {
         filteredBranches.value = branches.value;
@@ -77,14 +82,14 @@ const showBranche = (event: Event) => {
 
             const emailElement = showArea.querySelector('.data-email') as HTMLImageElement;
             if (emailElement) {
-                emailElement.textContent = selectedBranch.local.attrs.locaemail;
+                emailElement.textContent = selectedBranch.attrs.locaemail;
             } else {
                 console.error('Email element not found');
             }
 
             const phoneElement = showArea.querySelector('.data-phone') as HTMLImageElement;
             if (phoneElement) {
-                phoneElement.textContent = selectedBranch.local.attrs.locaphone;
+                phoneElement.textContent = selectedBranch.attrs.locaphone;
             } else {
                 console.error('Phone element not found');
             }
@@ -93,17 +98,6 @@ const showBranche = (event: Event) => {
 };
 onMounted(() => {
     fetchbranches();
-    const defaultOption = document.getElementById('default');
-    const defaultOptionBranche = document.getElementById('default-branche');
-
-    if (defaultOption) {
-        defaultOption.style.display = "none";
-    }
-
-    if (defaultOptionBranche) {
-        defaultOptionBranche.style.display = 'none';
-    }
-
 });
 
 </script>
@@ -112,41 +106,41 @@ onMounted(() => {
     <div class="map-sec row">
         <div class="form-location-col col-6">
             <h2 class="form-location-h2">
-                Visit your nearset branch
+                {{ props.excerpt }}
             </h2>
             <div class='locations'>
-                <h4 class="branches_v2-h4">City</h4>
+                <h4 class="branches_v2-h4">{{ props.sSelect }}</h4>
                 <select class='selectcity' @change="filterBranches">
                     <option id='default' value="default">
-                        Choose the city
+
                     </option>
                     <option id='beirut' value="beirut">
-                        Beirut
+                        {{ translate("Beirut") }}
                     </option>
                     <option id='mount' value="mount">
-                        Mount Lebanon
+                        {{ translate("Mount Lebanon") }}
                     </option>
                     <option id='north' value="north">
-                        North Governorate
+                        {{ translate("North Governorate") }}
                     </option>
                     <option id='south' value="south">
-                        South Governorate
+                        {{ translate("South Governorate") }}
                     </option>
                     <option id='bekaa' value="bekaa">
-                        Bekaa
+                        {{ translate("Bekaa") }}
                     </option>
                     <option id='nabatieh' value="nabatieh">
-                        Nabatieh
+                        {{ translate("Nabatieh") }}
                     </option>
                     <option id='akkar' value="akkar">
-                        Akkar
+                        {{ translate("Akkar") }}
                     </option>
                     <option id='baalbek' value="baalbek">
-                        Baalbek-El Hermel
+                        {{ translate("Baalbek-El Hermel") }}
                     </option>
                 </select>
 
-                <h4 class="branches_v2-h4">Branches</h4>
+                <h4 class="branches_v2-h4">{{ props.bSelect }}</h4>
                 <select class='selectbranche' @change="showBranche">
                     <option id='default-branche' value="default">
 
@@ -156,7 +150,7 @@ onMounted(() => {
                     </option>
                 </select>
 
-                <h4 class="branches_details-h4">Branche Details</h4>
+                <h4 class="branches_details-h4">{{ props.rSelect }}</h4>
                 <div class="branche" id="branche">
                     <img src="" alt="Branche Image" loading="eager" class="branche-img">
                     <div class="data-line">
@@ -213,141 +207,169 @@ onMounted(() => {
             </div>
         </div>
         <div class="map-col col-6">
-            <iframe  class='map-img' 
-                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1696158.2703091716!2d34.52800720798199!3d33.86880979884295!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x151f17028422aaad%3A0xcc7d34096c00f970!2sLebanon!5e0!3m2!1sen!2slb!4v1728304974413!5m2!1sen!2slb&zoom=6" 
-                     width="400" 
-                     height="800" 
-                     style="border:0;border-radius: 6px;"  
-                     loading="lazy" 
-                     referrerpolicy="no-referrer-when-downgrade">
+            <iframe class='map-img'
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1696158.2703091716!2d34.52800720798199!3d33.86880979884295!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x151f17028422aaad%3A0xcc7d34096c00f970!2sLebanon!5e0!3m2!1sen!2slb!4v1728304974413!5m2!1sen!2slb&zoom=6"
+                width="400" height="800" style="border:0;border-radius: 6px;" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
             </iframe>
         </div>
     </div>
 </template>
 <style scoped lang="scss">
-   .map-sec{
-      background-color: #fff;
-      border-radius: 30px;
-      width: 90%;
-      max-width: 1345px;
-      margin: auto;
-      height: fit-content;
-      position: absolute;
-      top: -30vw;
-      box-shadow: 0px 2px 34px #0000001f;
-      right: 0;
-      left: 0;
-      .form-location-col{
-         padding-top: 80px;
-         padding-left: 80px;
-         .form-location-h2{
+@import "@scss/bootstrap";
+
+.map-sec {
+    background-color: #fff;
+    border-radius: 30px;
+    width: 90%;
+    max-width: 1345px;
+    margin: auto;
+    height: fit-content;
+    position: absolute;
+    top: -30vw;
+    box-shadow: 0px 2px 34px #0000001f;
+    right: 0;
+    left: 0;
+
+    .form-location-col {
+        padding-top: 80px;
+        padding-left: 80px;
+
+        @include ar {
+            padding-right: 80px;
+            //direction: ltr;
+            padding-left: unset;
+        }
+
+        .form-location-h2 {
             font-size: 26px;
             font-weight: 600;
-            font-family:Museo500normal; 
+            font-family: Museo500normal;
             color: #1D1D1B;
             margin-bottom: 42px;
-         }
-         .locations{
-            
-            .branches_v2-h4 {
-               font-size: 17px;
-               color: #1D1D1B;
-               font-family: Museo500normal;
-           }
-           
-           .selectcity {
-               background-color: #F2F2F2;
-               border: 0;
-               width: 90%;
-               height: 53px;
-               margin-top: 3px;
-               border-radius: 7px;
-               font-size: 18px;
-               padding-inline: 14px;
-               color: #868686;
-               -webkit-appearance: none;
-               -moz-appearance: none;
-               appearance: none;
-               background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23000000' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-               background-repeat: no-repeat;
-               background-position: right 0.5rem center;
-               background-size: 1.5em;
-               margin-bottom: 30px;
-           
-               &:focus {
-                   outline: none;
-                   border-color: transparent;
-               }
-           }
-           
-           .selectbranche {
-               background-color: #F2F2F2;
-               border: 0;
-               width: 90%;
-               height: 53px;
-               margin-top: 3px;
-               border-radius: 7px;
-               font-size: 18px;
-               padding-inline: 14px;
-               color: #868686;
-               -webkit-appearance: none;
-               -moz-appearance: none;
-               appearance: none;
-               background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23000000' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-               background-repeat: no-repeat;
-               background-position: right 0.5rem center;
-               background-size: 1.5em;
-               margin-bottom: 30px;
-           
-               &:focus {
-                   outline: none;
-                   border-color: transparent;
-               }
-           }
-           
-           .branche {
-               display: none;
-               border: 1px solid #E6E6E6;
-               width: 60%;
-               overflow: hidden;
-               margin-top: 20px;
-               border-radius: 8px;
-               padding-bottom: 18px;
-               margin-bottom: 90px;
-               .branche-img {
-                   width: 100%;
-                   max-height: 325px;
-               }
-           
-               .data-line {
-                   display: flex;
-                   gap: 12px;
-                   margin-top: 12px;
-           
-                   .svg-data {
-                       display: flex;
-                       justify-content: center;
-                       align-items: center;
-                       background: #FFD500;
-                       padding: 3px;
-                       border-radius: 5px;
-                       margin-left: 14px;
-                   }
-               }
-           }
-           
-           .branches_details-h4 {
-               display: none;
-           }
-         }
-      }
-      .map-col{
-         margin-bottom: 20px;
-         .map-img{
-           width: 91%;
-           margin-top: 3vw;
-         }
-      }
-   }
+        }
 
-</style>
+        .locations {
+
+            .branches_v2-h4 {
+                font-size: 17px;
+                color: #1D1D1B;
+                font-family: Museo500normal;
+            }
+
+            .selectcity {
+                background-color: #F2F2F2;
+                border: 0;
+                width: 90%;
+                height: 53px;
+                margin-top: 3px;
+                border-radius: 7px;
+                font-size: 18px;
+                padding-inline: 14px;
+                color: #868686;
+                -webkit-appearance: none;
+                -moz-appearance: none;
+                appearance: none;
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23000000' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+                background-repeat: no-repeat;
+                background-position: right 0.5rem center;
+                background-size: 1.5em;
+                margin-bottom: 30px;
+
+                @include ar {
+                    background-position: left 0.5rem center;
+                    // text-align: left;
+                }
+
+                &:focus {
+                    outline: none;
+                    border-color: transparent;
+                }
+            }
+
+            .selectbranche {
+                background-color: #F2F2F2;
+                border: 0;
+                width: 90%;
+                height: 53px;
+                margin-top: 3px;
+                border-radius: 7px;
+                font-size: 18px;
+                padding-inline: 14px;
+                color: #868686;
+                -webkit-appearance: none;
+                -moz-appearance: none;
+                appearance: none;
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23000000' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+                background-repeat: no-repeat;
+                background-position: right 0.5rem center;
+                background-size: 1.5em;
+                margin-bottom: 30px;
+
+                @include ar {
+                    background-position: left 0.5rem center;
+                    // text-align: left;
+                }
+
+                &:focus {
+                    outline: none;
+                    border-color: transparent;
+                }
+            }
+
+            .branche {
+                display: none;
+                border: 1px solid #E6E6E6;
+                width: 60%;
+                overflow: hidden;
+                margin-top: 20px;
+                border-radius: 8px;
+                padding-bottom: 18px;
+                margin-bottom: 90px;
+
+                .branche-img {
+                    width: 100%;
+                    max-height: 325px;
+                }
+
+                .data-line {
+                    display: flex;
+                    gap: 12px;
+                    margin-top: 12px;
+
+                    .svg-data {
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        background: #FFD500;
+                        padding: 3px;
+                        border-radius: 5px;
+                        margin-left: 14px;
+                    }
+
+                    .data-email,
+                    .data-phone {
+                        @include ar {
+                            direction: ltr;
+                        }
+                    }
+                }
+
+            }
+
+            .branches_details-h4 {
+                // display: none;
+                font-size: 17px;
+            }
+        }
+    }
+
+    .map-col {
+        margin-bottom: 20px;
+
+        .map-img {
+            width: 91%;
+            margin-top: 3vw;
+        }
+    }
+}</style>

@@ -103,11 +103,8 @@
 						{{ "FAQ" | t | link("/default/content", {type : 'faq'})}}
 					</div>
 				</div>
-				{% if language() == "ar" %}
-				<div class="col-4 col-lang" style="padding-right:214px; justify-content:start;">
-					{% else %}
 					<div class="col-4 col-lang">
-						{% endif %}
+						
 						<div class="row-lang">
 							{{ "Contact Us" | t | link("/default/contact")}}
 							<div class="lang-select">
@@ -149,8 +146,8 @@
 </main>
 <footer class="footer-wrapper">
 	<div class="container">
-		<div class="row main-row">
-			<div class="logo-col col-lg-2 col-md-4 col-6">
+		<div class=" main-row">
+			<div class="logo-col col col-lg-2 col-md-4 col-6">
 				<div class="logo">
 				</div>
 				{% content "cms.contents.default.contactus" %}
@@ -175,10 +172,9 @@
 					</svg>
 					{{content.email}}
 				</a>
-
 				{% endcontent %}
 			</div>
-			<div class="pages-col col-lg-2 col-md-4 col-6">
+			<div class="pages-col col col-lg-2 col-md-4 col-6">
 				{% contents type="home" limit=1 sort="position" %}
 				{% for content in contents %}
 				<div class="col-h">{{content.local.footerpages}}</div>
@@ -191,13 +187,13 @@
 					{{ "Services" | t | link("/default/content", {id: 'cms.contents.default.service'}) }}
 				</div>
 				<div class="page">
-					{{ "Team" | t | link("/default/content", {id: 'cms.contents.default.about'})}}
+					{{ "Team" | t | link("/default/content", {id: 'cms.contents.default.team'})}}
 				</div>
 				<div class="page">
-					{{ "News" | t | link("/default/content", {id: 'cms.contents.default.about'})}}
+					{{ "News" | t | link("/default/content", {id: 'cms.contents.default.news '})}}
 				</div>
 			</div>
-			<div class="locat-col col-lg-3 col-md-4 col-12">
+			<div class="locat-col col col-lg-3 col-md-4 col-12">
 				{% contents type="home" limit=1 sort="position" %}
 				{% for content in contents %}
 				<div class="col-h">{{content.local.footeroffice}}</div>
@@ -219,7 +215,7 @@
 					{% endcontent %}
 				</a>
 			</div>
-			<div class="media-col col-lg-3 col-6">
+			<div class="media-col col col-lg-3 col-6">
 				{% contents type="home" limit=1 sort="position" %}
 				{% for content in contents %}
 				<div class="col-h">
@@ -309,7 +305,7 @@
 				{% endcontent %}
 
 			</div>
-			<div class="faq-col col-lg-2 col-6">
+			<div class="faq-col col col-lg-2 col-6">
 				{% contents type="home" limit=1 sort="position" %}
 				{% for content in contents %}
 				<div class="col-h">

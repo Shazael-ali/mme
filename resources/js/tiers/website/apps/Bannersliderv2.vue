@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { api } from "@/lib/api";
-import { defineProps, onMounted, ref, computed ,onUnmounted} from "vue";
+import { defineProps, onMounted, ref, computed ,onUnmounted, watch} from "vue";
 
 const props = defineProps({
    lang : {type:String , required : true }
@@ -9,13 +9,24 @@ const props = defineProps({
 const slides = ref<any>([]);
 const currentSlideIndex = ref(0);
 const autoSlideInterval = ref<number | null>(null);
+const preloadedImages = ref<HTMLImageElement[]>([]);
 
-const fetchSlider = () => {
-    let apiUrl = `/slider?expand=local&sort=position,local.titl&lang=${props.lang}`;
-    api().get(apiUrl).then(({ data }: any) => {
-        slides.value = data;
-        console.log(slides.value);
+const preloadImages = () => {
+    preloadedImages.value = [];
+    bannerImages.value.forEach((image: any) => {
+        const img = new Image();
+        img.src = image.url;
+        preloadedImages.value.push(img);
     });
+};
+
+
+
+const fetchSlider = async () => {
+    let apiUrl = `/slider?expand=local&sort=position,local.titl&lang=${props.lang}`;
+    const { data }: any = await api().get(apiUrl);
+    slides.value = data;
+    preloadImages();
 };
 
 const bannerImages = computed(() => {
@@ -40,6 +51,11 @@ const isMobile = () => {
         return false;
     }
 }
+
+watch(bannerImages, () => {
+    preloadImages();
+}, { immediate: true });
+
 const formatDescription = (description: string) => {
   return description.replace(/\/nextline\//g, '<br>');
 };

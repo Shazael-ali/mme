@@ -1,8 +1,10 @@
 import { Rule } from "../lib/rule";
+import { translate } from "@/lib/metadata";
+
 
 export class EmailRule extends Rule {
   get defaultMessage(): string {
-    return "{attribute} is invalid email";
+    return ` ${translate('Invalid')}` + " {attribute}";
   }
   validate(): Promise<boolean> {
     return new Promise((resolve) => {

@@ -131,6 +131,7 @@ onUnmounted(() => {
   </form>
 </template>
 <style lang="scss">
+@import "@scss/bootstrap";
 .input-group {
   > .form-control {
     border: 0;
@@ -164,6 +165,16 @@ label.form-label {
 }
 textarea#msg-in {
     height: 145px;
+}
+textarea#phone-in {
+  @include ar {
+    direction: ltr;
+  } 
+}
+textarea#email-in {
+  @include ar {
+    direction: ltr;
+  } 
 }
 .field-wrapper {
   @media (max-width: 767px) {

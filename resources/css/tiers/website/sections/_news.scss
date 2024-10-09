@@ -1,11 +1,13 @@
 .events {
     margin-bottom: 115px;
+
     .events-h1 {
         font-family: 'Museo700normal';
         text-align: center;
         font-size: 24px;
-        color: #1D1D1B;    
+        color: #1D1D1B;
     }
+
     .events-p {
         font-family: 'Museo300normal';
         text-align: center;
@@ -13,20 +15,26 @@
         width: 50%;
         margin: auto;
         margin-bottom: 38px;
-        color: #1D1D1B;  
+        color: #1D1D1B;
     }
+
     .events-main {
         margin: auto;
         padding-inline: 5%;
+        row-gap: 30px;
+
         .event-col {
+            margin: auto;
             .event {
                 border: 1px solid #00000045;
                 border-radius: 9px;
                 padding: 12px;
                 transition: transform 0.45s ease-in-out;
-                &:hover{
+
+                &:hover {
                     transform: scale(0.82);
                 }
+
                 .event-img {
                     width: 100%;
                     border-radius: 13px;
@@ -34,63 +42,85 @@
                     height: 374px;
                     margin-bottom: 20px;
                 }
+
                 .data-event {
                     margin-bottom: 12px;
+                    display: flex;
+                    justify-content: space-between;
                     .event-location {
                         font-size: 12px;
+                        min-width: 50%;
+                        width: fit-content;
                     }
 
                     .event-date {
                         font-size: 12px;
                         text-align: right;
+                      max-width: 50%;
+                        width: fit-content;
                     }
                 }
+
                 .event-title {
                     font-size: 19px;
                     color: #1D1D1B;
+                    display: -webkit-box;
+                    -webkit-line-clamp: 1;
+                    -webkit-box-orient: vertical;
+                    overflow-y: hidden;
                 }
+
                 .event-desc {
                     font-family: 'Museo300normal';
+                    display: -webkit-box;
+                    -webkit-line-clamp: 2;
+                    -webkit-box-orient: vertical;
+                    overflow-y: hidden;
                 }
             }
         }
     }
 }
 
-.new-serv{
+.new-serv {
     margin: auto;
     padding-inline: 6%;
     margin-bottom: 115px;
-    .new-serv-h1{
+
+    .new-serv-h1 {
         font-family: 'Museo700normal';
         text-align: center;
         font-size: 24px;
-        color: #1D1D1B; 
+        color: #1D1D1B;
     }
-    .new-serv-p{
+
+    .new-serv-p {
         font-family: 'Museo300normal';
         text-align: center;
         font-size: 18px;
         width: 50%;
         margin: auto;
         margin-bottom: 38px;
-        color: #1D1D1B; 
+        color: #1D1D1B;
     }
-    .new-serv-main{
-        .new-serv-main-row{    
-            .new-serv-main-col{
+
+    .new-serv-main {
+        .new-serv-main-row {
+            .new-serv-main-col {
                 padding: 12px;
                 margin-bottom: 40px;
                 position: relative;
                 margin-inline: auto;
-                .new-serv-main-card{
+
+                .new-serv-main-card {
                     border-radius: 20px;
                     overflow: hidden;
                     height: 313px;
                     width: auto;
-                    a{
+
+                    a {
                         position: absolute;
-                        width: 100% ;
+                        width: 100%;
                         height: 100%;
                         opacity: 0;
                         top: 0;
@@ -99,12 +129,14 @@
                         bottom: 0;
                         z-index: 5;
                     }
-                    .new-serv-main-card-img{
+
+                    .new-serv-main-card-img {
                         width: 100%;
                         height: 100%;
-                        transition: transform 0.4s ease-in-out; 
+                        transition: transform 0.4s ease-in-out;
                     }
-                    .new-serv-main-name{
+
+                    .new-serv-main-name {
                         background-color: #fed500;
                         font-family: 'Museo500normal';
                         font-size: 21px;
@@ -120,11 +152,13 @@
                         margin: auto;
                         transition: transform 0.4s ease-in-out;
                     }
-                    &:hover{
-                        .new-serv-main-card-img{
+
+                    &:hover {
+                        .new-serv-main-card-img {
                             transform: scale(1.2);
                         }
-                        .new-serv-main-name{
+
+                        .new-serv-main-name {
                             transform: translateY(-150px);
                         }
                     }

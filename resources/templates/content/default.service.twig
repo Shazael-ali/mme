@@ -1,7 +1,7 @@
 {% content "cms.contents.default.service" %}
 
 {% set lang = language() %}
-{{"banner" | vue ({text1 : content.local.bannertxt1 ,
+{{"banner" | vue ({text1 : content.local.excerpt ,
 text2:content.local.bannertxt2 ,
 img:content.bannerimg.url ,
 lang:lang}) }}
@@ -71,7 +71,9 @@ lang:lang}) }}
 
 <section class="our-serv">
     <h1 class="our-serv-h1">
-        Our Services
+       {% content "cms.contents.default.service" %}
+          {{content.local.header}}
+       {% endcontent %}
     </h1>
     <div class="our-serv-row row">
         {% contents type="services" sort="position"%}
