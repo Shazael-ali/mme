@@ -18,8 +18,9 @@ import { defineProps } from "vue";
 const props = defineProps({
   header: { type: String, required: true },
   text: { type: String, required: true },
+  contact: { type: Boolean, default: false },
 });
-
+console.log(props)
 class email extends Model {
   get fname(): Field {
     return this.field(
@@ -64,11 +65,11 @@ class email extends Model {
 const [model, newModel, destroyModel] = createModel<email>(email);
 
 const send = () => {
-  console.log('in the send fucntion ')
+
   model.value?.validate().then((valid) => {
-    console.log('fo2 if te3t if valid')
+
     if (valid) {
-      console.log('ta7t if te3t if valid')
+
       const formData = { ...model.value?.data };
       api()
         .post("/form/send-form", { formData })
@@ -94,46 +95,46 @@ onUnmounted(() => {
 <template>
   <h1 class="formh1">{{ props.header }}</h1>
   <p class="formp">{{ props.text }}</p>
-  <form v-if="model" @submit.prevent="send" class="contact-form-vue row">
-    <StringInput
-      :field="model.fname"
-      :class="'name col-lg-6 col-12'"
-      id="name-in"
-    >
+  <form 
+  v-if="model" 
+  @submit.prevent="send" 
+  class="contact-form-vue row"
+  :class="{ 'has-contact': props.contact }"
+>
+    <StringInput :field="model.fname" :class="'name col-lg-6 col-12'" id="name-in">
     </StringInput>
 
-    <StringInput
-      :field="model.lname"
-      :class="'name col-lg-6 col-12'"
-      id="name-in"
-    >
+    <StringInput :field="model.lname" :class="'name col-lg-6 col-12'" id="name-in">
     </StringInput>
 
-    <StringInput :field="model.phone" :class="'number col-12'" id="phone-in">
+    <StringInput :field="model.phone" :class="[
+      'number',
+      props.contact ? 'col-lg-6 col-12' : 'col-12'
+    ]" id="phone-in">
     </StringInput>
 
-    <StringInput :field="model.email" :class="'mail col-12'" id="email-in">
+
+    <StringInput :field="model.email" :class="[
+      'mail',
+      props.contact ? 'col-lg-6 col-12' : 'col-12'
+    ]" id="email-in">
     </StringInput>
+
 
     <TextInput :field="model.message" :class="'message col-12'" id="msg-in">
     </TextInput>
 
-    <Button
-      type="submit"
-      id="btn-in"
-      color="primary"
-      class="submit col-12"
-      spinner-color="light"
-      ref="button"
-    >
+    <Button type="submit" id="btn-in" color="primary" class="submit col-12" spinner-color="light" ref="button">
       {{ translate("Submit") }}
     </Button>
   </form>
+
 </template>
 <style lang="scss">
 @import "@scss/bootstrap";
+
 .input-group {
-  > .form-control {
+  >.form-control {
     border: 0;
     border: 1px #dcdcdc solid;
     border-radius: 6px;
@@ -146,7 +147,14 @@ onUnmounted(() => {
     }
   }
 }
-
+.contact-form-vue {
+  &.has-contact {
+    .field-wrapper-phone,
+    .field-wrapper-email {
+      width: 50% !important;
+    }
+  }
+}
 .formh1 {
   font-size: 32px;
   color: #1d1d1b;
@@ -163,19 +171,23 @@ label.form-label {
   height: 0;
   overflow: hidden;
 }
+
 textarea#msg-in {
-    height: 145px;
+  height: 145px;
 }
+
 textarea#phone-in {
   @include ar {
     direction: ltr;
-  } 
+  }
 }
+
 textarea#email-in {
   @include ar {
     direction: ltr;
-  } 
+  }
 }
+
 .field-wrapper {
   @media (max-width: 767px) {
     width: 100%;
@@ -197,8 +209,9 @@ button#btn-in {
     margin-left: unset;
     width: 65px;
   }
-   background-color: #ffd500;
-   color: #1d1d1b;
+
+  background-color: #ffd500;
+  color: #1d1d1b;
   margin-top: 32px;
   border-radius: 3px;
   width: 200px;
@@ -208,5 +221,4 @@ button#btn-in {
   border: 0;
   font-size: 20px;
   margin-inline: auto;
-}
-</style>
+}</style>

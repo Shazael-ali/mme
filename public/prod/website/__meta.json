@@ -171,7 +171,7 @@
     "src": "resources/js/tiers/website/startup/Branches.ts"
   },
   "resources/js/tiers/website/startup/Branches_v2.ts": {
-    "file": "apps/branches_v2.10905a94.js",
+    "file": "apps/branches_v2.fab035b5.js",
     "imports": [
       "_app.622a650f.js",
       "_api.6b526bde.js",
@@ -240,7 +240,7 @@
     "src": "resources/js/tiers/website/startup/Faq_v2.ts"
   },
   "resources/js/tiers/website/startup/Form.ts": {
-    "file": "apps/form.71f4c907.js",
+    "file": "apps/form.73d4d487.js",
     "imports": [
       "_app.622a650f.js",
       "_m502f33b25d7248f3.2480de72.js",

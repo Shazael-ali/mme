@@ -29,11 +29,13 @@
     <img class="triangle-loca-1" src="{{ 'images/triangles8.png' | alias }}" />
     <img class="triangle-loca-2" src="{{ 'images/triangles9.png' | alias }}" />
     {% set lang = language() %}
+    {% set googleMapsApiKey = env('GOOGLE_MAPS_API_KEY') %}
     {{'branches_v2' | vue ({lang : lang ,
                             excerpt : content.local.excerpt , 
                             sSelect : content.local.statesSelect , 
                             bSelect : content.local.branchesSelect , 
-                            rSelect : content.local.branchesResult}) }}
+                            rSelect : content.local.branchesResult , 
+                            map : googleMapsApiKey }) }}
   </div>
 
   <div class="form-sec row">

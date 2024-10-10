@@ -40,7 +40,7 @@
       "@apps/*": ["resources/js/tiers/*"],
       "@/*": ["resources/js/*"]
     },
-    "types": ["vite-plugin-pwa/client"]
+    "types": ["vite-plugin-pwa/client","google.maps"]
   },
   "vueCompilerOptions": {
     "target": 3, // or 2.7 is not supported by Volar.

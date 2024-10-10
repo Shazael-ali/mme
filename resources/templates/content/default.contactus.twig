@@ -1,0 +1,51 @@
+{% content "cms.contents.default.contactus" %}
+
+{% set lang = language() %}
+{{"banner" | vue ({text1 : content.local.bannertext1 ,
+text2:content.local.excerpt ,
+img:content.img.url ,
+lang:lang}) }}
+
+<section class="contact-form">
+    <div class="contact-form-main">
+        <h1 class="contact-form-main-h1">
+            {{content.local.headersec1}}
+        </h1>
+        <p class="contact-form-main-p">
+            {{content.local.subhhsec1}} 
+            {# use show more component hone #}
+        </p>
+        {{'form' | vue ({header:'' , text:'' , contact:true})}}
+        <div class="contact-info-row row">
+            <div class="col-lg-4 col-md-6 col-12 c-info-r-maps">
+                <div class="c-info-card">
+                    <svg></svg>
+                    <h3 class="c-card-h3">
+                        {{content.local.addh}}
+                    </h3>
+
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 col-12 c-info-r-phone">
+                <div class="c-info-card">
+                    <svg></svg>
+                    <h3 class="c-card-h3">
+                        {{content.local.contch}}
+                    </h3>
+
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 col-12 c-info-r-social">
+                <div class="c-info-card">
+                    <svg>
+                    </svg>
+                    <h3 class="c-card-h3">
+                        {{content.local.followh}}
+                    </h3>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endcontent %}

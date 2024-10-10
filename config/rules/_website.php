@@ -51,5 +51,11 @@ return [
             "type" => "faq",
         ],
     ],
-
+    [
+        "route" => "/default/content",
+        "pattern" => "contact_us",
+        "defaults" => [
+            "id" => "cms.contents.default.contactus",
+        ],
+    ],
 ];

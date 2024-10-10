@@ -9,97 +9,240 @@ const props = defineProps({
     excerpt: { type: String, required: true },
     sSelect: { type: String, required: true },
     bSelect: { type: String, required: true },
-    rSelect: { type: String, required: true }
+    rSelect: { type: String, required: true },
+    map: { type: String, required: true }
 });
 
 const branches = ref<any>([]);
 const filteredBranches = ref<any>([]);
 const selectedCity = ref('');
-const isFirstSelection = ref(true);
+const selectedBranch = ref('');
+const map = ref<google.maps.Map | null>(null);
+const markers = ref<google.maps.Marker[]>([]);
+const isInitialLoad = ref(true);
+const previousMarkers = ref<google.maps.Marker[]>([]);
+const isUpdatingMarkers = ref(false);
+const isProcessingFilter = ref(false);
 
-const fetchbranches = () => {
+const cityCoordinates: { [key: string]: { lat: number, lng: number, zoom: number } } = {
+    default: { lat: 33.8547, lng: 35.8623, zoom: 8 },
+    beirut: { lat: 33.8938, lng: 35.5018, zoom: 12 },
+    mount: { lat: 33.8101, lng: 35.5973, zoom: 10 },
+    north: { lat: 34.4381, lng: 35.8308, zoom: 10 },
+    south: { lat: 33.2721, lng: 35.2033, zoom: 10 },
+    bekaa: { lat: 33.8463, lng: 35.9019, zoom: 10 },
+    nabatieh: { lat: 33.3772, lng: 35.4838, zoom: 10 },
+    akkar: { lat: 34.5440, lng: 36.0798, zoom: 10 },
+    baalbek: { lat: 34.0047, lng: 36.2110, zoom: 10 },
+};
+
+const fetchBranches = () => {
     let apiUrl = `/branches?expand=local&sort=position,local.titl&lang=${props.lang}`;
     api().get(apiUrl).then(({ data }: any) => {
         branches.value = data;
         filteredBranches.value = data;
-        console.log('Fetched branches:', branches.value);
+        initMap(cityCoordinates.default);
     });
 };
 
-// const hideDefaultOption = () => {
-//     const defaultOption = document.getElementById('default');
-//     if (!defaultOption) return;
+const initMap = (coordinates: { lat: number, lng: number, zoom: number }) => {
+    if (typeof google === 'undefined') {
+        console.error('Google Maps API not loaded');
+        return;
+    }
 
-//     if (isFirstSelection.value) {
-//         defaultOption.style.display = "none";
-//         isFirstSelection.value = false;
-//     } else {
-//         defaultOption.textContent = 'All';
-//         defaultOption.style.display = 'block';
-//     }
-// };
+    // Clear existing map instance if it exists
+    if (map.value) {
+        markers.value.forEach(marker => {
+            marker.setMap(null);
+            google.maps.event.clearListeners(marker, 'click');
+        });
+        markers.value = [];
+        google.maps.event.clearInstanceListeners(map.value);
+    }
+
+    const mapOptions: google.maps.MapOptions = {
+        center: coordinates,
+        zoom: coordinates.zoom,
+        restriction: {
+            latLngBounds: {
+                north: 34.6923,
+                south: 33.0479,
+                east: 36.6231,
+                west: 35.1037
+            },
+            strictBounds: false
+        },
+        animatedZoom: true,
+        streetViewControl: false,
+        mapTypeControl: false
+    };
+
+    // Create new map instance
+    const mapElement = document.getElementById('map');
+    if (mapElement) {
+        map.value = new google.maps.Map(mapElement, mapOptions);
+        
+        // Wait for map to be fully loaded before adding markers
+        google.maps.event.addListenerOnce(map.value, 'idle', () => {
+            createMarkers();
+        });
+    }
+};
+
+const createMarkers = () => {
+    if (!map.value) return;
+    
+    console.log('Creating markers for', filteredBranches.value.length, 'branches');
+    
+    // Clear existing markers
+    markers.value.forEach(marker => {
+        marker.setMap(null);
+        google.maps.event.clearListeners(marker, 'click');
+    });
+    markers.value = [];
+
+    // Add new markers
+    filteredBranches.value.forEach((branch: any) => {
+        if (branch.attrs.latitude && branch.attrs.longitude) {
+            const position = { 
+                lat: parseFloat(branch.attrs.latitude), 
+                lng: parseFloat(branch.attrs.longitude) 
+            };
+            
+            const marker = new google.maps.Marker({
+                position: position,
+                map: map.value,
+                animation: google.maps.Animation.DROP,
+                title: branch.local.title
+            });
+
+            marker.addListener('click', () => {
+                showBranchInfo(branch);
+            });
+
+            markers.value.push(marker);
+        }
+    });
+};
 
 const filterBranches = (event: Event) => {
     const target = event.target as HTMLSelectElement;
     const selectedCityId = target.value;
     selectedCity.value = selectedCityId;
-    //hideDefaultOption();
+    
+    // Clear branch selection
+    selectedBranch.value = '';
+    const brancheArea = document.getElementById('branche');
+    if (brancheArea) {
+        brancheArea.style.display = 'none';
+    }
 
+    // Update filtered branches
     if (selectedCityId === 'default' || selectedCityId === '') {
         filteredBranches.value = branches.value;
+        initMap(cityCoordinates.default);
     } else {
         filteredBranches.value = branches.value.filter((branch: any) =>
             branch.attrs.city === selectedCityId
         );
+        initMap(cityCoordinates[selectedCityId]);
     }
-
-    //console.log('Selected city:', selectedCityId);
-    //console.log('Filtered branches:', filteredBranches.value);
 };
 
-const showBranche = (event: Event) => {
+const showBranchInfo = (branch: any) => {
     const showArea: HTMLElement | null = document.getElementById('branche');
+    if (showArea) {
+        showArea.style.display = 'block';
+        const imgElement = showArea.querySelector('.branche-img') as HTMLImageElement;
+        if (imgElement) {
+            imgElement.src = branch.attrs.brancheimg.url;
+        }
 
-    const selectedBranchId = (event.target as HTMLSelectElement).value;
-    const selectedBranch = filteredBranches.value.find((branch: any) => branch.id == selectedBranchId);
-    if (selectedBranch) {
+        const LocationElement = showArea.querySelector('.data-location') as HTMLElement;
+        if (LocationElement) {
+            LocationElement.textContent = branch.local.excerpt;
+        }
 
-        if (showArea) {
-            showArea.style.display = 'block';
-            const imgElement = showArea.querySelector('.branche-img') as HTMLImageElement;
-            if (imgElement) {
-                imgElement.src = selectedBranch.attrs.brancheimg.url;
-            } else {
-                console.error('Image element not found');
-            }
+        const emailElement = showArea.querySelector('.data-email') as HTMLElement;
+        if (emailElement) {
+            emailElement.textContent = branch.attrs.locaemail;
+        }
 
-            const LocationElement = showArea.querySelector('.data-location') as HTMLImageElement;
-            if (LocationElement) {
-                LocationElement.textContent = selectedBranch.local.excerpt;
-            } else {
-                console.error('Location element not found');
-            }
+        const phoneElement = showArea.querySelector('.data-phone') as HTMLElement;
+        if (phoneElement) {
+            phoneElement.textContent = branch.attrs.locaphone;
+        }
 
-            const emailElement = showArea.querySelector('.data-email') as HTMLImageElement;
-            if (emailElement) {
-                emailElement.textContent = selectedBranch.attrs.locaemail;
-            } else {
-                console.error('Email element not found');
-            }
+        highlightSelectedBranch(branch);
+    }
+};
 
-            const phoneElement = showArea.querySelector('.data-phone') as HTMLImageElement;
-            if (phoneElement) {
-                phoneElement.textContent = selectedBranch.attrs.locaphone;
-            } else {
-                console.error('Phone element not found');
-            }
+const highlightSelectedBranch = (selectedBranch: any) => {
+    markers.value.forEach(marker => marker.setMap(null));
+    markers.value = [];
+
+    if (selectedBranch.attrs.latitude && selectedBranch.attrs.longitude) {
+        const position = {
+            lat: parseFloat(selectedBranch.attrs.latitude),
+            lng: parseFloat(selectedBranch.attrs.longitude)
+        };
+        
+        const marker = new google.maps.Marker({
+            position: position,
+            map: map.value,
+            title: selectedBranch.local.title
+        });
+
+        markers.value.push(marker);
+
+        if (map.value) {
+            map.value.setCenter(position);
+            map.value.setZoom(15);
         }
     }
 };
+
+const updateMapView = (coordinates: { lat: number, lng: number, zoom: number }): Promise<void> => {
+    console.log('Updating map view to', coordinates);
+    return new Promise((resolve) => {
+        if (map.value) {
+            map.value.setCenter(coordinates);
+            map.value.setZoom(coordinates.zoom);
+            
+            // Wait for the map to finish moving
+            google.maps.event.addListenerOnce(map.value, 'idle', () => {
+                resolve();
+            });
+        } else {
+            resolve();
+        }
+    });
+};
+const showBranche = (event: Event) => {
+    const target = event.target as HTMLSelectElement;
+    const selectedBranchId = target.value;
+    
+    if (selectedBranchId === 'default') {
+        createMarkers();
+        return;
+    }
+
+    const selectedBranch = filteredBranches.value.find((branch: any) => branch.id == selectedBranchId);
+    if (selectedBranch) {
+        showBranchInfo(selectedBranch);
+    }
+};
+
 onMounted(() => {
-    fetchbranches();
+    fetchBranches();
 });
 
+watch(filteredBranches, () => {
+    if (!isProcessingFilter.value) {
+        createMarkers();
+    }
+}, { deep: true });
 </script>
 
 <template>
@@ -111,33 +254,34 @@ onMounted(() => {
             <div class='locations'>
                 <h4 class="branches_v2-h4">{{ props.sSelect }}</h4>
                 <select class='selectcity' @change="filterBranches">
-                    <option id='default' value="default">
 
+                    <option id='default' value="default">
                     </option>
-                    <option id='beirut' value="beirut">
+                    <option id='beirut' value="beirut" lat="33.8938" long="35.5018">
                         {{ translate("Beirut") }}
                     </option>
-                    <option id='mount' value="mount">
+                    <option id='mount' value="mount" lat="33.8101" long="35.5973">
                         {{ translate("Mount Lebanon") }}
                     </option>
-                    <option id='north' value="north">
+                    <option id='north' value="north" lat="34.4381" long="35.8308">
                         {{ translate("North Governorate") }}
                     </option>
-                    <option id='south' value="south">
+                    <option id='south' value="south" lat="33.2721" long="35.2033">
                         {{ translate("South Governorate") }}
                     </option>
-                    <option id='bekaa' value="bekaa">
+                    <option id='bekaa' value="bekaa" lat="33.8463" long="35.9019">
                         {{ translate("Bekaa") }}
                     </option>
-                    <option id='nabatieh' value="nabatieh">
+                    <option id='nabatieh' value="nabatieh" lat="33.3772" long="35.4838">
                         {{ translate("Nabatieh") }}
                     </option>
-                    <option id='akkar' value="akkar">
+                    <option id='akkar' value="akkar" lat="34.5440" long="36.0798"> 
                         {{ translate("Akkar") }}
                     </option>
-                    <option id='baalbek' value="baalbek">
+                    <option id='baalbek' value="baalbek" lat="34.0047" long="36.2110">
                         {{ translate("Baalbek-El Hermel") }}
                     </option>
+
                 </select>
 
                 <h4 class="branches_v2-h4">{{ props.bSelect }}</h4>
@@ -165,7 +309,6 @@ onMounted(() => {
                             </svg>
                         </div>
                         <div class="data-location">
-
                         </div>
                     </div>
                     <div class="data-line">
@@ -180,8 +323,6 @@ onMounted(() => {
                             </svg>
                         </div>
                         <div class="data-email">
-
-
                         </div>
                     </div>
                     <div class="data-line">
@@ -199,19 +340,14 @@ onMounted(() => {
                             </svg>
                         </div>
                         <div class="data-phone">
-
-
                         </div>
                     </div>
                 </div>
             </div>
         </div>
         <div class="map-col col-6">
-            <iframe class='map-img'
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1696158.2703091716!2d34.52800720798199!3d33.86880979884295!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x151f17028422aaad%3A0xcc7d34096c00f970!2sLebanon!5e0!3m2!1sen!2slb!4v1728304974413!5m2!1sen!2slb&zoom=6"
-                width="400" height="800" style="border:0;border-radius: 6px;" loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade">
-            </iframe>
+            <div id="map" style="width: 100%; height: 800px; border-radius: 6px;">
+            </div>
         </div>
     </div>
 </template>
@@ -237,7 +373,6 @@ onMounted(() => {
 
         @include ar {
             padding-right: 80px;
-            //direction: ltr;
             padding-left: unset;
         }
 
@@ -278,7 +413,6 @@ onMounted(() => {
 
                 @include ar {
                     background-position: left 0.5rem center;
-                    // text-align: left;
                 }
 
                 &:focus {
@@ -308,7 +442,6 @@ onMounted(() => {
 
                 @include ar {
                     background-position: left 0.5rem center;
-                    // text-align: left;
                 }
 
                 &:focus {
@@ -358,7 +491,6 @@ onMounted(() => {
             }
 
             .branches_details-h4 {
-                // display: none;
                 font-size: 17px;
             }
         }
@@ -366,6 +498,8 @@ onMounted(() => {
 
     .map-col {
         margin-bottom: 20px;
+        padding-top: 80px;
+        padding-right: 80px;
 
         .map-img {
             width: 91%;

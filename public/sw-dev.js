@@ -123,6 +123,18 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "url": "images/Banner.jpg",
     "revision": "930a4cfdbe55d3789f3c5a7d8072e19a"
   }, {
+    "url": "images/contact_banner.jpg",
+    "revision": "6706dec9be8bca693c603966680a7596"
+  }, {
+    "url": "images/cust1.jpg",
+    "revision": "7e36af10c6b33783efed8418f3ae214a"
+  }, {
+    "url": "images/cust2.jpg",
+    "revision": "d9a5bd8e9523b248ef71227a3d4a5fff"
+  }, {
+    "url": "images/cust3.jpg",
+    "revision": "b21c5c6f752bd98ff9b3bd99391901f3"
+  }, {
     "url": "images/details-banner.jpg",
     "revision": "82ba503d4832a3f7ae48ca027d9ad1e0"
   }, {

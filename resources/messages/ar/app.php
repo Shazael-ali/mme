@@ -2,7 +2,7 @@
 
 return [
     '2024. All rights reserved' => '2024. جميع الحقوق محفوظة',
-    'Powered by' => 'نفّذ من قبل',
+    'Powered by' => 'تطوير',
     'More About Us'=>'اعرف المزيد عنا',
     'About Us'=>'من نحن',
     'Services'=>'خدماتنا',
