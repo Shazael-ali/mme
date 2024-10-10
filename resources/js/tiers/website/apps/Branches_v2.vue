@@ -51,7 +51,6 @@ const initMap = (coordinates: { lat: number, lng: number, zoom: number }) => {
         return;
     }
 
-    // Clear existing map instance if it exists
     if (map.value) {
         markers.value.forEach(marker => {
             marker.setMap(null);
@@ -73,17 +72,14 @@ const initMap = (coordinates: { lat: number, lng: number, zoom: number }) => {
             },
             strictBounds: false
         },
-        animatedZoom: true,
         streetViewControl: false,
         mapTypeControl: false
     };
 
-    // Create new map instance
     const mapElement = document.getElementById('map');
     if (mapElement) {
         map.value = new google.maps.Map(mapElement, mapOptions);
         
-        // Wait for map to be fully loaded before adding markers
         google.maps.event.addListenerOnce(map.value, 'idle', () => {
             createMarkers();
         });
@@ -95,14 +91,12 @@ const createMarkers = () => {
     
     console.log('Creating markers for', filteredBranches.value.length, 'branches');
     
-    // Clear existing markers
     markers.value.forEach(marker => {
         marker.setMap(null);
         google.maps.event.clearListeners(marker, 'click');
     });
     markers.value = [];
 
-    // Add new markers
     filteredBranches.value.forEach((branch: any) => {
         if (branch.attrs.latitude && branch.attrs.longitude) {
             const position = { 
@@ -118,6 +112,11 @@ const createMarkers = () => {
             });
 
             marker.addListener('click', () => {
+                selectedBranch.value = branch.id;
+                const branchSelect = document.querySelector('.selectbranche') as HTMLSelectElement;
+                if (branchSelect) {
+                    branchSelect.value = branch.id;
+                }
                 showBranchInfo(branch);
             });
 
@@ -131,14 +130,12 @@ const filterBranches = (event: Event) => {
     const selectedCityId = target.value;
     selectedCity.value = selectedCityId;
     
-    // Clear branch selection
     selectedBranch.value = '';
     const brancheArea = document.getElementById('branche');
     if (brancheArea) {
         brancheArea.style.display = 'none';
     }
 
-    // Update filtered branches
     if (selectedCityId === 'default' || selectedCityId === '') {
         filteredBranches.value = branches.value;
         initMap(cityCoordinates.default);
@@ -173,7 +170,6 @@ const showBranchInfo = (branch: any) => {
         if (phoneElement) {
             phoneElement.textContent = branch.attrs.locaphone;
         }
-
         highlightSelectedBranch(branch);
     }
 };
@@ -210,7 +206,6 @@ const updateMapView = (coordinates: { lat: number, lng: number, zoom: number }):
             map.value.setCenter(coordinates);
             map.value.setZoom(coordinates.zoom);
             
-            // Wait for the map to finish moving
             google.maps.event.addListenerOnce(map.value, 'idle', () => {
                 resolve();
             });
@@ -224,13 +219,30 @@ const showBranche = (event: Event) => {
     const selectedBranchId = target.value;
     
     if (selectedBranchId === 'default') {
-        createMarkers();
+        if (selectedCity.value && selectedCity.value !== 'default') {
+            createMarkers();
+            if (map.value && cityCoordinates[selectedCity.value]) {
+                map.value.setCenter(cityCoordinates[selectedCity.value]);
+                map.value.setZoom(cityCoordinates[selectedCity.value].zoom);
+            }
+        } else {
+            createMarkers();
+            if (map.value) {
+                map.value.setCenter(cityCoordinates.default);
+                map.value.setZoom(cityCoordinates.default.zoom);
+            }
+        }
+
+        const brancheArea = document.getElementById('branche');
+        if (brancheArea) {
+            brancheArea.style.display = 'none';
+        }
         return;
     }
 
-    const selectedBranch = filteredBranches.value.find((branch: any) => branch.id == selectedBranchId);
-    if (selectedBranch) {
-        showBranchInfo(selectedBranch);
+    const selectedBranchObj = filteredBranches.value.find((branch: any) => branch.id == selectedBranchId);
+    if (selectedBranchObj) {
+        showBranchInfo(selectedBranchObj);
     }
 };
 
