@@ -17,5 +17,7 @@ $setting->local()->field("formP")->label("Form Text")->type("string");
 
 $setting->col1()->field("formimg")->label("Form Image ")->type("image");
 
+$setting->local()->field("defaultcity")->label("Default States Select")->type("string");
+$setting->local()->field("defaultbranch")->label("Default Branch Select")->type("string");
 
 return $setting();

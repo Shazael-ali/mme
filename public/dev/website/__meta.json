@@ -8,10 +8,37 @@
       "_m05d145dba0ac72e9.20171499.js"
     ]
   },
+  "_Button.d5d2481f.js": {
+    "file": "chunk/Button.d5d2481f.js",
+    "imports": [
+      "_m502f33b25d7248f3.01a2afbd.js",
+      "_m597d4b2d54932809.d9c3101a.js",
+      "__plugin-vue_export-helper.c27b6911.js",
+      "_m05d145dba0ac72e9.20171499.js"
+    ]
+  },
   "_CloseButton.744bd974.js": {
     "file": "chunk/CloseButton.744bd974.js",
     "imports": [
       "_m597d4b2d54932809.346c8c2e.js",
+      "__plugin-vue_export-helper.c27b6911.js"
+    ]
+  },
+  "_CloseButton.a3fa3b33.js": {
+    "file": "chunk/CloseButton.a3fa3b33.js",
+    "imports": [
+      "_m597d4b2d54932809.d9c3101a.js",
+      "__plugin-vue_export-helper.c27b6911.js"
+    ]
+  },
+  "_EditorView.525d3963.js": {
+    "file": "chunk/EditorView.525d3963.js",
+    "imports": [
+      "_m502f33b25d7248f3.01a2afbd.js",
+      "_strings.bf0433fd.js",
+      "_m4b0a411a2715d124.59c4217e.js",
+      "_m597d4b2d54932809.d9c3101a.js",
+      "_m05d145dba0ac72e9.20171499.js",
       "__plugin-vue_export-helper.c27b6911.js"
     ]
   },
@@ -42,11 +69,40 @@
       "_m7ff43e3c2ceb3da7.b1664d58.js"
     ]
   },
+  "_api.2bfd8dec.js": {
+    "file": "chunk/api.2bfd8dec.js",
+    "imports": [
+      "_mb65ad4d611c0eddb.0a6fdf21.js",
+      "_CloseButton.a3fa3b33.js",
+      "_m597d4b2d54932809.d9c3101a.js",
+      "_m05d145dba0ac72e9.20171499.js",
+      "_m68705abf88c5baf4.36f088d8.js",
+      "__plugin-vue_export-helper.c27b6911.js",
+      "_m502f33b25d7248f3.01a2afbd.js",
+      "_m7ff43e3c2ceb3da7.b1664d58.js"
+    ]
+  },
+  "_app.156bd0b0.js": {
+    "file": "chunk/app.156bd0b0.js",
+    "imports": [
+      "_m0361d74c90921ad7.abefd1d6.js",
+      "_m502f33b25d7248f3.01a2afbd.js"
+    ]
+  },
   "_app.5aaf5e13.js": {
     "file": "chunk/app.5aaf5e13.js",
     "imports": [
       "_m0361d74c90921ad7.e6f4114e.js",
       "_m502f33b25d7248f3.60678fae.js"
+    ]
+  },
+  "_m0361d74c90921ad7.abefd1d6.js": {
+    "file": "chunk/m0361d74c90921ad7.abefd1d6.js",
+    "imports": [
+      "_m3f30a9aba5a92860.71ba0ef2.js",
+      "_mf8968d6d9044cb78.3971ca39.js",
+      "_m05d145dba0ac72e9.20171499.js",
+      "_m597d4b2d54932809.d9c3101a.js"
     ]
   },
   "_m0361d74c90921ad7.e6f4114e.js": {
@@ -73,6 +129,13 @@
   "_m4b0a411a2715d124.59c4217e.js": {
     "file": "chunk/m4b0a411a2715d124.59c4217e.js"
   },
+  "_m502f33b25d7248f3.01a2afbd.js": {
+    "file": "chunk/m502f33b25d7248f3.01a2afbd.js",
+    "imports": [
+      "_m597d4b2d54932809.d9c3101a.js",
+      "_m68705abf88c5baf4.36f088d8.js"
+    ]
+  },
   "_m502f33b25d7248f3.60678fae.js": {
     "file": "chunk/m502f33b25d7248f3.60678fae.js",
     "imports": [
@@ -82,6 +145,13 @@
   },
   "_m597d4b2d54932809.346c8c2e.js": {
     "file": "chunk/m597d4b2d54932809.346c8c2e.js",
+    "imports": [
+      "_m05d145dba0ac72e9.20171499.js",
+      "_m68705abf88c5baf4.36f088d8.js"
+    ]
+  },
+  "_m597d4b2d54932809.d9c3101a.js": {
+    "file": "chunk/m597d4b2d54932809.d9c3101a.js",
     "imports": [
       "_m05d145dba0ac72e9.20171499.js",
       "_m68705abf88c5baf4.36f088d8.js"
@@ -177,7 +247,7 @@
     "src": "resources/js/tiers/website/startup/Branches.ts"
   },
   "resources/js/tiers/website/startup/Branches_v2.ts": {
-    "file": "apps/branches_v2.78126f36.js",
+    "file": "apps/branches_v2.993075e9.js",
     "imports": [
       "_app.5aaf5e13.js",
       "_api.1d11f875.js",

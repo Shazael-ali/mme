@@ -5,12 +5,23 @@ import { defineProps } from "vue";
 import { translate } from "@/lib/metadata";
 
 const props = defineProps({
+
     lang: { type: String, required: true },
+
     excerpt: { type: String, required: true },
+
     sSelect: { type: String, required: true },
+
     bSelect: { type: String, required: true },
+
     rSelect: { type: String, required: true },
+
+    defaultc: { type: String, required: true },
+
+    defaultb: { type: String, required: true },
+
     map: { type: String, required: true }
+
 });
 
 const branches = ref<any>([]);
@@ -19,118 +30,189 @@ const selectedCity = ref('');
 const selectedBranch = ref('');
 const map = ref<google.maps.Map | null>(null);
 const markers = ref<google.maps.Marker[]>([]);
-const isInitialLoad = ref(true);
-const previousMarkers = ref<google.maps.Marker[]>([]);
-
-const isUpdatingMarkers = ref(false);
 const isProcessingFilter = ref(false);
 
+
 const cityCoordinates: { [key: string]: { lat: number, lng: number, zoom: number } } = {
+
     default: { lat: 33.8547, lng: 35.8623, zoom: 8 },
+
     beirut: { lat: 33.8938, lng: 35.5018, zoom: 12 },
+
     mount: { lat: 33.8101, lng: 35.5973, zoom: 10 },
+
     north: { lat: 34.4381, lng: 35.8308, zoom: 10 },
+
     south: { lat: 33.2721, lng: 35.2033, zoom: 10 },
+
     bekaa: { lat: 33.8463, lng: 35.9019, zoom: 10 },
+
     nabatieh: { lat: 33.3772, lng: 35.4838, zoom: 10 },
+
     akkar: { lat: 34.5440, lng: 36.0798, zoom: 10 },
+
     baalbek: { lat: 34.0047, lng: 36.2110, zoom: 10 },
+
 };
 
 const fetchBranches = () => {
-    let apiUrl = `/branches?expand=local&sort=position,local.titl&lang=${props.lang}`;
-    api().get(apiUrl).then(({ data }: any) => {
-        branches.value = data;
-        filteredBranches.value = data;
-        initMap(cityCoordinates.default);
-    });
-};
 
+    let apiUrl = `/branches?expand=local&sort=position,local.titl&lang=${props.lang}`;
+
+    api().get(apiUrl).then(({ data }: any) => {
+
+        branches.value = data;
+
+        filteredBranches.value = data;
+
+        initMap(cityCoordinates.default);
+
+    });
+
+};
 const initMap = (coordinates: { lat: number, lng: number, zoom: number }) => {
+
     if (typeof google === 'undefined') {
+
         console.error('Google Maps API not loaded');
+
         return;
+
     }
 
     if (map.value) {
+
         markers.value.forEach(marker => {
+
             marker.setMap(null);
+
             google.maps.event.clearListeners(marker, 'click');
+
         });
+
         markers.value = [];
+
         google.maps.event.clearInstanceListeners(map.value);
+
     }
 
     const mapOptions: google.maps.MapOptions = {
+
         center: coordinates,
+
         zoom: coordinates.zoom,
+
         restriction: {
+
             latLngBounds: {
+
                 north: 34.6923,
+
                 south: 33.0479,
+
                 east: 36.6231,
+
                 west: 35.1037
+
             },
+
             strictBounds: false
+
         },
+
         streetViewControl: false,
+
         mapTypeControl: false
+
     };
 
     const mapElement = document.getElementById('map');
-    if (mapElement) {
-        map.value = new google.maps.Map(mapElement, mapOptions);
-        
-        google.maps.event.addListenerOnce(map.value, 'idle', () => {
-            createMarkers();
-        });
-    }
-};
 
+    if (mapElement) {
+
+        map.value = new google.maps.Map(mapElement, mapOptions);
+
+
+        google.maps.event.addListenerOnce(map.value, 'idle', () => {
+
+            createMarkers();
+
+        });
+
+    }
+
+};
 const createMarkers = () => {
+
     if (!map.value) return;
-    
+
+
     console.log('Creating markers for', filteredBranches.value.length, 'branches');
-    
+
+
     markers.value.forEach(marker => {
+
         marker.setMap(null);
+
         google.maps.event.clearListeners(marker, 'click');
+
     });
+
     markers.value = [];
 
     filteredBranches.value.forEach((branch: any) => {
+
         if (branch.attrs.latitude && branch.attrs.longitude) {
-            const position = { 
-                lat: parseFloat(branch.attrs.latitude), 
-                lng: parseFloat(branch.attrs.longitude) 
+
+            const position = {
+
+                lat: parseFloat(branch.attrs.latitude),
+
+                lng: parseFloat(branch.attrs.longitude)
+
             };
-            
+
+
             const marker = new google.maps.Marker({
+
                 position: position,
+
                 map: map.value,
+
                 animation: google.maps.Animation.DROP,
+
                 title: branch.local.title
+
             });
 
             marker.addListener('click', () => {
+
                 selectedBranch.value = branch.id;
+
                 const branchSelect = document.querySelector('.selectbranche') as HTMLSelectElement;
+
                 if (branchSelect) {
+
                     branchSelect.value = branch.id;
+
                 }
+
                 showBranchInfo(branch);
+
             });
 
             markers.value.push(marker);
-        }
-    });
-};
 
+        }
+
+    });
+
+};
 const filterBranches = (event: Event) => {
     const target = event.target as HTMLSelectElement;
     const selectedCityId = target.value;
     selectedCity.value = selectedCityId;
-    
+
     selectedBranch.value = '';
     const brancheArea = document.getElementById('branche');
     if (brancheArea) {
@@ -146,80 +228,103 @@ const filterBranches = (event: Event) => {
         );
         initMap(cityCoordinates[selectedCityId]);
     }
-};
 
+    const branchSelect = document.querySelector('.selectbranche') as HTMLSelectElement;
+    if (branchSelect) {
+        branchSelect.value = 'default';
+    }
+};
 const showBranchInfo = (branch: any) => {
+
     const showArea: HTMLElement | null = document.getElementById('branche');
+    const header: HTMLElement | null = document.getElementById('branch-h4');
     if (showArea) {
+        if (header) {
+            header.style.opacity = '1';
+        }
         showArea.style.display = 'block';
+
         const imgElement = showArea.querySelector('.branche-img') as HTMLImageElement;
+
         if (imgElement) {
+
             imgElement.src = branch.attrs.brancheimg.url;
+
         }
 
         const LocationElement = showArea.querySelector('.data-location') as HTMLElement;
+
         if (LocationElement) {
+
             LocationElement.textContent = branch.local.excerpt;
+
         }
 
         const emailElement = showArea.querySelector('.data-email') as HTMLElement;
+
         if (emailElement) {
+
             emailElement.textContent = branch.attrs.locaemail;
+
         }
 
         const phoneElement = showArea.querySelector('.data-phone') as HTMLElement;
-        if (phoneElement) {
-            phoneElement.textContent = branch.attrs.locaphone;
-        }
-        highlightSelectedBranch(branch);
-    }
-};
 
+        if (phoneElement) {
+
+            phoneElement.textContent = branch.attrs.locaphone;
+
+        }
+
+        highlightSelectedBranch(branch);
+
+    }
+
+};
 const highlightSelectedBranch = (selectedBranch: any) => {
+
     markers.value.forEach(marker => marker.setMap(null));
+
     markers.value = [];
 
     if (selectedBranch.attrs.latitude && selectedBranch.attrs.longitude) {
+
         const position = {
+
             lat: parseFloat(selectedBranch.attrs.latitude),
+
             lng: parseFloat(selectedBranch.attrs.longitude)
+
         };
-        
+
+
         const marker = new google.maps.Marker({
+
             position: position,
+
             map: map.value,
+
             title: selectedBranch.local.title
+
         });
 
         markers.value.push(marker);
 
         if (map.value) {
+
             map.value.setCenter(position);
+
             map.value.setZoom(15);
+
         }
+
     }
-};
 
-const updateMapView = (coordinates: { lat: number, lng: number, zoom: number }): Promise<void> => {
-    console.log('Updating map view to', coordinates);
-    return new Promise((resolve) => {
-        if (map.value) {
-            map.value.setCenter(coordinates);
-            map.value.setZoom(coordinates.zoom);
-            
-            google.maps.event.addListenerOnce(map.value, 'idle', () => {
-                resolve();
-            });
-        } else {
-            resolve();
-        }
-    });
 };
-
 const showBranche = (event: Event) => {
     const target = event.target as HTMLSelectElement;
     const selectedBranchId = target.value;
-    
+
     if (selectedBranchId === 'default') {
         if (selectedCity.value && selectedCity.value !== 'default') {
             createMarkers();
@@ -236,41 +341,66 @@ const showBranche = (event: Event) => {
         }
 
         const brancheArea = document.getElementById('branche');
+        const header: HTMLElement | null = document.getElementById('branch-h4');
         if (brancheArea) {
             brancheArea.style.display = 'none';
+        }
+        if (header) {
+            header.style.opacity = '0';
         }
         return;
     }
 
-    const selectedBranchObj = filteredBranches.value.find((branch: any) => branch.id == selectedBranchId);
+    const selectedBranchObj = branches.value.find((branch: any) => branch.id == selectedBranchId);
     if (selectedBranchObj) {
         showBranchInfo(selectedBranchObj);
+        if (map.value && selectedBranchObj.attrs.latitude && selectedBranchObj.attrs.longitude) {
+            const position = {
+                lat: parseFloat(selectedBranchObj.attrs.latitude),
+                lng: parseFloat(selectedBranchObj.attrs.longitude)
+            };
+            map.value.setCenter(position);
+            map.value.setZoom(15);
+        }
     }
 };
-
 onMounted(() => {
-    fetchBranches();
-});
 
+    fetchBranches();
+
+});
 watch(filteredBranches, () => {
+
     if (!isProcessingFilter.value) {
+
         createMarkers();
+
     }
+
 }, { deep: true });
+
 </script>
 
 <template>
     <div class="map-sec row">
+
         <div class="form-location-col col-6">
+
             <h2 class="form-location-h2">
+
                 {{ props.excerpt }}
+
             </h2>
+
             <div class='locations'>
+
                 <h4 class="branches_v2-h4">{{ props.sSelect }}</h4>
+
                 <select class='selectcity' @change="filterBranches">
 
+
                     <option id='default' value="default">
-                        {{ translate('--ALL--') }}
+                        {{ props.defaultc}}
                     </option>
                     <option id='beirut' value="beirut" lat="33.8938" long="35.5018">
                         {{ translate("Beirut") }}
@@ -302,25 +432,19 @@ watch(filteredBranches, () => {
                 <h4 class="branches_v2-h4">{{ props.bSelect }}</h4>
                 <select class='selectbranche' @change="showBranche">
                     <option id='default-branche' value="default">
-                        {{ translate("--ALL--") }}
+                        {{ props.defaultb }}
                     </option>
                     <option v-for="branch in filteredBranches" :key="branch.id" :value="branch.id">
                         {{ branch.local.title }}
                     </option>
                 </select>
 
-                <h4 class="branches_details-h4">{{ props.rSelect }}</h4>
+                <h4 class="branches_details-h4" id="branch-h4"> {{ props.rSelect }}</h4>
                 <div class="branche" id="branche">
                     <img src="" alt="Branche Image" loading="eager" class="branche-img">
                     <div class="data-line">
                         <div class="svg-data">
                             <svg width="18" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path
-                                    d="M9.9999 11.8083C8.2249 11.8083 6.7749 10.3667 6.7749 8.58334C6.7749 6.8 8.2249 5.36667 9.9999 5.36667C11.7749 5.36667 13.2249 6.80834 13.2249 8.59167C13.2249 10.375 11.7749 11.8083 9.9999 11.8083ZM9.9999 6.61667C8.91657 6.61667 8.0249 7.5 8.0249 8.59167C8.0249 9.68334 8.90824 10.5667 9.9999 10.5667C11.0916 10.5667 11.9749 9.68334 11.9749 8.59167C11.9749 7.5 11.0832 6.61667 9.9999 6.61667Z"
-                                    fill="#292D32" />
-                                <path
-                                    d="M9.9999 18.9667C8.76657 18.9667 7.5249 18.5 6.55824 17.575C4.0999 15.2083 1.38324 11.4333 2.40824 6.94166C3.33324 2.86666 6.89157 1.04166 9.9999 1.04166C9.9999 1.04166 9.9999 1.04166 10.0082 1.04166C13.1166 1.04166 16.6749 2.86666 17.5999 6.94999C18.6166 11.4417 15.8999 15.2083 13.4416 17.575C12.4749 18.5 11.2332 18.9667 9.9999 18.9667ZM9.9999 2.29166C7.5749 2.29166 4.45824 3.58332 3.63324 7.21666C2.73324 11.1417 5.1999 14.525 7.43324 16.6667C8.8749 18.0583 11.1332 18.0583 12.5749 16.6667C14.7999 14.525 17.2666 11.1417 16.3832 7.21666C15.5499 3.58332 12.4249 2.29166 9.9999 2.29166Z"
-                                    fill="#292D32" />
                             </svg>
                         </div>
                         <div class="data-location">
@@ -329,12 +453,6 @@ watch(filteredBranches, () => {
                     <div class="data-line">
                         <div class="svg-data">
                             <svg width="18" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path
-                                    d="M14.1665 17.7083H5.83317C2.7915 17.7083 1.0415 15.9583 1.0415 12.9167V7.08332C1.0415 4.04166 2.7915 2.29166 5.83317 2.29166H14.1665C17.2082 2.29166 18.9582 4.04166 18.9582 7.08332V12.9167C18.9582 15.9583 17.2082 17.7083 14.1665 17.7083ZM5.83317 3.54166C3.44984 3.54166 2.2915 4.69999 2.2915 7.08332V12.9167C2.2915 15.3 3.44984 16.4583 5.83317 16.4583H14.1665C16.5498 16.4583 17.7082 15.3 17.7082 12.9167V7.08332C17.7082 4.69999 16.5498 3.54166 14.1665 3.54166H5.83317Z"
-                                    fill="#1D1D1B" />
-                                <path
-                                    d="M9.99998 10.725C9.29998 10.725 8.59165 10.5083 8.04998 10.0666L5.44164 7.98331C5.17498 7.76664 5.12498 7.37497 5.34165 7.10831C5.55831 6.84164 5.94998 6.79164 6.21665 7.00831L8.82497 9.09164C9.45831 9.59998 10.5333 9.59998 11.1666 9.09164L13.775 7.00831C14.0416 6.79164 14.4416 6.83331 14.65 7.10831C14.8666 7.37497 14.825 7.77498 14.55 7.98331L11.9416 10.0666C11.4083 10.5083 10.7 10.725 9.99998 10.725Z"
-                                    fill="#1D1D1B" />
                             </svg>
                         </div>
                         <div class="data-email">
@@ -343,15 +461,6 @@ watch(filteredBranches, () => {
                     <div class="data-line">
                         <div class="svg-data">
                             <svg width="18" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path
-                                    d="M12.5002 18.9583H7.50016C3.82516 18.9583 2.7085 17.8417 2.7085 14.1667V5.83332C2.7085 2.15832 3.82516 1.04166 7.50016 1.04166H12.5002C16.1752 1.04166 17.2918 2.15832 17.2918 5.83332V14.1667C17.2918 17.8417 16.1752 18.9583 12.5002 18.9583ZM7.50016 2.29166C4.51683 2.29166 3.9585 2.85832 3.9585 5.83332V14.1667C3.9585 17.1417 4.51683 17.7083 7.50016 17.7083H12.5002C15.4835 17.7083 16.0418 17.1417 16.0418 14.1667V5.83332C16.0418 2.85832 15.4835 2.29166 12.5002 2.29166H7.50016Z"
-                                    fill="#1D1D1B" />
-                                <path
-                                    d="M11.6668 5.20834H8.3335C7.99183 5.20834 7.7085 4.92501 7.7085 4.58334C7.7085 4.24168 7.99183 3.95834 8.3335 3.95834H11.6668C12.0085 3.95834 12.2918 4.24168 12.2918 4.58334C12.2918 4.92501 12.0085 5.20834 11.6668 5.20834Z"
-                                    fill="#292D32" />
-                                <path
-                                    d="M10.0002 16.55C8.94183 16.55 8.0835 15.6917 8.0835 14.6333C8.0835 13.575 8.94183 12.7167 10.0002 12.7167C11.0585 12.7167 11.9168 13.575 11.9168 14.6333C11.9168 15.6917 11.0585 16.55 10.0002 16.55ZM10.0002 13.9583C9.6335 13.9583 9.3335 14.2583 9.3335 14.625C9.3335 14.9917 9.6335 15.2917 10.0002 15.2917C10.3668 15.2917 10.6668 14.9917 10.6668 14.625C10.6668 14.2583 10.3668 13.9583 10.0002 13.9583Z"
-                                    fill="#292D32" />
                             </svg>
                         </div>
                         <div class="data-phone">
@@ -361,7 +470,7 @@ watch(filteredBranches, () => {
             </div>
         </div>
         <div class="map-col col-6">
-            <div id="map" style="width: 100%; height: 800px; border-radius: 6px;">
+            <div id="map">
             </div>
         </div>
     </div>
@@ -507,6 +616,7 @@ watch(filteredBranches, () => {
             }
 
             .branches_details-h4 {
+                opacity: 0;
                 font-size: 17px;
             }
         }
@@ -516,6 +626,12 @@ watch(filteredBranches, () => {
         margin-bottom: 20px;
         padding-top: 80px;
         padding-right: 80px;
+
+        #map {
+            width: 100%;
+            height: 800px;
+            border-radius: 6px;
+        }
 
         .map-img {
             width: 91%;
