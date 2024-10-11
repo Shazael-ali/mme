@@ -13,7 +13,7 @@
         .contact-form-main-h1{
             text-align: center;
             font-size: 32px;
-            font-family: Museo500normal;
+            font-family: Museo700normal;
             color: #1D1D1B;
         }
         .contact-form-main-p{
@@ -23,12 +23,24 @@
             
         }
         .contact-info-row{
-            .c-info-r-maps{
+            width: 100%;
+            margin-inline: auto;
+            padding-bottom: 12px;
+            padding-top: 60px;
+            .c-info-r{
+                padding: 12px;
+                border: 1px solid #E7E7E7;
+                border-radius: 8px;
                 .c-info-card{
+                    .c-card-svg{
 
-                }
-                .c-card-h3{
+                    }
+                    .c-card-h3{
 
+                    }
+                    .c-card-a{
+
+                    }
                 }
             }
         }

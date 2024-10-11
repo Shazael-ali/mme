@@ -21,6 +21,7 @@ const map = ref<google.maps.Map | null>(null);
 const markers = ref<google.maps.Marker[]>([]);
 const isInitialLoad = ref(true);
 const previousMarkers = ref<google.maps.Marker[]>([]);
+
 const isUpdatingMarkers = ref(false);
 const isProcessingFilter = ref(false);
 
@@ -214,6 +215,7 @@ const updateMapView = (coordinates: { lat: number, lng: number, zoom: number }):
         }
     });
 };
+
 const showBranche = (event: Event) => {
     const target = event.target as HTMLSelectElement;
     const selectedBranchId = target.value;
@@ -268,6 +270,7 @@ watch(filteredBranches, () => {
                 <select class='selectcity' @change="filterBranches">
 
                     <option id='default' value="default">
+                        {{ translate('--ALL--') }}
                     </option>
                     <option id='beirut' value="beirut" lat="33.8938" long="35.5018">
                         {{ translate("Beirut") }}
@@ -287,7 +290,7 @@ watch(filteredBranches, () => {
                     <option id='nabatieh' value="nabatieh" lat="33.3772" long="35.4838">
                         {{ translate("Nabatieh") }}
                     </option>
-                    <option id='akkar' value="akkar" lat="34.5440" long="36.0798"> 
+                    <option id='akkar' value="akkar" lat="34.5440" long="36.0798">
                         {{ translate("Akkar") }}
                     </option>
                     <option id='baalbek' value="baalbek" lat="34.0047" long="36.2110">
@@ -299,7 +302,7 @@ watch(filteredBranches, () => {
                 <h4 class="branches_v2-h4">{{ props.bSelect }}</h4>
                 <select class='selectbranche' @change="showBranche">
                     <option id='default-branche' value="default">
-
+                        {{ translate("--ALL--") }}
                     </option>
                     <option v-for="branch in filteredBranches" :key="branch.id" :value="branch.id">
                         {{ branch.local.title }}
@@ -363,6 +366,7 @@ watch(filteredBranches, () => {
         </div>
     </div>
 </template>
+
 <style scoped lang="scss">
 @import "@scss/bootstrap";
 
@@ -518,4 +522,5 @@ watch(filteredBranches, () => {
             margin-top: 3vw;
         }
     }
-}</style>
+}
+</style>

@@ -95,12 +95,7 @@ onUnmounted(() => {
 <template>
   <h1 class="formh1">{{ props.header }}</h1>
   <p class="formp">{{ props.text }}</p>
-  <form 
-  v-if="model" 
-  @submit.prevent="send" 
-  class="contact-form-vue row"
-  :class="{ 'has-contact': props.contact }"
->
+  <form v-if="model" @submit.prevent="send" class="contact-form-vue row" :class="{ 'has-contact': props.contact }">
     <StringInput :field="model.fname" :class="'name col-lg-6 col-12'" id="name-in">
     </StringInput>
 
@@ -128,7 +123,6 @@ onUnmounted(() => {
       {{ translate("Submit") }}
     </Button>
   </form>
-
 </template>
 <style lang="scss">
 @import "@scss/bootstrap";
@@ -147,14 +141,21 @@ onUnmounted(() => {
     }
   }
 }
+
 .contact-form-vue {
   &.has-contact {
+
     .field-wrapper-phone,
     .field-wrapper-email {
       width: 50% !important;
     }
+
+    button#btn-in {
+      width: calc(100% - 24px);
+    }
   }
 }
+
 .formh1 {
   font-size: 32px;
   color: #1d1d1b;
@@ -221,4 +222,5 @@ button#btn-in {
   border: 0;
   font-size: 20px;
   margin-inline: auto;
-}</style>
+}
+</style>

@@ -32,7 +32,7 @@
 				{{ this.blocks['end'] is defined ? this.blocks['end'] | raw: '' }}
 				{{ void(this.endBody()) }}
 				{% set googleMapsApiKey = env('GOOGLE_MAPS_API_KEY') %}
-				<script src="https://maps.googleapis.com/maps/api/js?key={{ googleMapsApiKey }}&callback=initMap" async defer></script>
+				<script src="https://maps.googleapis.com/maps/api/js?key={{ googleMapsApiKey }}&v=beta" async></script>
 			</body>
 		{% endblock %}
 	</html>

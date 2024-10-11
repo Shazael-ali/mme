@@ -30,4 +30,6 @@ return [
     'Message Sended'=>'تم الأرسال',
     "is required"=>" يجب إدخاله ",
     "Invalid"=>"يرجى التحقق من ",
+    "All States"=>'جميع المحافظات',
+    "All Branches"=>'جميع الفروع'
 ];
