@@ -25,7 +25,7 @@ return [
     'Last Name'=>'أسم العائلة',
     'Phone'=>'الهاتف',
     'Email'=>'البريد الالكتروني',
-    'Message'=>'الرسالة',
+    'Message'=>'كيف يمكننا مساعدتك',
     'Submit'=>'أرسال',
     'Message Sended'=>'تم الأرسال',
     "is required"=>" يجب إدخاله ",

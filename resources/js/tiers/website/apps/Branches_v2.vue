@@ -5,23 +5,14 @@ import { defineProps } from "vue";
 import { translate } from "@/lib/metadata";
 
 const props = defineProps({
-
     lang: { type: String, required: true },
-
     excerpt: { type: String, required: true },
-
     sSelect: { type: String, required: true },
-
     bSelect: { type: String, required: true },
-
     rSelect: { type: String, required: true },
-
     defaultc: { type: String, required: true },
-
     defaultb: { type: String, required: true },
-
     map: { type: String, required: true }
-
 });
 
 const branches = ref<any>([]);
@@ -31,7 +22,40 @@ const selectedBranch = ref('');
 const map = ref<google.maps.Map | null>(null);
 const markers = ref<google.maps.Marker[]>([]);
 const isProcessingFilter = ref(false);
+const isDropdownOpen = ref(false);
+const searchInput = ref('');
+const filteredBranchOptions = ref<any>([]);
 
+const toggleDropdown = () => {
+    isDropdownOpen.value = !isDropdownOpen.value;
+};
+
+const filterBranchOptions = () => {
+    if (searchInput.value) {
+        filteredBranchOptions.value = filteredBranches.value.filter((branch: any) =>
+            branch.local.title.toLowerCase().includes(searchInput.value.toLowerCase())
+        );
+    } else {
+        filteredBranchOptions.value = filteredBranches.value;
+    }
+};
+const selectBranch = (branch: any) => {
+    selectedBranch.value = branch.id;
+    searchInput.value = branch.local.title;
+    isDropdownOpen.value = false;
+    showBranchInfo(branch);
+
+    if (branch.attrs.latitude && branch.attrs.longitude) {
+        const position = {
+            lat: parseFloat(branch.attrs.latitude),
+            lng: parseFloat(branch.attrs.longitude)
+        };
+        if (map.value) {
+            map.value.setCenter(position);
+            map.value.setZoom(15);  
+        }
+    }
+};
 
 const cityCoordinates: { [key: string]: { lat: number, lng: number, zoom: number } } = {
 
@@ -52,7 +76,6 @@ const cityCoordinates: { [key: string]: { lat: number, lng: number, zoom: number
     akkar: { lat: 34.5440, lng: 36.0798, zoom: 10 },
 
     baalbek: { lat: 34.0047, lng: 36.2110, zoom: 10 },
-
 };
 
 const fetchBranches = () => {
@@ -68,7 +91,6 @@ const fetchBranches = () => {
         initMap(cityCoordinates.default);
 
     });
-
 };
 const initMap = (coordinates: { lat: number, lng: number, zoom: number }) => {
 
@@ -140,7 +162,6 @@ const initMap = (coordinates: { lat: number, lng: number, zoom: number }) => {
         });
 
     }
-
 };
 const createMarkers = () => {
 
@@ -206,14 +227,15 @@ const createMarkers = () => {
         }
 
     });
-
 };
+
 const filterBranches = (event: Event) => {
     const target = event.target as HTMLSelectElement;
     const selectedCityId = target.value;
     selectedCity.value = selectedCityId;
 
     selectedBranch.value = '';
+    searchInput.value = ''; 
     const brancheArea = document.getElementById('branche');
     if (brancheArea) {
         brancheArea.style.display = 'none';
@@ -229,103 +251,71 @@ const filterBranches = (event: Event) => {
         initMap(cityCoordinates[selectedCityId]);
     }
 
-    const branchSelect = document.querySelector('.selectbranche') as HTMLSelectElement;
-    if (branchSelect) {
-        branchSelect.value = 'default';
-    }
+    selectedBranch.value = '';
+    searchInput.value = props.defaultb;
 };
-const showBranchInfo = (branch: any) => {
 
+const showBranchInfo = (branch: any) => {
     const showArea: HTMLElement | null = document.getElementById('branche');
     const header: HTMLElement | null = document.getElementById('branch-h4');
     if (showArea) {
-        if (header) {
-            header.style.opacity = '1';
-        }
         showArea.style.display = 'block';
 
         const imgElement = showArea.querySelector('.branche-img') as HTMLImageElement;
-
         if (imgElement) {
-
             imgElement.src = branch.attrs.brancheimg.url;
-
         }
 
         const LocationElement = showArea.querySelector('.data-location') as HTMLElement;
-
         if (LocationElement) {
-
             LocationElement.textContent = branch.local.excerpt;
-
         }
 
         const emailElement = showArea.querySelector('.data-email') as HTMLElement;
-
         if (emailElement) {
-
             emailElement.textContent = branch.attrs.locaemail;
-
         }
 
         const phoneElement = showArea.querySelector('.data-phone') as HTMLElement;
-
         if (phoneElement) {
-
             phoneElement.textContent = branch.attrs.locaphone;
-
         }
 
         highlightSelectedBranch(branch);
-
     }
-
 };
+
 const highlightSelectedBranch = (selectedBranch: any) => {
-
     markers.value.forEach(marker => marker.setMap(null));
-
     markers.value = [];
 
     if (selectedBranch.attrs.latitude && selectedBranch.attrs.longitude) {
-
         const position = {
-
             lat: parseFloat(selectedBranch.attrs.latitude),
-
             lng: parseFloat(selectedBranch.attrs.longitude)
-
         };
 
-
         const marker = new google.maps.Marker({
-
             position: position,
-
             map: map.value,
-
             title: selectedBranch.local.title
-
         });
 
         markers.value.push(marker);
 
         if (map.value) {
-
             map.value.setCenter(position);
-
             map.value.setZoom(15);
-
         }
-
     }
-
 };
-const showBranche = (event: Event) => {
-    const target = event.target as HTMLSelectElement;
-    const selectedBranchId = target.value;
 
-    if (selectedBranchId === 'default') {
+
+const showBranche = (branch: any) => {
+    const brancheArea = document.getElementById('branche');
+    const header: HTMLElement | null = document.getElementById('branch-h4');
+
+    if (branch.id === 'default') {
         if (selectedCity.value && selectedCity.value !== 'default') {
             createMarkers();
             if (map.value && cityCoordinates[selectedCity.value]) {
@@ -340,44 +330,35 @@ const showBranche = (event: Event) => {
             }
         }
 
-        const brancheArea = document.getElementById('branche');
-        const header: HTMLElement | null = document.getElementById('branch-h4');
         if (brancheArea) {
             brancheArea.style.display = 'none';
         }
         if (header) {
             header.style.opacity = '0';
         }
-        return;
-    }
-
-    const selectedBranchObj = branches.value.find((branch: any) => branch.id == selectedBranchId);
-    if (selectedBranchObj) {
-        showBranchInfo(selectedBranchObj);
-        if (map.value && selectedBranchObj.attrs.latitude && selectedBranchObj.attrs.longitude) {
-            const position = {
-                lat: parseFloat(selectedBranchObj.attrs.latitude),
-                lng: parseFloat(selectedBranchObj.attrs.longitude)
-            };
-            map.value.setCenter(position);
-            map.value.setZoom(15);
+        selectedBranch.value = '';
+        searchInput.value = props.defaultb;
+        isDropdownOpen.value = false;
+    } else {
+        selectBranch(branch);
+        if (header) {
+            header.style.opacity = '1';
         }
     }
 };
 onMounted(() => {
-
     fetchBranches();
-
+    document.addEventListener('click', (event: Event) => {
+        const target = event.target as HTMLElement;
+        if (!target.closest('.selectbranche-wrapper')) {
+            isDropdownOpen.value = false;
+        }
+    });
 });
+
 watch(filteredBranches, () => {
-
-    if (!isProcessingFilter.value) {
-
-        createMarkers();
-
-    }
-
-}, { deep: true });
+    filteredBranchOptions.value = filteredBranches.value;
+}, { immediate: true });
 
 </script>
 
@@ -398,9 +379,8 @@ watch(filteredBranches, () => {
 
                 <select class='selectcity' @change="filterBranches">
 
-
                     <option id='default' value="default">
-                        {{ props.defaultc}}
+                        {{ props.defaultc }}
                     </option>
                     <option id='beirut' value="beirut" lat="33.8938" long="35.5018">
                         {{ translate("Beirut") }}
@@ -430,14 +410,22 @@ watch(filteredBranches, () => {
                 </select>
 
                 <h4 class="branches_v2-h4">{{ props.bSelect }}</h4>
-                <select class='selectbranche' @change="showBranche">
-                    <option id='default-branche' value="default">
-                        {{ props.defaultb }}
-                    </option>
-                    <option v-for="branch in filteredBranches" :key="branch.id" :value="branch.id">
-                        {{ branch.local.title }}
-                    </option>
-                </select>
+
+                <div class="selectbranche-wrapper">
+                    <div class="selectbranche" @click="toggleDropdown">
+                        <input type="text" :placeholder="props.defaultb" v-model="searchInput" @input="filterBranchOptions"
+                            @click.stop >
+                        <div class="dropdown" v-show="isDropdownOpen">
+                            <button class="option" @click.stop="showBranche({ id: 'default' })">
+                                {{ props.defaultb }}
+                            </button>
+                            <button v-for="branch in filteredBranchOptions" :key="branch.id" class="option"
+                                :class="{ 'active': selectedBranch === branch.id }" @click.stop="showBranche(branch)">
+                                {{ branch.local.title }}
+                            </button>
+                        </div>
+                    </div>
+                </div>
 
                 <h4 class="branches_details-h4" id="branch-h4"> {{ props.rSelect }}</h4>
                 <div class="branche" id="branche">
@@ -565,34 +553,93 @@ watch(filteredBranches, () => {
                     outline: none;
                     border-color: transparent;
                 }
+                option{
+                    margin-bottom: 2px;
+                    &:hover{
+                        background-color: #868686 !important;
+                        color: #F2F2F2  !important;
+                    }
+                }
             }
 
-            .selectbranche {
-                background-color: #F2F2F2;
-                border: 0;
-                width: 90%;
-                height: 53px;
-                margin-top: 3px;
-                border-radius: 7px;
-                font-size: 18px;
-                padding-inline: 14px;
-                color: #868686;
-                -webkit-appearance: none;
-                -moz-appearance: none;
-                appearance: none;
-                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23000000' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-                background-repeat: no-repeat;
-                background-position: right 0.5rem center;
-                background-size: 1.5em;
-                margin-bottom: 30px;
+            .selectbranche-wrapper {
+                position: relative;
 
-                @include ar {
-                    background-position: left 0.5rem center;
-                }
+                .selectbranche {
+                    background-color: #F2F2F2;
+                    border: 0;
+                    width: 90%;
+                    height: 53px;
+                    margin-top: 3px;
+                    border-radius: 7px;
+                    font-size: 18px;
+                    padding-inline: 14px;
+                    color: #868686;
+                    -webkit-appearance: none;
+                    -moz-appearance: none;
+                    appearance: none;
+                    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23000000' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+                    background-repeat: no-repeat;
+                    background-position: right 0.5rem center;
+                    background-size: 1.5em;
+                    margin-bottom: 30px;
+                    position: relative;
+                    cursor: pointer;
 
-                &:focus {
-                    outline: none;
-                    border-color: transparent;
+                    input {
+                        width: fit-content;
+                        padding: 8px;
+                        border: 0;
+                        border-radius: 4px;
+                        background: transparent;
+                        height: 100%;
+                        color: #868686;
+                        outline: none;
+
+                        &:focus {
+                            border: 0;
+                        }
+                    }
+
+                    .dropdown {
+                        position: absolute;
+                        top: 100%;
+                        background-color: #f2f2f2;
+                        color: #868686;
+                        border-radius: 8px;
+                        width: 100%;
+                        left: 0;
+                        padding-block: 12px;
+                        display: flex;
+                        flex-direction: column;
+                        gap: 9px;
+
+                        .option {
+                            padding-inline: 20px;
+                            padding-block: 1px;
+                            border: 0;
+                            text-align: left;
+                            background-color: #F2F2F2;
+                            color: #868686;
+                            min-height: 29px;
+                            &:hover {
+                                background-color: #1967D2;
+                                color: white;
+                            }
+                            @include ar {
+                                text-align: right;
+                            }
+                        }
+                    }
+
+                    @include ar {
+                        background-position: left 0.5rem center;
+                    }
+
+                    &:focus {
+                        outline: none;
+                        border-color: transparent;
+                    }
                 }
             }
 
@@ -647,7 +694,10 @@ watch(filteredBranches, () => {
         margin-bottom: 20px;
         padding-top: 80px;
         padding-right: 80px;
-
+        @include ar {
+            padding-left: 80px;
+            padding-right: 0;
+        }
         #map {
             width: 100%;
             height: 800px;
