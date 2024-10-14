@@ -4,6 +4,16 @@ import { onMounted, ref, watch } from 'vue';
 import { defineProps } from "vue";
 import { translate } from "@/lib/metadata";
 
+const branches = ref<any>([]);
+const filteredBranches = ref<any>([]);
+const selectedCity = ref('');
+const selectedBranch = ref('');
+const map = ref<google.maps.Map | null>(null);
+const markers = ref<google.maps.Marker[]>([]);
+const isDropdownOpen = ref(false);
+const searchInput = ref('');
+const filteredBranchOptions = ref<any>([]);
+
 const props = defineProps({
     lang: { type: String, required: true },
     excerpt: { type: String, required: true },
@@ -15,21 +25,57 @@ const props = defineProps({
     map: { type: String, required: true }
 });
 
-const branches = ref<any>([]);
-const filteredBranches = ref<any>([]);
-const selectedCity = ref('');
-const selectedBranch = ref('');
-const map = ref<google.maps.Map | null>(null);
-const markers = ref<google.maps.Marker[]>([]);
-const isProcessingFilter = ref(false);
-const isDropdownOpen = ref(false);
-const searchInput = ref('');
-const filteredBranchOptions = ref<any>([]);
+const fetchBranches = () => {
+    let apiUrl = `/branches?expand=local&sort=position,local.titl&lang=${props.lang}`;
+    api().get(apiUrl).then(({ data }: any) => {
+        branches.value = data;
+        filteredBranches.value = data;
+        initMap(cityCoordinates.default);
+    });
+};
+const initMap = (coordinates: { lat: number, lng: number, zoom: number }) => {
 
+    if (typeof google === 'undefined') {
+        console.error('Google Maps API not loaded');
+        return;
+    }
+
+    if (map.value) {
+        markers.value.forEach(marker => {
+            marker.setMap(null);
+            google.maps.event.clearListeners(marker, 'click');
+        });
+        markers.value = [];
+        google.maps.event.clearInstanceListeners(map.value);
+    }
+
+    const mapOptions: google.maps.MapOptions = {
+        center: coordinates,
+        zoom: coordinates.zoom,
+        restriction: {
+            latLngBounds: {
+                north: 34.6923,
+                south: 33.0479,
+                east: 36.6231,
+                west: 35.1037
+            },
+            strictBounds: false
+        },
+        streetViewControl: true,
+        mapTypeControl: false
+    };
+
+    const mapElement = document.getElementById('map');
+    if (mapElement) {
+        map.value = new google.maps.Map(mapElement, mapOptions);
+        google.maps.event.addListenerOnce(map.value, 'idle', () => {
+            createMarkers();
+        });
+    }
+};
 const toggleDropdown = () => {
     isDropdownOpen.value = !isDropdownOpen.value;
 };
-
 const filterBranchOptions = () => {
     if (searchInput.value) {
         filteredBranchOptions.value = filteredBranches.value.filter((branch: any) =>
@@ -52,11 +98,10 @@ const selectBranch = (branch: any) => {
         };
         if (map.value) {
             map.value.setCenter(position);
-            map.value.setZoom(15);  
+            map.value.setZoom(15);
         }
     }
 };
-
 const cityCoordinates: { [key: string]: { lat: number, lng: number, zoom: number } } = {
 
     default: { lat: 33.8547, lng: 35.8623, zoom: 8 },
@@ -77,165 +122,57 @@ const cityCoordinates: { [key: string]: { lat: number, lng: number, zoom: number
 
     baalbek: { lat: 34.0047, lng: 36.2110, zoom: 10 },
 };
-
-const fetchBranches = () => {
-
-    let apiUrl = `/branches?expand=local&sort=position,local.titl&lang=${props.lang}`;
-
-    api().get(apiUrl).then(({ data }: any) => {
-
-        branches.value = data;
-
-        filteredBranches.value = data;
-
-        initMap(cityCoordinates.default);
-
-    });
-};
-const initMap = (coordinates: { lat: number, lng: number, zoom: number }) => {
-
-    if (typeof google === 'undefined') {
-
-        console.error('Google Maps API not loaded');
-
-        return;
-
-    }
-
-    if (map.value) {
-
-        markers.value.forEach(marker => {
-
-            marker.setMap(null);
-
-            google.maps.event.clearListeners(marker, 'click');
-
-        });
-
-        markers.value = [];
-
-        google.maps.event.clearInstanceListeners(map.value);
-
-    }
-
-    const mapOptions: google.maps.MapOptions = {
-
-        center: coordinates,
-
-        zoom: coordinates.zoom,
-
-        restriction: {
-
-            latLngBounds: {
-
-                north: 34.6923,
-
-                south: 33.0479,
-
-                east: 36.6231,
-
-                west: 35.1037
-
-            },
-
-            strictBounds: false
-
-        },
-
-        streetViewControl: false,
-
-        mapTypeControl: false
-
-    };
-
-    const mapElement = document.getElementById('map');
-
-    if (mapElement) {
-
-        map.value = new google.maps.Map(mapElement, mapOptions);
-
-
-        google.maps.event.addListenerOnce(map.value, 'idle', () => {
-
-            createMarkers();
-
-        });
-
-    }
-};
 const createMarkers = () => {
-
     if (!map.value) return;
-
-
     console.log('Creating markers for', filteredBranches.value.length, 'branches');
-
-
     markers.value.forEach(marker => {
-
         marker.setMap(null);
-
         google.maps.event.clearListeners(marker, 'click');
-
     });
-
     markers.value = [];
-
     filteredBranches.value.forEach((branch: any) => {
 
         if (branch.attrs.latitude && branch.attrs.longitude) {
-
             const position = {
-
                 lat: parseFloat(branch.attrs.latitude),
-
                 lng: parseFloat(branch.attrs.longitude)
-
             };
-
-
             const marker = new google.maps.Marker({
-
                 position: position,
-
                 map: map.value,
-
                 animation: google.maps.Animation.DROP,
-
                 title: branch.local.title
-
             });
-
             marker.addListener('click', () => {
-
                 selectedBranch.value = branch.id;
-
                 const branchSelect = document.querySelector('.selectbranche') as HTMLSelectElement;
-
                 if (branchSelect) {
-
                     branchSelect.value = branch.id;
-
                 }
-
                 showBranchInfo(branch);
-
+                searchInput.value = branch.local.title;
+                if (branch.attrs.latitude && branch.attrs.longitude) {
+                    const position = {
+                        lat: parseFloat(branch.attrs.latitude),
+                        lng: parseFloat(branch.attrs.longitude)
+                    };
+                    if (map.value) {
+                        map.value.setCenter(position);
+                        map.value.setZoom(15);
+                    }
+                }
             });
-
             markers.value.push(marker);
-
         }
-
     });
 };
-
 const filterBranches = (event: Event) => {
     const target = event.target as HTMLSelectElement;
     const selectedCityId = target.value;
     selectedCity.value = selectedCityId;
 
     selectedBranch.value = '';
-    searchInput.value = ''; 
+    searchInput.value = '';
     const brancheArea = document.getElementById('branche');
     if (brancheArea) {
         brancheArea.style.display = 'none';
@@ -254,7 +191,6 @@ const filterBranches = (event: Event) => {
     selectedBranch.value = '';
     searchInput.value = props.defaultb;
 };
-
 const showBranchInfo = (branch: any) => {
     const showArea: HTMLElement | null = document.getElementById('branche');
     const header: HTMLElement | null = document.getElementById('branch-h4');
@@ -284,7 +220,6 @@ const showBranchInfo = (branch: any) => {
         highlightSelectedBranch(branch);
     }
 };
-
 const highlightSelectedBranch = (selectedBranch: any) => {
     markers.value.forEach(marker => marker.setMap(null));
     markers.value = [];
@@ -309,8 +244,6 @@ const highlightSelectedBranch = (selectedBranch: any) => {
         }
     }
 };
-
-
 const showBranche = (branch: any) => {
     const brancheArea = document.getElementById('branche');
     const header: HTMLElement | null = document.getElementById('branch-h4');
@@ -346,6 +279,16 @@ const showBranche = (branch: any) => {
         }
     }
 };
+const handleInput = () => {
+    isDropdownOpen.value = true;
+    filterBranchOptions();
+};
+const handleBlur = () => {
+    setTimeout(() => {
+        isDropdownOpen.value = false;
+    }, 200);
+};
+
 onMounted(() => {
     fetchBranches();
     document.addEventListener('click', (event: Event) => {
@@ -355,30 +298,22 @@ onMounted(() => {
         }
     });
 });
-
 watch(filteredBranches, () => {
     filteredBranchOptions.value = filteredBranches.value;
 }, { immediate: true });
-
 </script>
 
 <template>
     <div class="map-sec row">
-
         <div class="form-location-col col-6">
-
             <h2 class="form-location-h2">
-
                 {{ props.excerpt }}
-
             </h2>
-
             <div class='locations'>
-
-                <h4 class="branches_v2-h4">{{ props.sSelect }}</h4>
-
+                <h4 class="branches_v2-h4">
+                    {{ props.sSelect }}
+                </h4>
                 <select class='selectcity' @change="filterBranches">
-
                     <option id='default' value="default">
                         {{ props.defaultc }}
                     </option>
@@ -406,15 +341,14 @@ watch(filteredBranches, () => {
                     <option id='baalbek' value="baalbek" lat="34.0047" long="36.2110">
                         {{ translate("Baalbek-El Hermel") }}
                     </option>
-
                 </select>
-
-                <h4 class="branches_v2-h4">{{ props.bSelect }}</h4>
-
+                <h4 class="branches_v2-h4">
+                    {{ props.bSelect }}
+                </h4>
                 <div class="selectbranche-wrapper">
                     <div class="selectbranche" @click="toggleDropdown">
-                        <input type="text" :placeholder="props.defaultb" v-model="searchInput" @input="filterBranchOptions"
-                            @click.stop >
+                        <input type="text" :placeholder="translate('Search')" v-model="searchInput" @input="handleInput"
+                            @blur="handleBlur">
                         <div class="dropdown" v-show="isDropdownOpen">
                             <button class="option" @click.stop="showBranche({ id: 'default' })">
                                 {{ props.defaultb }}
@@ -426,8 +360,9 @@ watch(filteredBranches, () => {
                         </div>
                     </div>
                 </div>
-
-                <h4 class="branches_details-h4" id="branch-h4"> {{ props.rSelect }}</h4>
+                <h4 class="branches_details-h4" id="branch-h4">
+                    {{ props.rSelect }}
+                </h4>
                 <div class="branche" id="branche">
                     <img src="" alt="Branche Image" loading="eager" class="branche-img">
                     <div class="data-line">
@@ -519,7 +454,6 @@ watch(filteredBranches, () => {
         }
 
         .locations {
-
             .branches_v2-h4 {
                 font-size: 17px;
                 color: #1D1D1B;
@@ -553,11 +487,13 @@ watch(filteredBranches, () => {
                     outline: none;
                     border-color: transparent;
                 }
-                option{
+
+                option {
                     margin-bottom: 2px;
-                    &:hover{
+
+                    &:hover {
                         background-color: #868686 !important;
-                        color: #F2F2F2  !important;
+                        color: #F2F2F2 !important;
                     }
                 }
             }
@@ -622,10 +558,12 @@ watch(filteredBranches, () => {
                             background-color: #F2F2F2;
                             color: #868686;
                             min-height: 29px;
+
                             &:hover {
                                 background-color: #1967D2;
                                 color: white;
                             }
+
                             @include ar {
                                 text-align: right;
                             }
@@ -694,10 +632,12 @@ watch(filteredBranches, () => {
         margin-bottom: 20px;
         padding-top: 80px;
         padding-right: 80px;
+
         @include ar {
             padding-left: 80px;
             padding-right: 0;
         }
+
         #map {
             width: 100%;
             height: 800px;

@@ -31,5 +31,6 @@ return [
     "is required"=>" يجب إدخاله ",
     "Invalid"=>"يرجى التحقق من ",
     "All States"=>'جميع المحافظات',
-    "All Branches"=>'جميع الفروع'
+    "All Branches"=>'جميع الفروع',
+    "Search"=>'أبحث'
 ];

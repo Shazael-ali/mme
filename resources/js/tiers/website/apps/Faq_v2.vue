@@ -31,18 +31,14 @@ const toggleFaq = (index: number) => {
     const answerElement = document.querySelector(`[data-faq-index="${index}"]`) as HTMLElement;
     
     if (activeIndex.value === index) {
-        // Closing current FAQ
         heights.value[index] = '0px';
         activeIndex.value = null;
     } else {
-        // Close previous FAQ if exists
         if (activeIndex.value !== null) {
             heights.value[activeIndex.value] = '0px';
         }
-        
-        // Open new FAQ
         const scrollHeight = answerElement.scrollHeight;
-        heights.value[index] = `${scrollHeight + 20}px`;
+        heights.value[index] = `${scrollHeight}px`;
         activeIndex.value = index;
     }
 };
@@ -62,7 +58,11 @@ onMounted(() => {
                 :class="{ active: activeIndex === index }">
             <p class="quest_v2-1">{{ faq.local.title }}</p>
             <div class="quest_v2-icon">
-                <svg width="38" height="38" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <svg width="38" 
+                     height="38" 
+                     viewBox="0 0 48 48" 
+                     fill="currentColor" 
+                     xmlns="http://www.w3.org/2000/svg">
                     <path d="M24 4C12.98 4 4 12.98 4 24C4 35.02 12.98 44 24 44C35.02 44 44 35.02 44 24C44 12.98 35.02 4 24 4ZM29.58 25.06L22.52 32.12C22.22 32.42 21.84 32.56 21.46 32.56C21.08 32.56 20.7 32.42 20.4 32.12C19.82 31.54 19.82 30.58 20.4 30L26.4 24L20.4 18C19.82 17.42 19.82 16.46 20.4 15.88C20.98 15.3 21.94 15.3 22.52 15.88L29.58 22.94C30.18 23.52 30.18 24.48 29.58 25.06Z" />
                 </svg>
             </div>
@@ -70,7 +70,7 @@ onMounted(() => {
         <div class="answV2er" 
              :data-faq-index="index"
              :style="{ height: heights[index] || '0px' }">
-            {{ faq.local.excerpt }}
+             {{ faq.local.excerpt }}
             <div class="answV2-space"></div>
         </div>
     </div>
@@ -91,9 +91,8 @@ onMounted(() => {
     padding-inline: 22px;
     border-radius: 17px;
     overflow: hidden;
-    margin-bottom: 4vw;
-    padding-bottom: 0px;
-
+    margin-bottom: 2vw;
+    padding-bottom: 18px;
     &.active {
         border: 1px rgb(155 155 155 / 43%) solid;
     }
@@ -106,7 +105,6 @@ onMounted(() => {
         width: 100%;
         padding: 0px;
         cursor: pointer;
-
         &.active {
             .quest_v2-icon {
                 color: #ffd500;
@@ -119,7 +117,6 @@ onMounted(() => {
                 font-size: 3vw;
                 text-align: left;
             }
-
             font-size: 1.2em;
             font-weight: 500;
         }
@@ -130,7 +127,6 @@ onMounted(() => {
             justify-content: center;
             align-items: top;
             transition: transform 0.5s ease-in-out;
-
             svg {
                 @media (max-width: 991px) {
                     width: 24px;
@@ -153,6 +149,7 @@ onMounted(() => {
         transition: height 0.5s ease-in-out;
         padding: 0px 0;
         height: 0px;
+        width: 50%;
     }
 }
 </style>
