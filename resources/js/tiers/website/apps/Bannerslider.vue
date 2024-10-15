@@ -10,7 +10,7 @@ const props = defineProps({
   imagphone3: { type: String, required: true },
   content:{type : Object , required : true}
 });
-console.log(props.content)
+//console.log(props.content)
 const currentIndex = ref(0);
 const animationPaused = ref(false);
 const isPhoneScreen = ref(false);

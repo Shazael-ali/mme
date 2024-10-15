@@ -20,7 +20,6 @@ const props = defineProps({
   text: { type: String, required: true },
   contact: { type: Boolean, default: false },
 });
-console.log(props)
 class email extends Model {
   get fname(): Field {
     return this.field(

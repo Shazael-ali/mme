@@ -38,4 +38,15 @@ lang:lang}) }}
     {{"faq_v2" | vue ({lang : lang}) }}
 </section>
 
-<section></section>
+<section class="form-sec-faq-page">
+    <img class="triangle-page-faq-form-sec" src="{{ 'images/triangles11.png' | alias }}" />
+    <div class="form-sec row">
+        <div class="pic-sec col-lg-6 col-12">
+            <img src="{{'images/form-pic.jpg' | alias}}" alt="Form Picture" class="pic">
+        </div>
+        <div class="form-main col-lg-6 col-12">
+            {{'form' | vue ({header:content.local.formHeader ,
+            text:content.local.formP})}}
+        </div>
+    </div>
+</section>

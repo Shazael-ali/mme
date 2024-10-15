@@ -126,14 +126,17 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "url": "images/contact_banner.jpg",
     "revision": "6706dec9be8bca693c603966680a7596"
   }, {
+    "url": "images/contact_visit.jpg",
+    "revision": "0d7906076767638531aa81049f969e2d"
+  }, {
     "url": "images/cust1.jpg",
-    "revision": "7e36af10c6b33783efed8418f3ae214a"
+    "revision": "18fd538e6d5934841fd414ebd46eb7fe"
   }, {
     "url": "images/cust2.jpg",
-    "revision": "d9a5bd8e9523b248ef71227a3d4a5fff"
+    "revision": "042074bd2250921fcfc87d722f8e5106"
   }, {
     "url": "images/cust3.jpg",
-    "revision": "b21c5c6f752bd98ff9b3bd99391901f3"
+    "revision": "e65990c03197e0b1a7094a45fe2a4131"
   }, {
     "url": "images/details-banner.jpg",
     "revision": "82ba503d4832a3f7ae48ca027d9ad1e0"
@@ -266,6 +269,9 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
   }, {
     "url": "images/triangles10.png",
     "revision": "e245dc2bdb4a4b568651c11eed6c5282"
+  }, {
+    "url": "images/triangles11.png",
+    "revision": "5330e7ddad09129dad1fba85582a6383"
   }, {
     "url": "images/triangles2.png",
     "revision": "3de6d16f5f8ffd5009b97bb2442b8278"

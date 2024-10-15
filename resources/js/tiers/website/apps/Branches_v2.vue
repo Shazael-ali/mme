@@ -13,6 +13,7 @@ const markers = ref<google.maps.Marker[]>([]);
 const isDropdownOpen = ref(false);
 const searchInput = ref('');
 const filteredBranchOptions = ref<any>([]);
+const isInfoWindowHovered = ref(false);
 
 const props = defineProps({
     lang: { type: String, required: true },
@@ -24,7 +25,17 @@ const props = defineProps({
     defaultb: { type: String, required: true },
     map: { type: String, required: true }
 });
-
+const cityCoordinates: { [key: string]: { lat: number, lng: number, zoom: number } } = {
+    default: { lat: 33.8547, lng: 35.8623, zoom: 8 },
+    beirut: { lat: 33.8938, lng: 35.5018, zoom: 12 },
+    mount: { lat: 33.8101, lng: 35.5973, zoom: 10 },
+    north: { lat: 34.4381, lng: 35.8308, zoom: 10 },
+    south: { lat: 33.2721, lng: 35.2033, zoom: 10 },
+    bekaa: { lat: 33.8463, lng: 35.9019, zoom: 10 },
+    nabatieh: { lat: 33.3772, lng: 35.4838, zoom: 10 },
+    akkar: { lat: 34.5440, lng: 36.0798, zoom: 10 },
+    baalbek: { lat: 34.0047, lng: 36.2110, zoom: 10 }
+};
 const fetchBranches = () => {
     let apiUrl = `/branches?expand=local&sort=position,local.titl&lang=${props.lang}`;
     api().get(apiUrl).then(({ data }: any) => {
@@ -61,8 +72,9 @@ const initMap = (coordinates: { lat: number, lng: number, zoom: number }) => {
             },
             strictBounds: false
         },
-        streetViewControl: true,
-        mapTypeControl: false
+        streetViewControl: false,
+        mapTypeControl: false,
+
     };
 
     const mapElement = document.getElementById('map');
@@ -102,29 +114,9 @@ const selectBranch = (branch: any) => {
         }
     }
 };
-const cityCoordinates: { [key: string]: { lat: number, lng: number, zoom: number } } = {
 
-    default: { lat: 33.8547, lng: 35.8623, zoom: 8 },
-
-    beirut: { lat: 33.8938, lng: 35.5018, zoom: 12 },
-
-    mount: { lat: 33.8101, lng: 35.5973, zoom: 10 },
-
-    north: { lat: 34.4381, lng: 35.8308, zoom: 10 },
-
-    south: { lat: 33.2721, lng: 35.2033, zoom: 10 },
-
-    bekaa: { lat: 33.8463, lng: 35.9019, zoom: 10 },
-
-    nabatieh: { lat: 33.3772, lng: 35.4838, zoom: 10 },
-
-    akkar: { lat: 34.5440, lng: 36.0798, zoom: 10 },
-
-    baalbek: { lat: 34.0047, lng: 36.2110, zoom: 10 },
-};
 const createMarkers = () => {
     if (!map.value) return;
-    console.log('Creating markers for', filteredBranches.value.length, 'branches');
     markers.value.forEach(marker => {
         marker.setMap(null);
         google.maps.event.clearListeners(marker, 'click');
@@ -141,10 +133,18 @@ const createMarkers = () => {
                 position: position,
                 map: map.value,
                 animation: google.maps.Animation.DROP,
-                title: branch.local.title
+
+            });
+            const infoWindow = new google.maps.InfoWindow({
+                content: `
+                    <div style="font-family: Arial, sans-serif; padding: 5px;">
+                        <div style="font-weight: bold; margin-bottom: 5px;">${branch.local.title}</div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=${position.lat},${position.lng}" target="_blank" style="color: #4285F4; text-decoration: none; border: 0px; outline: none;">View on larger map</a>
+                    </div> `
             });
             marker.addListener('click', () => {
                 selectedBranch.value = branch.id;
+
                 const branchSelect = document.querySelector('.selectbranche') as HTMLSelectElement;
                 if (branchSelect) {
                     branchSelect.value = branch.id;
@@ -161,6 +161,10 @@ const createMarkers = () => {
                         map.value.setZoom(15);
                     }
                 }
+
+            });
+            marker.addListener('mouseover', () => {
+                infoWindow.open(map.value, marker);
             });
             markers.value.push(marker);
         }
@@ -233,11 +237,18 @@ const highlightSelectedBranch = (selectedBranch: any) => {
         const marker = new google.maps.Marker({
             position: position,
             map: map.value,
-            title: selectedBranch.local.title
         });
-
+        const infoWindow = new google.maps.InfoWindow({
+            content: `
+                    <div style="font-family: Arial, sans-serif; padding: 5px;">
+                        <div style="font-weight: bold; margin-bottom: 5px;">${selectedBranch.local.title}</div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=${position.lat},${position.lng}" target="_blank" style="color: #4285F4; text-decoration: none; border: 0px; outline: none;">View on larger map</a>
+                    </div> `
+        });
+        marker.addListener('mouseover', () => {
+            infoWindow.open(map.value, marker);
+        });
         markers.value.push(marker);
-
         if (map.value) {
             map.value.setCenter(position);
             map.value.setZoom(15);

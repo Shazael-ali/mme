@@ -23,7 +23,7 @@ const fetchFaqs = () => {
     let apiUrl = `/faq?expand=local&sort=position,local.titl&lang=${props.lang}`;
     api().get(apiUrl).then(({ data }: any) => {
         faqs.value = data;
-        console.log(faqs.value);
+        //console.log(faqs.value);
     });
 };
 
