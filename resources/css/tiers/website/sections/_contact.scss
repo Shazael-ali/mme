@@ -26,7 +26,6 @@
             text-align: center;
             font-family: Museo300normal;
             color: #1D1D1B;
-
         }
 
         .contact-info-row {
@@ -47,10 +46,15 @@
                     align-items: center;
                     padding-block: 45px;
                     height: 252px;
-
-                    .c-card-svg {
-                        margin-bottom: 35px;
-                        min-height: 40px;
+                    .c-card-svg-cont{
+                        margin-bottom: 16px;
+                        background: #FED5001A;
+                        padding-inline: 25px;
+                        padding-block: 16px;
+                        border-radius: 50%;
+                        .c-card-svg {
+                            min-height: 40px;
+                        }
                     }
 
                     .c-card-h3 {
