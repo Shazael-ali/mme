@@ -62,13 +62,16 @@
 </section>
 {% endif %}
 {% endfor %}
-
+{% endcontents %}
 <section class="latest-serv">
+    {% content "cms.contents.default.details-service" %}
     <h2 class="latest-serv-h2">
-        Latest Services
+       {{content.local.lat}}
     </h2>
+    {% endcontent %}
     <div class="latest-serv-main">
         <div class="latest-serv-main-row row">
+            {% contents type="services" sort="position"%}
             {% set count = 0 %} 
             {% for content in contents %}
             {% if content.id != get('service') and count < 3 %}
@@ -93,8 +96,8 @@
             {% set count = count + 1 %}
             {% endif %}
             {% endfor %}
+            {% endcontents %}
         </div>
     </div>
 </section>
 
-{% endcontents %}

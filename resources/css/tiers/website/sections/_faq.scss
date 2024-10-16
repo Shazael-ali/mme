@@ -63,6 +63,10 @@
             border-radius: 5px;
             margin-top: 32px;
             font-size: 18px;
+            a{
+                text-decoration: none;
+                color: #1D1D1B;
+            }
         }
     }
 
@@ -110,6 +114,11 @@
         }
         @media (max-width : 991px ){
             display: none;
+        }
+        @include ar {
+            left: unset;
+            right: -15px;
+            transform: rotateY(180deg);
         }
     }
     .form-sec {

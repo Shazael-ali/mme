@@ -273,6 +273,12 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "url": "images/triangles11.png",
     "revision": "5330e7ddad09129dad1fba85582a6383"
   }, {
+    "url": "images/triangles12.png",
+    "revision": "f83758b92334a4df044e8ef8f95439c3"
+  }, {
+    "url": "images/triangles13.png",
+    "revision": "0a4cc1bbe7f567ec752a043fdc078ee7"
+  }, {
     "url": "images/triangles2.png",
     "revision": "3de6d16f5f8ffd5009b97bb2442b8278"
   }, {

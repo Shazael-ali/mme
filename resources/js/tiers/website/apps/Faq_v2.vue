@@ -109,6 +109,7 @@ onMounted(() => {
             .quest_v2-icon {
                 color: #ffd500;
                 transform: rotate(90deg);
+                
             }
         }
 
@@ -127,6 +128,7 @@ onMounted(() => {
             justify-content: center;
             align-items: top;
             transition: transform 0.5s ease-in-out;
+            transform: rotate(180deg);
             svg {
                 @media (max-width: 991px) {
                     width: 24px;

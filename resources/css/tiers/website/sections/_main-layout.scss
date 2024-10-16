@@ -658,8 +658,10 @@
             margin-top: 0vw;
             width: 50%;
           }
+          @include ar {
+            direction: ltr;
+          }
           height: 100%;
-
           .col-h {
             color: white;
             font-size: 20px;

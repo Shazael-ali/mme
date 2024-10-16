@@ -32,5 +32,6 @@ return [
     "Invalid"=>"يرجى التحقق من ",
     "All States"=>'جميع المحافظات',
     "All Branches"=>'جميع الفروع',
-    "Search"=>'أبحث'
+    "Search"=>'أبحث',
+    "Read More"=>'اقرأ التفاصيل'
 ];

@@ -120,7 +120,7 @@ const title = computed(
 const add = () => {
   //console.log(type)
   const data: any = { type: `${id > 0 ? `[${id}]` : ``}${type}` };
-  if (type === "services") {
+  if (type === "services" || type === "event" ) {
     languages().forEach(({ value, label }) => {
       data.locals = data.locals || [];
       data.locals.push({

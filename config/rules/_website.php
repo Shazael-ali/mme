@@ -58,4 +58,11 @@ return [
             "id" => "cms.contents.default.contactus",
         ],
     ],
+    [
+        "route" => "/default/content",
+        "pattern" => "details-event",
+        "defaults" => [
+            "id" => "cms.contents.default.event-details",
+        ],
+    ],
 ];
