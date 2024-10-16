@@ -1,7 +1,6 @@
 {% extends '@resources/tiers/_base.twig' %}
 {% block html %}
 {{ use('app/widgets/PageLoader') }}
-{# {% set pageLoader = page_loader_widget({once:true}) %} #}
 {% set pageLoader = page_loader_widget() %}
 {{ parent() }}
 {% endblock %}

@@ -15,6 +15,26 @@
         max-height: 700px;
         border-radius: 20px;
     }
+    .data-event-details {
+        margin-bottom: 12px;
+        display: flex;
+        justify-content: space-between;
+        margin-top: 45px;
+        padding-inline: 16px;
+        .event-details-location {
+            font-size: 22px;
+            min-width: 50%;
+            width: fit-content;
+        }
+
+        .event-details-date {
+            direction: rtl;
+            font-size: 22px;
+            text-align: right;
+            max-width: 50%;
+            width: fit-content;
+        }
+    }
     .triangle-main-details-event-2{
         position: absolute;
         bottom: -94px;
