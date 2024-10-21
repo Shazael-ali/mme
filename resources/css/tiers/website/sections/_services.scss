@@ -24,6 +24,9 @@
         .feature-serv {
 
             &.special {
+                @media (max-width:767px) {
+                    padding-bottom: unset;
+                 }
                 padding-bottom: 45px;
             }
 

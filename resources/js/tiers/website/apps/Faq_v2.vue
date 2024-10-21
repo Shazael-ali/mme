@@ -29,7 +29,7 @@ const fetchFaqs = () => {
 
 const toggleFaq = (index: number) => {
     const answerElement = document.querySelector(`[data-faq-index="${index}"]`) as HTMLElement;
-    
+
     if (activeIndex.value === index) {
         heights.value[index] = '0px';
         activeIndex.value = null;
@@ -49,28 +49,18 @@ onMounted(() => {
 </script>
 
 <template>
-    <div class="faq-quest_v2" 
-         v-for="(faq, index) in faqs" 
-         :key="index" 
-         :class="{ active: activeIndex === index }">
-        <button class="quest_v2" 
-                @click="toggleFaq(index)" 
-                :class="{ active: activeIndex === index }">
+    <div class="faq-quest_v2" v-for="(faq, index) in faqs" :key="index" :class="{ active: activeIndex === index }">
+        <button class="quest_v2" @click="toggleFaq(index)" :class="{ active: activeIndex === index }">
             <p class="quest_v2-1">{{ faq.local.title }}</p>
             <div class="quest_v2-icon">
-                <svg width="38" 
-                     height="38" 
-                     viewBox="0 0 48 48" 
-                     fill="currentColor" 
-                     xmlns="http://www.w3.org/2000/svg">
-                    <path d="M24 4C12.98 4 4 12.98 4 24C4 35.02 12.98 44 24 44C35.02 44 44 35.02 44 24C44 12.98 35.02 4 24 4ZM29.58 25.06L22.52 32.12C22.22 32.42 21.84 32.56 21.46 32.56C21.08 32.56 20.7 32.42 20.4 32.12C19.82 31.54 19.82 30.58 20.4 30L26.4 24L20.4 18C19.82 17.42 19.82 16.46 20.4 15.88C20.98 15.3 21.94 15.3 22.52 15.88L29.58 22.94C30.18 23.52 30.18 24.48 29.58 25.06Z" />
+                <svg width="38" height="38" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M24 4C12.98 4 4 12.98 4 24C4 35.02 12.98 44 24 44C35.02 44 44 35.02 44 24C44 12.98 35.02 4 24 4ZM29.58 25.06L22.52 32.12C22.22 32.42 21.84 32.56 21.46 32.56C21.08 32.56 20.7 32.42 20.4 32.12C19.82 31.54 19.82 30.58 20.4 30L26.4 24L20.4 18C19.82 17.42 19.82 16.46 20.4 15.88C20.98 15.3 21.94 15.3 22.52 15.88L29.58 22.94C30.18 23.52 30.18 24.48 29.58 25.06Z" />
                 </svg>
             </div>
         </button>
-        <div class="answV2er" 
-             :data-faq-index="index"
-             :style="{ height: heights[index] || '0px' }">
-             {{ faq.local.excerpt }}
+        <div class="answV2er" :data-faq-index="index" :style="{ height: heights[index] || '0px' }">
+            {{ faq.local.excerpt }}
             <div class="answV2-space"></div>
         </div>
     </div>
@@ -78,6 +68,7 @@ onMounted(() => {
 
 <style scoped lang="scss">
 @import "@scss/bootstrap";
+
 .faq-quest_v2 {
     @media (max-width: 991px) {
         width: 90vw;
@@ -93,6 +84,7 @@ onMounted(() => {
     overflow: hidden;
     margin-bottom: 2vw;
     padding-bottom: 18px;
+
     &.active {
         border: 1px rgb(155 155 155 / 43%) solid;
     }
@@ -105,19 +97,29 @@ onMounted(() => {
         width: 100%;
         padding: 0px;
         cursor: pointer;
+
+        @media (max-width : 767px) {
+            align-items: center;
+        }
+
         &.active {
             .quest_v2-icon {
                 color: #ffd500;
                 transform: rotate(90deg);
-                
+
             }
         }
 
         .quest_v2-1 {
             @media (max-width: 991px) {
-                font-size: 3vw;
+                font-size: 4.5vw;
                 text-align: left;
             }
+
+            @media (max-width : 767px) {
+                margin-bottom: 0px;
+            }
+
             font-size: 1.2em;
             font-weight: 500;
         }
@@ -128,11 +130,19 @@ onMounted(() => {
             justify-content: center;
             align-items: top;
             transition: transform 0.5s ease-in-out;
-            transform: rotate(180deg);
+
+            @include ar {
+                transform: rotate(180deg);
+            }
+
             svg {
                 @media (max-width: 991px) {
                     width: 24px;
                     height: 24px;
+                }
+                @media (max-width: 767px){
+                    width: 40px;
+                    height: 40px;
                 }
             }
         }
@@ -142,9 +152,14 @@ onMounted(() => {
         @include ar {
             text-align: right;
         }
+
         @media (max-width: 991px) {
             font-size: 3vw;
         }
+        @media (max-width: 767px){
+            width: 80%;
+        }
+
         text-align: left;
         font-size: 1em;
         overflow: hidden;

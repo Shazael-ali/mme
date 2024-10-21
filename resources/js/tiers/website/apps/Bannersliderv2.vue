@@ -215,6 +215,7 @@ onUnmounted(() => {
             }
             display: flex;
             gap: 2px;
+            padding: 0px;
             button {
                 background: rgb(0, 0, 0);
                 border: 0;
@@ -224,6 +225,7 @@ onUnmounted(() => {
                 margin-right: 8px;
                 cursor: pointer;
                 opacity: 0.2;
+                padding: 0px;
                 .sub-dot {
                     display: none;
                 }

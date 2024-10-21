@@ -97,7 +97,7 @@ class PageLoader extends Widget
 
       .page-loader.loaded {
         pointer-events: none;
-        opacity: 0;
+        opacity:0;
       }
       @keyframes scale {
         from {
@@ -128,7 +128,7 @@ class PageLoader extends Widget
         height: 178px;
         aspect-ratio: 1;
         position: relative;
-        background:url('images/loader.png') no-repeat center left;
+        background:url('images/loader.png') no-repeat center center;
         background-size: contain ;
       }
   

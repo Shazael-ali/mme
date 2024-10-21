@@ -553,6 +553,7 @@
         border: 0px;
         width: 100%;
         padding: 0px;
+        color: black;
         &.active {
             .quest-icon{
                 color: #ffd500;  
@@ -566,6 +567,7 @@
             }
             font-size: 1.2em;
             font-weight: 500;
+            color: black;
         }
         .quest-icon{
             border-radius: 50%;

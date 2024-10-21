@@ -61,9 +61,7 @@ const loader = new Loader({
     apiKey,
     version: "weekly",
     libraries: ["maps", "marker"],  
-    ...additionalOptions,
-    url: signedUrlSecure.href,
-    authReferrerPolicy: "origin",
+    ...additionalOptions
 });
 const fetchBranches = () => {
     let apiUrl = `/branches?expand=local&sort=position,local.titl&lang=${props.lang}`;
@@ -137,7 +135,7 @@ const initMap = async (coordinates: { lat: number, lng: number, zoom: number }  
         await createMarkers();
 
     } catch (error) {
-        //console.error('Error loading Google Maps:', error);
+        console.error('Error loading Google Maps:', error);
     }
 };
 const createMarkers = async () => {
@@ -251,7 +249,7 @@ const createMarkers = async () => {
         }
 
     } catch (error) {
-        // console.error('Error in createMarkers:', error);
+         console.error('Error in createMarkers:', error);
     }
 };
 const showBranchInfo = (branch: any) => {
@@ -728,6 +726,7 @@ watch(filteredBranches, () => {
                     @media (max-width:767px) {
                         margin: auto;
                         text-align: left;
+                        margin-bottom: 20px;
                     }
 
                     input {

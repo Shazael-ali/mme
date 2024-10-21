@@ -8,6 +8,10 @@
     margin-bottom: 23px;
     max-width: 1445px;
 
+    @media (max-width: 767px) {
+        flex-direction: column-reverse;
+    }
+
     .triangle-page-faq {
         position: absolute;
         right: -10vw;
@@ -39,23 +43,35 @@
         padding-top: 145px;
         width: 120%;
 
+        @media (max-width: 991px) {
+            padding-top: 45px;
+            width: 100%;
+            text-align: center;
+            align-items: center;
+        }
+
         .sec1h {
             font-size: 26px;
             color: #1D1D1B;
-            font-family: 'Museo700normal';
+            font-family: Museo700normal;
         }
 
         .sec1p {
+            @media (max-width: 991px) {
+                width: 100%;
+                text-align: justify;
+                margin-top: 21px;
+            }
             font-size: 15px;
             color: black;
-            font-family: 'Museo300normal';
+            font-family: Museo300normal;
             width: 91%;
         }
 
         .sec1-btn {
             color: #1D1D1B;
             background-color: #FFD500;
-            font-family: 'Museo700normal';
+            font-family: Museo700normal;
             border: 0;
             width: fit-content;
             padding-block: 6px;
@@ -75,6 +91,10 @@
         width: 100%;
         height: 575px;
 
+        @media (max-width: 767px) {
+            height: 375px;
+        }
+
         .sec1-pic {
             width: 100%;
             height: 100%;
@@ -91,12 +111,12 @@
         color: #ED2024;
         font-size: 27px;
         font-weight: 700;
-        font-family: 'Museo700normal';
+        font-family: Museo700normal;
     }
 
     .most-subh {
         color: #000;
-        font-family: 'Museo700normal';
+        font-family: Museo700normal;
         margin-bottom: 36px;
         font-size: 32px;
     }
