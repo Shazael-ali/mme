@@ -36,12 +36,12 @@ lang:lang}) }}
     {% set lang = language() %}
     {{"faq_v2" | vue ({lang : lang}) }}
 </section>
-
+{% content "cms.contents.default.location" %}
 <section class="form-sec-faq-page">
     <img class="triangle-page-faq-form-sec" src="{{ 'images/triangles11.png' | alias }}" />
     <div class="form-sec row">
         <div class="pic-sec col-lg-6 col-12">
-            <img src="{{'images/form-pic.jpg' | alias}}" alt="Form Picture" class="pic">
+            <img src="{{content.formimg.url}}" alt="Form Picture" class="pic">
         </div>
         <div class="form-main col-lg-6 col-12">
             {{'form' | vue ({header:content.local.formHeader ,
@@ -49,3 +49,4 @@ lang:lang}) }}
         </div>
     </div>
 </section>
+{% endcontent %}

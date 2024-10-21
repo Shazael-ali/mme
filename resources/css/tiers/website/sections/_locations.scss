@@ -10,7 +10,7 @@
 
     .locationbanner {
       @media (max-width: 767px) {
-        background-size: auto;
+        background-size: auto 100%;
         padding-left: 0px;
         padding-top: 43vw;
       }
@@ -44,42 +44,51 @@
     display: flex;
     justify-content: center;
     min-height: 565px;
+
     @media (max-width: 1200px) {
       margin-bottom: 50px;
+      height: fit-content;
     }
-    
-    .triangle-loca-1{
+
+    .triangle-loca-1 {
       position: absolute;
       left: 0;
       z-index: 5;
       width: 5.7vw;
       top: -178px;
+
       @media (max-width: 1470px) {
         width: 74px;
         top: -168px;
       }
+
       @media (max-width: 1350px) {
         width: 67px;
         top: -154px;
       }
+
       @media (max-width: 1260px) {
         width: 59px;
         top: -138px;
       }
+
       @media (max-width: 1150px) {
         width: 54px;
         top: -121px;
       }
+
       @media (max-width: 991px) {
         display: none;
       }
     }
-    .triangle-loca-2{
+
+    .triangle-loca-2 {
       position: absolute;
       right: 0;
       z-index: 5;
       width: 5vw;
       top: -10vw;
+
       @media (max-width: 991px) {
         display: none;
       }
@@ -88,6 +97,10 @@
 
   #branches_v2 {
     width: 90%;
+
+    @media (max-width: 767px) {
+      height: fit-content;
+    }
   }
 
   .form-sec {
@@ -97,14 +110,28 @@
     height: fit-content;
     margin-bottom: 105px;
 
+    @media(max-width : 767px) {
+      height: 151vw;
+      position: relative;
+      top: -475px;
+      margin-bottom: 0;
+      bottom: 12px;
+    }
+
     .pic-sec {
       border-radius: 24px 0px 0px 24px;
       overflow: hidden;
       padding: 0;
       height: auto;
+
       @include ar {
         border-radius: 0px 24px 24px 0px;
       }
+
+      @media (max-width: 767px) {
+        border-radius: 24px;
+      }
+
       .pic {
         width: 100%;
         height: 100%;
@@ -112,12 +139,18 @@
     }
 
     .form-main {
+
       @include ar {
         padding-left: unset;
         padding-right: 55px;
       }
+
       padding-top: 40px;
       padding-left: 55px;
+
+      @media (max-width: 767px) {
+        padding-inline: 12px;
+      }
     }
   }
 }

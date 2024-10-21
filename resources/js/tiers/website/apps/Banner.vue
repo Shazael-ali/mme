@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { defineProps, onMounted, ref } from "vue";
+import { defineProps, ref } from "vue";
 
 const isImageLoaded = ref<Boolean>(false);
 
@@ -34,7 +34,7 @@ function imageLoaded() {
     <div class="aboutbanner-cont" id="section1" lang="{{ language() }}">
         <div class="aboutbanner">
             <div v-show="!isImageLoaded" class="card">
-                   <div class="card-image loading"></div>
+                <div class="card-image loading"></div>
             </div>
             <img v-show="isImageLoaded" @load="imageLoaded()" :src="props.img" class="backg-banner">
             <h1 class="aboutbanner-h1">
@@ -71,11 +71,11 @@ function imageLoaded() {
     top: 0;
     right: 0;
     left: 0;
-    height: 59vw;
+    height: 100%;
 }
 
 .card-image.loading {
-    height: 100vw;
+    height: 100%;
     width: 100vw;
     border-radius: 0px;
 }
@@ -92,7 +92,7 @@ function imageLoaded() {
     position: absolute;
     width: 100%;
     height: 100%;
-    animation: loading 4s linear 0.5s infinite; // Fixed animation name
+    animation: loading 4s linear 0.5s infinite; 
     background: linear-gradient(90deg, transparent, #514f4f, transparent);
     bottom: 0;
     left: 0;
@@ -149,6 +149,14 @@ function imageLoaded() {
             bottom: 0;
             left: 0;
             z-index: -1;
+
+            @media (max-width: 767px) {
+                left: 50%;
+                transform: translateX(-50%);
+                right: unset;
+                width: auto;
+            }
+
         }
 
         .aboutbanner-h1 {
@@ -156,7 +164,9 @@ function imageLoaded() {
             width: fit-content;
             z-index: 3;
             position: relative;
-
+            @media (max-width: 767px) {
+                margin-inline: 24px;
+            }
             .first-part {
                 @media (max-width: 767px) {
                     display: block;
@@ -200,7 +210,8 @@ function imageLoaded() {
         svg {
             transform: rotateY(180deg);
         }
-        .ar-svg{
+
+        .ar-svg {
             transform: rotateY(0) translate(32%);
         }
     }

@@ -11,12 +11,18 @@
                 justify-content: center;
                 margin-bottom: 35px;
             }
+            @media (max-width: 767px) {
+                margin-bottom: -55px;
+            }
             margin-top: 15px;
             .founder-pic{
                 width: 430px;
                 border-radius: 50%;
                 z-index: 8;
                 position: relative;
+                @media (max-width: 767px) {
+                    width: 72%;
+                }
             }
         }
         .founder-desc-col{
@@ -26,7 +32,13 @@
             margin-top: 15px;
             @media (max-width: 991px) {
                 padding-inline: 126px;
-                text-align: center;
+                text-align: center;        
+            }
+            @media (max-width: 767px) {
+                margin-top: 0;
+                padding-top: 75px;
+                text-align: justify;
+                padding-inline: 19px;
             }
             .founder-desc{
                 .founder-h1{
@@ -35,6 +47,12 @@
                     font-size: 50px;
                     margin-bottom: 38px;
                     color: #1D1D1B;
+                    @media (max-width: 767px) {
+                        margin-bottom: 30px;
+                        font-size: 37px;
+                        text-align: center;
+                    }
+                    
                 }    
                 .founder-p{
                     font-family: 'Museo500normal';
@@ -46,7 +64,10 @@
                     font-family: 'Museo300italic';
                 }
                 .signature{
-
+                    @media (max-width: 767px) {
+                        margin-inline: auto;
+                        display: flex;
+                    } 
                 }
             }
         }

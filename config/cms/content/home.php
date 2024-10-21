@@ -10,16 +10,8 @@ $setting->col1()->field("banner")->label("Banner Images")->type("gallery");
 
 $setting->col2()->field("mobilebanner")->label("Banner Images For Mobile")->type("gallery")->prop("aspect-ratio", 9200 / 15080)->prop("crop", true);
 
-// $setting->col1()->field("banner1")->label("Banner Image 1")->type("image");
-// $setting->col1()->field("banner2")->label("Banner Image 2")->type("image");
-// $setting->col1()->field("banner3")->label("Banner Image 3")->type("image");
-
-// $setting->col2()->field("bannerphone1")->label("Phone Banner 1")->type("image")->prop("aspect-ratio", 9200 / 15080)->prop("crop", true);
-// $setting->col2()->field("bannerphone2")->label("Phone Banner 2")->type("image")->prop("aspect-ratio", 9200 / 15080)->prop("crop", true);
-// $setting->col2()->field("bannerphone3")->label("Phone Banner 3")->type("image")->prop("aspect-ratio", 9200 / 15080)->prop("crop", true);
-
-$setting->local()->field("bannertxt1")->label("Banner Text 1")->type("string");
-$setting->local()->field("bannertxt2")->label("Banner Text 2")->type("string");
+// $setting->local()->field("bannertxt1")->label("Banner Text 1")->type("string");
+// $setting->local()->field("bannertxt2")->label("Banner Text 2")->type("string");
 
 $setting->local()->field("abouth1")->label("About Section Header")->type("string");
 $setting->local()->field("abouth2")->label("About Section Image Text")->type("string");

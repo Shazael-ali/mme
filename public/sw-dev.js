@@ -180,6 +180,9 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "url": "images/home-priv-3.jpg",
     "revision": "c7c254401be457385b43113b3f652362"
   }, {
+    "url": "images/icon-mme.png",
+    "revision": "010f29f273ec81288712b191546e3482"
+  }, {
     "url": "images/images.jpg",
     "revision": "05035cb60972256d3d9fb43d4b268ace"
   }, {

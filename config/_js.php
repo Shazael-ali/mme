@@ -52,6 +52,9 @@ return function (Tier $tier) {
             'vapidKey' => env('FIREBASE_VAPID_KEY'),
         ],
         'recaptchaSiteKey' => env('RECAPTCHA_SITE_KEY'),
+        'googleMapApiKey' => env('GOOGLE_MAPS_API_KEY'),
+        'viteGoogleMapsApiKey' => env('VITE_GOOGLE_MAPS_API_KEY'),
+        'googleMapSecretKey' => env('GOOGLE_MAP_SECRET_KEY'),
         ...$admin,
     ];
 };

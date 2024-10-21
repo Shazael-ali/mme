@@ -72,11 +72,10 @@
   <div class="abt-values-row row">
     {% contents type="about-values" sort="position" %}
     {% for content in contents %}
-    <div class="abt-values-card-col col-4">
+    <div class="abt-values-card-col col-lg-4 col-md-6 col-12">
       <div class="abt-values-card">
         <div class="abt-values-pic" 
-        style="background-image: url('{{ content.pic.url }}');">
-
+             style="background-image: url('{{ content.pic.url }}');">
         </div>
         <div class="abt-values-header">
           {{content.local.title}}
@@ -110,6 +109,19 @@
   </div>
 
   <div class="m-v-row row">
+    {% if isMobile() %}
+    <div class="col-md-5 m-v-text">
+      <h3 class="m-v-header">
+        {{content.local.missionh1}}
+      </h3>
+      <p class="m-v-desc">
+        {{content.local.missionp | styletext}}
+      </p>
+    </div>
+    <div class="col-md-7 m-v-pic-cont">
+      <img src="{{ content.missionimg.url }}" alt="Mission Picture" class="m-v-pic">
+    </div>
+    {% else %}
     <div class="col-md-7 m-v-pic-cont">
       <img src="{{ content.missionimg.url }}" alt="Mission Picture" class="m-v-pic">
     </div>
@@ -121,6 +133,7 @@
         {{content.local.missionp | styletext}}
       </p>
     </div>
+    {% endif %}
   </div>
 
   {% endcontent %}

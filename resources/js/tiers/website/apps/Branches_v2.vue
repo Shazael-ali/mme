@@ -1,8 +1,12 @@
 <script setup lang="ts">
 import { api } from '@/lib/api';
-import { onMounted, ref, watch } from 'vue';
+import { onMounted, ref, watch, shallowRef } from 'vue';
 import { defineProps } from "vue";
-import { translate } from "@/lib/metadata";
+import { translate, language } from "@/lib/metadata";
+import { signUrl } from '@googlemaps/url-signature';
+import { metadata } from '@/lib/metadata';
+import { random } from "@/lib/helper/numbers";
+import { Loader } from "@googlemaps/js-api-loader";
 
 const props = defineProps({
     lang: { type: String, required: true },
@@ -15,15 +19,21 @@ const props = defineProps({
     map: { type: String, required: true }
 });
 
+const apiKey = metadata()?.googleMapApiKey as string;
+const secretKey = metadata()?.googleMapSecretKey as string;
+
+let signedUrl = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&v=beta&libraries=marker`;
+let signedUrlSecure = signUrl(signedUrl , secretKey)
+
 const branches = ref<any>([]);
 const filteredBranches = ref<any>([]);
 const selectedCity = ref('');
 const selectedBranch = ref('');
-const map = ref<google.maps.Map | null>(null);
-const markers = ref<google.maps.Marker[]>([]);
+const markers = ref<google.maps.marker.AdvancedMarkerElement[]>([]);
 const isDropdownOpen = ref(false);
 const searchInput = ref('');
 const filteredBranchOptions = ref<any>([]);
+const mapWrapper = shallowRef<any>();
 
 const cityCoordinates: { [key: string]: { lat: number, lng: number, zoom: number } } = {
     default: { lat: 33.8547, lng: 35.8623, zoom: 8 },
@@ -33,10 +43,28 @@ const cityCoordinates: { [key: string]: { lat: number, lng: number, zoom: number
     south: { lat: 33.2721, lng: 35.2033, zoom: 10 },
     bekaa: { lat: 33.8463, lng: 35.9019, zoom: 10 },
     nabatieh: { lat: 33.3772, lng: 35.4838, zoom: 10 },
-    akkar: { lat: 34.5440, lng: 36.0798, zoom: 10 },
+    akkar: { lat: 34.7837, lng:  36.3077, zoom: 10 },
     baalbek: { lat: 34.0047, lng: 36.2110, zoom: 10 }
 };
 
+function createIds(prefix: string = "id") {
+    const date = new Date();
+    const time = date.getTime();
+    return `${prefix}-${time}-${random(1987, time)}-${random(2009, time)}`;
+}
+const id = createIds("google-map");
+const additionalOptions: any = {
+    language: language(),
+};
+
+const loader = new Loader({
+    apiKey,
+    version: "weekly",
+    libraries: ["maps", "marker"],  
+    ...additionalOptions,
+    url: signedUrlSecure.href,
+    authReferrerPolicy: "origin",
+});
 const fetchBranches = () => {
     let apiUrl = `/branches?expand=local&sort=position,local.titl&lang=${props.lang}`;
     api().get(apiUrl).then(({ data }: any) => {
@@ -45,95 +73,190 @@ const fetchBranches = () => {
         initMap(cityCoordinates.default);
     });
 };
+let map: any = null;
+let marker: any = null;
+const initMap = async (coordinates: { lat: number, lng: number, zoom: number }  ) => {
+    try {
+        //console.log('enter the init map with the lat : ',coordinates.lat ,'lng : ' ,coordinates.lng , 'zoom : ', coordinates.zoom);
+        
+        const position = { lat: coordinates.lat, lng: coordinates.lng };
+        const zoom = coordinates.zoom;
+        const { Map } = await loader.importLibrary("maps");
+        const { AdvancedMarkerElement } = await loader.importLibrary("marker");
+        map = new Map(mapWrapper.value as HTMLElement, {
+            center: position,
+            zoom,
+            mapId: id,
+        });
 
-const initMap = (coordinates: { lat: number, lng: number, zoom: number }) => {
-    if (typeof google === 'undefined') {
-        console.error('Google Maps API not loaded');
+        marker = new AdvancedMarkerElement({
+            map,
+            position,
+            gmpDraggable: false,
+        });
+        let maxZoom = 12
+        if(coordinates.lat ==  34.7837){
+             maxZoom = 10 ; 
+        }
+        
+        const mapOptions: google.maps.MapOptions = {
+            center: position,
+            zoom: coordinates.zoom,
+            mapId: id,
+            restriction: {
+                latLngBounds: {
+                    north: 34.7837,
+                    south: 33.0479,
+                    east: 36.7347,
+                    west: 35.1037
+                },
+                strictBounds: false
+            },
+            streetViewControl: true,
+            mapTypeControl: false,
+            maxZoom:maxZoom
+        };
+
+        const mapElement = document.getElementById('map');
+        if (!mapElement) {
+            console.error('Map element not found');
+            return;
+        }
+
+
+        map.value = new Map(mapElement, mapOptions);
+
+
+        await new Promise<void>((resolve) => {
+            google.maps.event.addListenerOnce(map.value!, 'tilesloaded', () => {
+                resolve();
+            });
+        });
+
+
+        await createMarkers();
+
+    } catch (error) {
+        //console.error('Error loading Google Maps:', error);
+    }
+};
+const createMarkers = async () => {
+    if (!map.value) {
+        //console.error('Map not initialized');
         return;
     }
-    if (map.value) {
+
+    try {
+        //console.log('create marker on');
+
+        const { AdvancedMarkerElement } = await loader.importLibrary("marker");
+
         markers.value.forEach(marker => {
-            marker.setMap(null);
-            google.maps.event.clearListeners(marker, 'click');
+            marker.map = null;
         });
         markers.value = [];
-        google.maps.event.clearInstanceListeners(map.value);
-    }
-    const mapOptions: google.maps.MapOptions = {
-        center: coordinates,
-        zoom: coordinates.zoom,
-        restriction: {
-            latLngBounds: {
-                north: 34.6923,
-                south: 33.0479,
-                east: 36.6231,
-                west: 35.1037
-            },
-            strictBounds: false
-        },
-        streetViewControl: false,
-        mapTypeControl: false,
-    };
-    const mapElement = document.getElementById('map');
-    if (mapElement) {
-        map.value = new google.maps.Map(mapElement, mapOptions);
-        google.maps.event.addListenerOnce(map.value, 'idle', () => {
-            createMarkers();
-        });
-    }
-};
 
-const createMarkers = () => {
-    if (!map.value) return;
-    markers.value.forEach(marker => {
-        marker.setMap(null);
-        google.maps.event.clearListeners(marker, 'click');
-    });
-    markers.value = [];
-    filteredBranches.value.forEach((branch: any) => {
-        if (branch.attrs.latitude && branch.attrs.longitude) {
-            const position = {
-                lat: parseFloat(branch.attrs.latitude),
-                lng: parseFloat(branch.attrs.longitude)
-            };
-            const marker = new google.maps.Marker({
-                position: position,
-                map: map.value,
-                animation: google.maps.Animation.DROP,
-            });
-            const infoWindow = new google.maps.InfoWindow({
-                content: `
+        for (const branch of filteredBranches.value) {
+            if (!branch.attrs?.latitude || !branch.attrs?.longitude) {
+                continue;
+            }
+
+            const lat = Number(branch.attrs.latitude);
+            const lng = Number(branch.attrs.longitude);
+
+            if (isNaN(lat) || isNaN(lng)) {
+                continue;
+            }
+
+            try {
+                const infoWindow = new google.maps.InfoWindow({
+                    content: `
                     <div style="font-family: Arial, sans-serif; padding: 5px;">
                         <div style="font-weight: bold; margin-bottom: 5px;">${branch.local.title}</div>
-                        <a href="https://www.google.com/maps/search/?api=1&query=${position.lat},${position.lng}" target="_blank" style="color: #4285F4; text-decoration: none; border: 0px; outline: none;">View on larger map</a>
+                        <a href="https://www.google.com/maps/search/?api=1&query=${lat},${lng}" target="_blank" style="color: #4285F4; text-decoration: none; border: 0px; outline: none;">View on larger map</a>
                     </div> `
-            });
-            marker.addListener('click', () => {
-                selectedBranch.value = branch.id;  
-                const branchSelect = document.querySelector('.selectbranche') as HTMLSelectElement;
-                if (branchSelect) {
-                    branchSelect.value = branch.id;
-                }
-                showBranchInfo(branch);
-                searchInput.value = branch.local.title;
-                if (branch.attrs.latitude && branch.attrs.longitude) {
-                    const position = {
-                        lat: parseFloat(branch.attrs.latitude),
-                        lng: parseFloat(branch.attrs.longitude)
-                    };
-                    if (map.value) {
-                        map.value.setCenter(position);
-                        map.value.setZoom(15);
-                        infoWindow.open(map.value, marker);
-                    }
-                }
-            });
-            markers.value.push(marker);
-        }
-    });
-};
+                });
 
+                const markerElement = document.createElement('div');
+                markerElement.innerHTML =
+                    `<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                   <g clip-path="url(#clip0_580_3722)">
+                      <path d="M15.5 0C10.6545 0 5 3.17013 5 11.2427C5 16.7211 13.0772 28.8299 15.5 32C17.6538 28.8299 26 17.0091 26 11.2427C26 3.17227 20.3455 0 15.5 0Z" fill="black"/>
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M13.89 10.1657L10 12.1962L13.89 14.4986V13.1556L20.9346 13.2035C20.9837 12.9317 21 12.6439 21 12.3561C21 9.41426 18.5483 7 15.5409 7C12.5334 7 11.1441 8.50291 10.3923 10.5974C11.0461 9.30234 12.5498 8.50291 14.1189 8.50291C15.688 8.50291 17.6003 9.79798 17.9926 11.5567H13.8737V10.1817L13.89 10.1657Z" 
+                            fill="white"/>
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M15.9983 13.7629L16.7828 14.962C15.1156 16.6568 11.6669 16.337 10.2939 13.3472C10.4084 16.6568 15.1483 18.8152 17.9106 17.0245L18.45 17.9998L20.7382 13.7789L15.9656 13.7469L15.9983 13.7629Z" 
+                            fill="#FED500"/>
+                    </g>
+                    <defs>
+                      <clipPath id="clip0_580_3722">
+                          <rect width="32" height="32" fill="white"/>
+                      </clipPath>
+                    </defs>
+                </svg>`;
+                markerElement.style.width = '30px';
+                markerElement.style.height = '30px';
+
+                const marker = new AdvancedMarkerElement({
+                    position: { lat, lng },
+                    map: map.value,
+                    content: markerElement,
+                });
+
+                marker.addListener('click', () => {
+
+
+                    const branchSelect = document.querySelector('.selectbranche') as HTMLSelectElement;
+                    if (branchSelect) {
+                        branchSelect.value = branch.id;
+                    }
+                    showBranchInfo(branch);
+                    searchInput.value = branch.local.title;
+                    if (branch.attrs.latitude && branch.attrs.longitude) {
+                        const position = {
+                            lat: parseFloat(branch.attrs.latitude),
+                            lng: parseFloat(branch.attrs.longitude)
+                        };
+                        if (map.value) {
+                            map.value.setCenter(position);
+                            map.value.setZoom(15);
+                        }
+                    }
+                    infoWindow.open({
+                        anchor: marker,
+                        map: map.value,
+                        shouldFocus: false
+                    });
+                });
+
+                markers.value.push(marker);
+
+                // console.log(`Marker created successfully at ${lat}, ${lng}`);
+            } catch (markerError) {
+                //console.error('Error creating individual marker:', markerError);
+            }
+        }
+
+        if (map.value && markers.value.length > 0) {
+            const bounds = new google.maps.LatLngBounds();
+
+            markers.value.forEach(marker => {
+                if (marker.position) {
+                    bounds.extend(marker.position);
+                }
+            });
+
+            map.value.fitBounds(bounds);
+
+            google.maps.event.trigger(map.value, 'resize');
+        }
+
+    } catch (error) {
+        // console.error('Error in createMarkers:', error);
+    }
+};
 const showBranchInfo = (branch: any) => {
+    //console.log('showbranchinfo on');
+
     const showArea: HTMLElement | null = document.getElementById('branche');
     const header: HTMLElement | null = document.getElementById('branch-h4');
     if (showArea) {
@@ -154,41 +277,85 @@ const showBranchInfo = (branch: any) => {
         if (phoneElement) {
             phoneElement.textContent = branch.attrs.locaphone;
         }
-       highlightSelectedBranch(branch);
+        highlightSelectedBranch(branch);
+        if (header) {
+            header.style.display = 'block';
+        }
     }
-};
 
-const highlightSelectedBranch = (selectedBranch: any) => {
-    markers.value.forEach(marker => marker.setMap(null));
+};
+const highlightSelectedBranch = async (selectedBranch: any) => {
+    //console.log('highlisht selected branch on');
+
+
+
+    markers.value.forEach(marker => marker.map = null);
     markers.value = [];
+
     if (selectedBranch.attrs.latitude && selectedBranch.attrs.longitude) {
+        const { AdvancedMarkerElement } = await loader.importLibrary("marker");
         const position = {
             lat: parseFloat(selectedBranch.attrs.latitude),
             lng: parseFloat(selectedBranch.attrs.longitude)
         };
-        const marker = new google.maps.Marker({
-            position: position,
-            map: map.value,
-        });
+
         const infoWindow = new google.maps.InfoWindow({
             content: `
                     <div style="font-family: Arial, sans-serif; padding: 5px;">
                         <div style="font-weight: bold; margin-bottom: 5px;">${selectedBranch.local.title}</div>
-                        <a href="https://www.google.com/maps/search/?api=1&query=${position.lat},${position.lng}" target="_blank" style="color: #4285F4; text-decoration: none; border: 0px; outline: none;">View on larger map</a>
+                        <a href="https://www.google.com/maps/search/?api=1&query=${parseFloat(selectedBranch.attrs.latitude)},${parseFloat(selectedBranch.attrs.longitude)}" target="_blank" style="color: #4285F4; text-decoration: none; border: 0px; outline: none;">View on larger map</a>
                     </div> `
         });
-        marker.addListener('mouseover', () => {
-            infoWindow.open(map.value, marker);
+
+        const markerElement = document.createElement('div');
+        markerElement.innerHTML = `
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                   <g clip-path="url(#clip0_580_3722)">
+                      <path d="M15.5 0C10.6545 0 5 3.17013 5 11.2427C5 16.7211 13.0772 28.8299 15.5 32C17.6538 28.8299 26 17.0091 26 11.2427C26 3.17227 20.3455 0 15.5 0Z" fill="black"/>
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M13.89 10.1657L10 12.1962L13.89 14.4986V13.1556L20.9346 13.2035C20.9837 12.9317 21 12.6439 21 12.3561C21 9.41426 18.5483 7 15.5409 7C12.5334 7 11.1441 8.50291 10.3923 10.5974C11.0461 9.30234 12.5498 8.50291 14.1189 8.50291C15.688 8.50291 17.6003 9.79798 17.9926 11.5567H13.8737V10.1817L13.89 10.1657Z" 
+                            fill="white"/>
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M15.9983 13.7629L16.7828 14.962C15.1156 16.6568 11.6669 16.337 10.2939 13.3472C10.4084 16.6568 15.1483 18.8152 17.9106 17.0245L18.45 17.9998L20.7382 13.7789L15.9656 13.7469L15.9983 13.7629Z" 
+                            fill="#FED500"/>
+                    </g>
+                    <defs>
+                      <clipPath id="clip0_580_3722">
+                          <rect width="32" height="32" fill="white"/>
+                      </clipPath>
+                    </defs>
+                </svg>`;
+        markerElement.style.width = '30px';
+        markerElement.style.height = '30px';
+
+        const marker = new AdvancedMarkerElement({
+            position: position,
+            map: map.value,
+            content: markerElement,
+
+        });
+
+        marker.addListener('click', () => {
+            infoWindow.open({
+                anchor: marker,
+                map: map.value,
+                shouldFocus: false
+            });
+        });
+        infoWindow.open({
+            anchor: marker,
+            map: map.value,
+            shouldFocus: false
         });
         markers.value.push(marker);
+
         if (map.value) {
             map.value.setCenter(position);
             map.value.setZoom(15);
         }
     }
 };
-
 const selectBranch = (branch: any) => {
+    //console.log('select branch on');
+
     selectedBranch.value = branch.id;
     searchInput.value = branch.local.title;
     isDropdownOpen.value = false;
@@ -203,10 +370,14 @@ const selectBranch = (branch: any) => {
             map.value.setCenter(position);
             map.value.setZoom(15);
         }
+        
     }
-};
+   
 
+};
 const filterBranchOptions = () => {
+   // console.log('filterbranchoption on');
+
     if (searchInput.value) {
         filteredBranchOptions.value = filteredBranches.value.filter((branch: any) =>
             branch.local.title.toLowerCase().includes(searchInput.value.toLowerCase())
@@ -215,31 +386,32 @@ const filterBranchOptions = () => {
         filteredBranchOptions.value = filteredBranches.value;
     }
 };
-
-const filterBranches = (event: Event) => {
+const filterBranches = async (event: Event) => {
     const target = event.target as HTMLSelectElement;
     const selectedCityId = target.value;
     selectedCity.value = selectedCityId;
     selectedBranch.value = '';
     searchInput.value = '';
+    
     const brancheArea = document.getElementById('branche');
+    const header = document.getElementById('branch-h4');
     if (brancheArea) {
         brancheArea.style.display = 'none';
+        if (header) {
+            header.style.display = 'none';
+        }
     }
-    if (selectedCityId === 'default' || selectedCityId === '') {
-        filteredBranches.value = branches.value;
-        initMap(cityCoordinates.default);
-    } else {
-        filteredBranches.value = branches.value.filter((branch: any) =>
-            branch.attrs.city === selectedCityId
-        );
-        initMap(cityCoordinates[selectedCityId]);
-    }
-    selectedBranch.value = '';
-    searchInput.value = props.defaultb;
-};
 
+    filteredBranches.value = selectedCityId === 'default' || selectedCityId === '' 
+        ? branches.value 
+        : branches.value.filter((branch: any) => branch.attrs.city === selectedCityId);
+
+    const coordinates = cityCoordinates[selectedCityId] || cityCoordinates.default;
+    await initMap(coordinates);
+};
 const showBranche = (branch: any) => {
+  //  console.log('show branch on');
+
     const brancheArea = document.getElementById('branche');
     const header: HTMLElement | null = document.getElementById('branch-h4');
     if (branch.id === 'default') {
@@ -260,7 +432,7 @@ const showBranche = (branch: any) => {
             brancheArea.style.display = 'none';
         }
         if (header) {
-            header.style.opacity = '0';
+            header.style.display = 'none';
         }
         selectedBranch.value = '';
         searchInput.value = props.defaultb;
@@ -268,43 +440,37 @@ const showBranche = (branch: any) => {
     } else {
         selectBranch(branch);
         if (header) {
-            header.style.opacity = '1';
+            header.style.display = 'block';
         }
     }
 };
-
 const handleInput = () => {
     isDropdownOpen.value = true;
     filterBranchOptions();
 };
-
 const handleBlur = () => {
     setTimeout(() => {
         isDropdownOpen.value = false;
     }, 200);
 };
-
 const toggleDropdown = () => {
     isDropdownOpen.value = !isDropdownOpen.value;
 };
-onMounted(() => {
-    fetchBranches();
-    document.addEventListener('click', (event: Event) => {
-        const target = event.target as HTMLElement;
-        if (!target.closest('.selectbranche-wrapper')) {
-            isDropdownOpen.value = false;
-        }
-    });
+onMounted(async () => {
+    await fetchBranches();
+    const header: HTMLElement | null = document.getElementById('branch-h4');
+    if (header) {
+        header.style.display = 'none';
+    }
 });
 watch(filteredBranches, () => {
     filteredBranchOptions.value = filteredBranches.value;
 }, { immediate: true });
-
 </script>
 
 <template>
     <div class="map-sec row">
-        <div class="form-location-col col-6">
+        <div class="form-location-col col-12 col-lg-6">
             <h2 class="form-location-h2">
                 {{ props.excerpt }}
             </h2>
@@ -359,7 +525,7 @@ watch(filteredBranches, () => {
                         </div>
                     </div>
                 </div>
-                <h4 class="branches_details-h4" id="branch-h4">
+                <h4 class="branches_v2-h4" id="branch-h4">
                     {{ props.rSelect }}
                 </h4>
                 <div class="branche" id="branche">
@@ -412,8 +578,8 @@ watch(filteredBranches, () => {
                 </div>
             </div>
         </div>
-        <div class="map-col col-6">
-            <div id="map">
+        <div class="map-col col-12 col-lg-6">
+            <div id="map" ref="mapWrapper">
             </div>
         </div>
     </div>
@@ -435,9 +601,25 @@ watch(filteredBranches, () => {
     right: 0;
     left: 0;
 
+    @media (max-width: 767px) {
+        top: -475px;
+        position: relative;
+        width: 100%;
+    }
+
     .form-location-col {
         padding-top: 80px;
         padding-left: 80px;
+
+        @media (max-width: 767px) {
+            padding-top: 40px;
+            padding-left: unset;
+            padding-inline: 12px;
+            justify-content: center;
+            flex-direction: column;
+            display: flex;
+            align-items: center;
+        }
 
         @include ar {
             padding-right: 80px;
@@ -445,6 +627,13 @@ watch(filteredBranches, () => {
         }
 
         .form-location-h2 {
+            @media (max-width: 767px) {
+                display: -webkit-box;
+                -webkit-line-clamp: 1;
+                -webkit-box-orient: vertical;
+                overflow-y: hidden;
+            }
+
             font-size: 26px;
             font-weight: 600;
             font-family: Museo500normal;
@@ -453,10 +642,21 @@ watch(filteredBranches, () => {
         }
 
         .locations {
+            @media (max-width: 767px) {
+                width: 100%;
+                text-align: center;
+            }
+
             .branches_v2-h4 {
                 font-size: 17px;
                 color: #1D1D1B;
                 font-family: Museo500normal;
+                //display: none;
+
+                @media (max-width: 767px) {
+                    font-size: 24px;
+                    margin-bottom: 16px;
+                }
             }
 
             .selectcity {
@@ -500,6 +700,10 @@ watch(filteredBranches, () => {
             .selectbranche-wrapper {
                 position: relative;
 
+                #branch-h4 {
+                    display: none;
+                }
+
                 .selectbranche {
                     background-color: #F2F2F2;
                     border: 0;
@@ -521,8 +725,13 @@ watch(filteredBranches, () => {
                     position: relative;
                     cursor: pointer;
 
+                    @media (max-width:767px) {
+                        margin: auto;
+                        text-align: left;
+                    }
+
                     input {
-                        width: fit-content;
+                        width: 80%;
                         padding: 8px;
                         border: 0;
                         border-radius: 4px;
@@ -548,6 +757,10 @@ watch(filteredBranches, () => {
                         display: flex;
                         flex-direction: column;
                         gap: 9px;
+
+                        @media (max-width:767px) {
+                            z-index: 6;
+                        }
 
                         .option {
                             padding-inline: 20px;
@@ -590,6 +803,13 @@ watch(filteredBranches, () => {
                 padding-bottom: 18px;
                 margin-bottom: 90px;
 
+                @media (max-width:767px) {
+                    margin-inline: auto;
+                    margin-bottom: 50px;
+                    margin-top: 30px;
+                    width: 90%;
+                }
+
                 .branche-img {
                     width: 100%;
                     max-height: 325px;
@@ -617,12 +837,6 @@ watch(filteredBranches, () => {
                         }
                     }
                 }
-
-            }
-
-            .branches_details-h4 {
-                opacity: 0;
-                font-size: 17px;
             }
         }
     }
@@ -631,6 +845,12 @@ watch(filteredBranches, () => {
         margin-bottom: 20px;
         padding-top: 80px;
         padding-right: 80px;
+
+        @media (max-width: 767px) {
+            padding-right: 0px;
+            padding-inline: 12px;
+            padding-top: 0;
+        }
 
         @include ar {
             padding-left: 80px;
@@ -641,6 +861,10 @@ watch(filteredBranches, () => {
             width: 100%;
             height: 800px;
             border-radius: 6px;
+
+            @media (max-width: 767px) {
+                height: 400px;
+            }
         }
 
         .map-img {

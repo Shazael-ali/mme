@@ -63,6 +63,9 @@ export type Metadata = {
   balancesGroups?: string[][];
   currenciesSort?: string[];
   recaptchaSiteKey?: string;
+  googleMapApiKey?: string;
+  viteGoogleMapsApiKey?:string; 
+  googleMapSecretKey?:string;
 };
 
 function decodeData(): any {

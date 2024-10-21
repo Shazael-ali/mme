@@ -48,7 +48,8 @@
     "twig/intl-extra": "^2.4.1",
     "hisorange/browser-detect": "dev-stable",
     "nesbot/carbon": "3.x-dev",
-    "codemix/yii2-localeurls": "dev-master"
+    "codemix/yii2-localeurls": "dev-master",
+    "yiisoft/yii2-httpclient": "^2.0@dev"
   },
   "require-dev": {
     "yiisoft/yii2-debug": "~2.1.0",

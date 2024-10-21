@@ -14,7 +14,7 @@
             <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Vidaloka&display=swap" rel="stylesheet">
 			<link rel="preconnect" href="https://fonts.googleapis.com">
             <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-			<link rel="icon" type="image/x-icon" href="public\images\loader.png">
+			<link rel="icon" type="image/x-icon" href="public\images\icon-mme.png">
             <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 			<title>{{ html.encode(this.title) }}
 				|
@@ -32,8 +32,6 @@
 				{% endblock %}
 				{{ this.blocks['end'] is defined ? this.blocks['end'] | raw: '' }}
 				{{ void(this.endBody()) }}
-				{% set googleMapsApiKey = env('GOOGLE_MAPS_API_KEY') %}
-				<script src="https://maps.googleapis.com/maps/api/js?key={{ googleMapsApiKey }}&v=beta" async></script>
 			</body>
 		{% endblock %}
 	</html>

@@ -65,4 +65,5 @@ return [
             "id" => "cms.contents.default.event-details",
         ],
     ],
+   // 'google-maps/proxy' => 'Proxy/proxy',
 ];

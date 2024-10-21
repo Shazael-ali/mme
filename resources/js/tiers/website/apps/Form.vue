@@ -156,15 +156,32 @@ onUnmounted(() => {
 }
 
 .formh1 {
+  @media (max-width: 767px) {
+    text-align: center;
+    display: -webkit-box ;
+-webkit-line-clamp: 1;
+-webkit-box-orient: vertical;
+overflow-y: hidden;
+  }
+
   font-size: 32px;
   color: #1d1d1b;
   font-family: Museo700normal;
 }
 
 .formp {
+  @media (max-width: 767px) {
+    text-align: center;
+    display: -webkit-box ;
+-webkit-line-clamp: 2;
+-webkit-box-orient: vertical;
+overflow-y: hidden;
+  }
+
   font-size: 18px;
   color: #1d1d1b;
   font-family: Museo300normal;
+
 }
 
 label.form-label {
@@ -190,9 +207,8 @@ textarea#email-in {
 
 .field-wrapper {
   @media (max-width: 767px) {
-    width: 100%;
+    width: 100% !important;
   }
-
   margin: auto;
 }
 
@@ -206,10 +222,11 @@ textarea#email-in {
 
 button#btn-in {
   @media (max-width: 767px) {
-    margin-left: unset;
-    width: 65px;
+    width: fit-content;
+    margin-inline: auto;
+    padding-inline: 53px;
+    border-radius: 10px;
   }
-
   background-color: #ffd500;
   color: #1d1d1b;
   margin-top: 32px;

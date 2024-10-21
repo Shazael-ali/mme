@@ -9,5 +9,6 @@ return function () {
         'languages' => array_map(fn($code) => ['value' => $code, 'label' => languageName($code)], explode(",",env("APP_LANGUAGES"))),
         'senderEmail' => env('EMAIL_SYSTEM_RECEIVE'),
         'senderName' => env('EMAIL_SENDER_NAME'),
+        //'googleMapsApiKey' => env('GOOGLE_MAPS_API_KEY'),
     ];
 };
