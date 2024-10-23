@@ -8,21 +8,40 @@ $setting->col1()->field("locaphone")->label("Branche Phone Number")->type("strin
 $setting->col1()->field("locaemail")->label("Branche Email")->type("string");
 $setting->col1()->field("city")->label("The City")->type("select")->prop('options', fn() => [
 
-    ["value" => "#", "label" => "Choose the city"],
-    ["value" => "beirut", "label" => "Beirut"],
-    ["value" => "mount", "label" => "Mount Lebanon"],
-    ["value" => "north", "label" => "North Governorate"],
-    ["value" => "south", "label" => "South Governorate"],
-    ["value" => "bekaa", "label" => "Bekaa"],
-    ["value" => "nabatieh", "label" => "Nabatieh"],
     ["value" => "akkar", "label" => "Akkar"],
-    ["value" => "baalbek", "label" => "Baalbek-Hermel"]
+    ["value" => "aley", "label" => "Aley"],
+    ["value" => "baabda", "label" => "Baabda"],
+    ["value" => "baalbek", "label" => "Baalbek"],
+    ["value" => "batroun", "label" => "Batroun"],
+    ["value" => "beirut", "label" => "Beirut"],
+    ["value" => "bentjbeil", "label" => "Bint Jbeil"],
+    ["value" => "bsherri", "label" => "Bsherri"],
+    ["value" => "shouf", "label" => "Chouf"],
+    ["value" => "diniyeh", "label" => "danniye"],
+    ["value" => "hasbaya", "label" => "Hasbaya"],
+    ["value" => "hermel", "label" => "Hermel"],
+    ["value" => "jezzeine", "label" => "Jezzine"],
+    ["value" => "jbeil", "label" => "Jbeil"],
+    ["value" => "keserwein", "label" => "Keserwein"],
+    ["value" => "koura", "label" => "Koura"],
+    ["value" => "marjeyoun", "label" => "Marjayoun"],
+    ["value" => "maten", "label" => "Matn"],
+    ["value" => "minyeh", "label" => "Minyeh"],
+    ["value" => "nabatieh", "label" => "Nabatieh"],
+    ["value" => "rashaya", "label" => "Rashaya"],
+    ["value" => "saida", "label" => "Saida"],
+    ["value" => "tripoli", "label" => "Tripoli"],
+    ["value" => "tyre", "label" => "Tyre"],
+    ["value" => "west-bekaa", "label" => "West-bekaa"],
+    ["value" => "zahle", "label" => "Zahle"],
+    ["value" => "zgharta", "label" => "Zgharta"]
 
 ]);
-$setting->col1()->field("brancheimg")->label("Branche Image")->type("image");
+// $setting->col1()->field("brancheimg")->label("Branche Image")->type("image");
 
 $setting->col2()->field("latitude")->label("Latitude lines")->type("string");
 $setting->col2()->field("longitude")->label("Longitude lines")->type("string");
+$setting->col2()->field("link")->label("Loncations Link")->type("string");
 
 return $setting();
 

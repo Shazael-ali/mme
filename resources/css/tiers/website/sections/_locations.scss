@@ -39,11 +39,10 @@
   }
 
   .section2 {
-    height: 20vw;
     position: relative;
     display: flex;
     justify-content: center;
-    min-height: 565px;
+    height: 250px;
 
     @media (max-width: 1200px) {
       margin-bottom: 50px;
@@ -152,5 +151,30 @@
         padding-inline: 12px;
       }
     }
+  }
+}
+.district-name{
+  position: absolute;
+  top: 12px;
+  background-color: rgb(3, 3, 3);
+  //width: 400px;
+  width: 0;
+  height: 2px;
+  //display: none;
+  border-radius: 10px;
+  transform: rotate(180deg);
+  transform-origin: left;
+  transition: width 1s ease-in, opacity 0.5s ease-in; 
+  .district-name-main {
+    position: absolute;
+    right: 0;
+    bottom: -12px;
+    transform: rotateX(180deg) rotateY(180deg);
+    font-size: 21px;
+    font-family: Museo700normal;
+    // @include ar {
+    //   left: 0 ;
+    //   right: unset;
+    // }
   }
 }

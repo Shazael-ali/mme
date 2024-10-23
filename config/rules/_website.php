@@ -65,5 +65,12 @@ return [
             "id" => "cms.contents.default.event-details",
         ],
     ],
+    [
+        "route" => "/default/content",
+        "pattern" => "details-locations",
+        "defaults" => [
+            "id" => "cms.contents.default.location-details",
+        ],
+    ],
    // 'google-maps/proxy' => 'Proxy/proxy',
 ];

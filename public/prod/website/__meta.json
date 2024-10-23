@@ -178,28 +178,26 @@
     "src": "resources/js/tiers/website/startup/Bannersliderv2.ts"
   },
   "resources/js/tiers/website/startup/Branches.ts": {
-    "file": "apps/branches.b40be89c.js",
+    "file": "apps/branches.c262a5c2.js",
     "imports": [
       "_app.42c01239.js",
-      "_m502f33b25d7248f3.b104c364.js",
       "_api.a54956d7.js",
-      "_m4a87cbde3e6f94c6.c9aab130.js",
       "_m597d4b2d54932809.7475cc9b.js",
       "_m05d145dba0ac72e9.82c2085c.js",
       "_m68705abf88c5baf4.3586622e.js",
       "__plugin-vue_export-helper.c27b6911.js",
       "_m0361d74c90921ad7.823deccf.js",
       "_m3f30a9aba5a92860.71ba0ef2.js",
+      "_m502f33b25d7248f3.b104c364.js",
       "_mb65ad4d611c0eddb.0a6fdf21.js",
       "_CloseButton.vue_vue_type_script_setup_true_lang.be4c5bd0.js",
-      "_m7ff43e3c2ceb3da7.e0532aa1.js",
-      "_md43055e92a0a2c28.78dfdc37.js"
+      "_m7ff43e3c2ceb3da7.e0532aa1.js"
     ],
     "isEntry": true,
     "src": "resources/js/tiers/website/startup/Branches.ts"
   },
   "resources/js/tiers/website/startup/Branches_v2.ts": {
-    "file": "apps/branches_v2.8e13f7b5.js",
+    "file": "apps/branches_v2.1fb0d836.js",
     "imports": [
       "_app.42c01239.js",
       "_m502f33b25d7248f3.b104c364.js",

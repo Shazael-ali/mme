@@ -146,7 +146,7 @@ onUnmounted(() => {
 
     .field-wrapper-phone,
     .field-wrapper-email {
-      width: 50% !important;
+      width: 50% ;
     }
 
     button#btn-in {

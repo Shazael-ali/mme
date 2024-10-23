@@ -29,30 +29,11 @@
     <img class="triangle-loca-1" src="{{ 'images/triangles8.png' | alias }}" />
     <img class="triangle-loca-2" src="{{ 'images/triangles9.png' | alias }}" />
     {% set lang = language() %}
-
-    {# {{'branches' | vue ({lang : lang ,
-    excerpt : content.local.excerpt ,
-    sSelect : content.local.statesSelect ,
-    bSelect : content.local.branchesSelect ,
-    rSelect : content.local.branchesResult ,
-    defaultc : content.local.defaultcity ,
-    defaultb : content.local.defaultbranch , }) }} #}
-
-    {{'branches_v2' | vue ({lang : lang ,
-    excerpt : content.local.excerpt ,
-    sSelect : content.local.statesSelect ,
-    bSelect : content.local.branchesSelect ,
-    rSelect : content.local.branchesResult ,
-    defaultc : content.local.defaultcity ,
-    defaultb : content.local.defaultbranch , }) }}
-    {# {{'branches_v2_noload' | vue ({lang : lang ,
-    excerpt : content.local.excerpt ,
-    sSelect : content.local.statesSelect ,
-    bSelect : content.local.branchesSelect ,
-    rSelect : content.local.branchesResult ,
-    defaultc : content.local.defaultcity ,
-    defaultb : content.local.defaultbranch , }) }} #}
-    {# {{'jawdat-2' | vue ({lat :44.92907732414775 , lng: 0.6624149954164957})}} #}
+    {{'branches' | vue ({
+                 lang : lang ,
+                 excerpt : content.local.excerpt ,
+                 all : content.local.all  }) 
+    }}
   </div>
   {% endcontent %}
   {% content "cms.contents.default.location" %}
@@ -66,4 +47,9 @@
     </div>
   </div>
   {% endcontent %}
+</div>
+<div class="district-name">
+  <p class="district-name-main">
+    
+  </p>
 </div>

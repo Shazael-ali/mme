@@ -75,8 +75,6 @@ let map: any = null;
 let marker: any = null;
 const initMap = async (coordinates: { lat: number, lng: number, zoom: number }  ) => {
     try {
-        //console.log('enter the init map with the lat : ',coordinates.lat ,'lng : ' ,coordinates.lng , 'zoom : ', coordinates.zoom);
-        
         const position = { lat: coordinates.lat, lng: coordinates.lng };
         const zoom = coordinates.zoom;
         const { Map } = await loader.importLibrary("maps");

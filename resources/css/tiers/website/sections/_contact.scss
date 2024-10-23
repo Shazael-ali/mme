@@ -1,5 +1,11 @@
 .contact-form {
     .contact-form-main {
+        @media (max-width : 767px) {
+            margin-top: -180px;
+            width: 90%;
+            padding-inline: 20px;
+        }
+
         width: 75%;
         background-color: rgb(255, 255, 255);
         margin-inline: auto;
@@ -20,6 +26,7 @@
             right: 100%;
             width: 190px;
             top: 45px;
+
             @media (max-width: 1450px) {
                 width: 177px;
                 top: 62px;
@@ -42,6 +49,7 @@
             @media (max-width: 991px) {
                 display: none;
             }
+
             @include ar {
                 right: unset;
                 left: 100%;
@@ -68,6 +76,10 @@
             padding-bottom: 12px;
             padding-top: 60px;
 
+            @media (max-width : 767px) {
+                gap: 22px;
+            }
+
             .c-info-r {
 
                 .c-info-card {
@@ -80,9 +92,11 @@
                     align-items: center;
                     padding-block: 45px;
                     height: 252px;
+
                     @include ar {
                         direction: ltr;
                     }
+
                     .c-card-svg-cont {
                         margin-bottom: 16px;
                         background: #FED5001A;
@@ -127,12 +141,14 @@
     margin-top: 120px;
     margin-bottom: 100px;
     position: relative;
+
     .triangle-come-visit {
         position: absolute;
         right: -1%;
         width: 13vw;
         max-width: 250px;
         top: 6vw;
+
         @media (max-width: 1500px) {
             position: absolute;
             right: 0%;
@@ -140,9 +156,11 @@
             max-width: 250px;
             top: 9vw;
         }
+
         @media (max-width: 991px) {
-           display: none;
+            display: none;
         }
+
         @include ar {
             right: unset;
             left: -1%;
@@ -161,17 +179,29 @@
             display: flex;
             justify-content: center;
             padding-right: 92px;
+            @media ( max-width : 767px){
+                padding-right: 0px;
+            }
+
             @include ar {
                 padding-right: unset;
                 padding-left: 92px;
             }
+
             .visit-h1 {
                 font-size: 32px;
                 font-family: Museo700normal;
                 color: #1D1D1B;
+                @media ( max-width : 767px){
+                    text-align: center;
+                }
             }
 
             .visit-text {
+                @media(max-width: 767px) {
+                    margin-top: 20px;
+                    text-align: center;
+                }
                 font-family: Museo300normal;
                 font-size: 16px;
                 color: #1D1D1B;
@@ -185,6 +215,11 @@
                 .phone-mail-col {
                     display: flex;
                     gap: 12px;
+
+                    @media (max-width : 767px) {
+                        justify-content: center;
+                        margin-bottom: 35px;
+                    }
 
                     .phone-mail-icon {
                         background: #FED500;
@@ -208,6 +243,7 @@
                             font-family: Museo300normal;
                             color: #1D1D1B;
                             font-size: 13px;
+
                             @include ar {
                                 direction: ltr;
                             }
@@ -236,8 +272,14 @@
                 left: -55px;
                 @include ar {
                     left: unset;
-                    right:-55px ;
+                    right: -55px;
                 }
+                @media (max-width : 767px){
+                    margin-inline: auto;
+                    margin-top: 25px;
+                    position: unset;
+                }
+
                 .imgs-row {
                     padding: 0;
                     display: flex;
