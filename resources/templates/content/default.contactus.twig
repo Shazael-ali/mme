@@ -204,9 +204,9 @@ lang:lang}) }}
                         <div class="phone-mail-data-header">
                             {{content.local.call}}
                         </div>
-                        <div class="phone-mail-data-main">
+                        <a target="_blank" href="tel:{{ content.phone }}" class="phone-mail-data-main">
                             {{content.phone}}
-                        </div>
+                        </a>
                     </div>
                 </div>
                 <div class="phone-mail-col col-md-6 col-12">
@@ -221,9 +221,9 @@ lang:lang}) }}
                         <div class="phone-mail-data-header">
                             {{content.local.mail}}
                         </div>
-                        <div class="phone-mail-data-main">
+                        <a target="_blank" href="mailto:{{content.email}}" class="phone-mail-data-main">
                             {{content.email}}
-                        </div>
+                        </a>
                     </div>
                 </div>
             </div>

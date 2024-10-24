@@ -179,7 +179,8 @@
             display: flex;
             justify-content: center;
             padding-right: 92px;
-            @media ( max-width : 767px){
+
+            @media (max-width : 767px) {
                 padding-right: 0px;
             }
 
@@ -192,7 +193,8 @@
                 font-size: 32px;
                 font-family: Museo700normal;
                 color: #1D1D1B;
-                @media ( max-width : 767px){
+
+                @media (max-width : 767px) {
                     text-align: center;
                 }
             }
@@ -202,6 +204,7 @@
                     margin-top: 20px;
                     text-align: center;
                 }
+
                 font-family: Museo300normal;
                 font-size: 16px;
                 color: #1D1D1B;
@@ -243,6 +246,7 @@
                             font-family: Museo300normal;
                             color: #1D1D1B;
                             font-size: 13px;
+                            text-decoration: none;
 
                             @include ar {
                                 direction: ltr;
@@ -270,11 +274,13 @@
                 height: 50px;
                 width: 218px;
                 left: -55px;
+
                 @include ar {
                     left: unset;
                     right: -55px;
                 }
-                @media (max-width : 767px){
+
+                @media (max-width : 767px) {
                     margin-inline: auto;
                     margin-top: 25px;
                     position: unset;
