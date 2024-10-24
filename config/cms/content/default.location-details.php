@@ -8,11 +8,6 @@ $setting->max(1);
 
 $setting->col1()->field("bannerimg")->label("Banner Image ")->type("image");
 
-$setting->local()->field("all")->label("View All Label")->type("string");
-
-$setting->local()->field("formHeader")->label("Form Header")->type("string");
-$setting->local()->field("formP")->label("Form Text")->type("string");
-
-$setting->col1()->field("formimg")->label("Form Image ")->type("image");
+$setting->local()->field("bannertxt2")->label("Banner Text 2")->type("string");
 
 return $setting();
