@@ -67,7 +67,7 @@ return [
     ],
     [
         "route" => "/default/content",
-        "pattern" => "details-locations",
+        "pattern" => "details-locations/<state>",
         "defaults" => [
             "id" => "cms.contents.default.location-details",
         ],

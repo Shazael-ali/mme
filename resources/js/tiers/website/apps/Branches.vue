@@ -14,6 +14,7 @@ const branches = ref<any[]>([]);
 const activePathId = ref<string | null>(null);
 const filteredBranches = ref<any[]>([]);
 const numberBranches = ref<number>(0);
+const state = ref<string | null>(null); 
 
 const fetchBranches = () => {
     let apiUrl = `/branches?expand=local&sort=position,local.titl&lang=${props.lang}`;
@@ -102,6 +103,9 @@ const handleDistrictClick = (event: Event) => {
 
         activePathId.value = element.id;
         filterBranches(element.id);
+        state.value = element.id ; 
+        console.log('update state mn handler bl if' , state);
+        
     } else {
         element.classList.remove('active');
 
@@ -113,6 +117,8 @@ const handleDistrictClick = (event: Event) => {
         }
         filterBranches('default');
         activePathId.value = null;
+        state.value = 'all' ; 
+        console.log('update state mn handler bl if' , state);
     }
 };
 
@@ -145,14 +151,14 @@ const defaultDistrict = () => {
         districtText.textContent = formattedName;
     }
     filterBranches('beirut');
+    state.value = 'beirut'; 
 };
-
+const goToDetails = (states: string | null) => {
+    window.location.href = `/details-locations/${states}`;
+}
 onMounted(() => {
     fetchBranches();
 });
-const goToDetails = () =>{
-    window.location.href = '/default/content?id=cms.contents.default.location-details';
-}
 </script>
 
 <template>
@@ -166,7 +172,7 @@ const goToDetails = () =>{
                     <div class="all-locations">
                          {{ props.excerpt }}
                     </div>
-                    <button @click="goToDetails" class="all-btn">
+                    <button @click="goToDetails(state)" class="all-btn">
                           {{ props.all }}
                     </button>
                 </div>

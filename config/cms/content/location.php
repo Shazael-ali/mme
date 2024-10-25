@@ -37,11 +37,13 @@ $setting->col1()->field("city")->label("The City")->type("select")->prop('option
     ["value" => "zgharta", "label" => "Zgharta"]
 
 ]);
-// $setting->col1()->field("brancheimg")->label("Branche Image")->type("image");
+$setting->col1()->field("brancheimg")->label("Branche Image")->type("image")->prop("aspect-ratio", 16200 / 9080)
+->prop("crop", true);
 
 $setting->col2()->field("latitude")->label("Latitude lines")->type("string");
 $setting->col2()->field("longitude")->label("Longitude lines")->type("string");
 $setting->col2()->field("link")->label("Loncations Link")->type("string");
 
+$setting->local()->field("note")->label("Note")->type("text");
 return $setting();
 

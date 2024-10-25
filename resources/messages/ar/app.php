@@ -22,8 +22,8 @@ return [
     'BEIRUT' => 'بيروت',
     'BENTJBEIL' => 'بنت جبيل',
     'BSHERRI' => 'بشري',
-    'CHOUF' => 'الشوف',
-    'DINIYEH' => 'الضنية',
+    'SHOUF' => 'الشوف',
+    'DANNIYE' => 'الضنية',
     'HASBAYA' => 'حاصبيا',
     'HERMEL' => 'الهرمل',
     'JEZZEINE' => 'جزين',
@@ -56,6 +56,8 @@ return [
     "All Branches"=>'جميع الفروع',
     "Search"=>'أبحث',
     "Read More"=>'اقرأ التفاصيل',
+    "View All"=>'الكل',
 
-    "View All"=>'الكل'
+    "A-Z"=>'أ-ي',
+    "Z-A"=>'ي-أ'
 ];

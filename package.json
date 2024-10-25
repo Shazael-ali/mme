@@ -53,12 +53,15 @@
     "outdent": "^0.8.0",
     "pinia": "^2.1.6",
     "selectize": "^0.12.6",
+    "skeleton-loader-vue": "^1.0.10",
     "sortablejs": "^1.15.0",
     "sortablejs-vue3": "^1.2.9",
     "tinycrop": "^1.7.0",
     "vue": "^3.3.4",
     "vue-debounce": "^4.0.0",
-    "vue-router": "^4.2.4"
+    "vue-loading-skeleton": "^1.1.9",
+    "vue-router": "^4.2.4",
+    "vue-skeletor": "^1.0.6"
   },
   "devDependencies": {
     "@types/google.maps": "^3.58.1",

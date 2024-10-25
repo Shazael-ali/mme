@@ -1,9 +1,11 @@
-{% content "cms.contents.default.about" %}
+{% content "cms.contents.default.location-details" %}
 
 {% set lang = language() %}
 {{"banner" | vue ({text1 : content.local.excerpt , 
                    text2:content.local.bannertxt2 ,
                    img:content.bannerimg.url ,
                    lang:lang}) }}
+
+{{"locations" | vue ({ view:content.local.view })}}
 
 {% endcontent %}
