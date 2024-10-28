@@ -12,4 +12,6 @@ $setting->col1()->field("bannerimg")->label("Banner Image ")->type("image");
 
 $setting->local()->field("header")->label("Our Services Header")->type("string");
 
+$setting->local()->field("featured")->label("Featured Services Text")->type("text");
+
 return $setting();

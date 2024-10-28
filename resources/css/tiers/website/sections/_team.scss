@@ -42,6 +42,16 @@
             }
             @include ar {
                 padding: 9% 260px 3% 126px;
+                @media (max-width: 991px) {
+                    padding-inline: 126px;
+                    text-align: center;        
+                }
+                @media (max-width: 767px) {
+                    margin-top: 0;
+                    padding-top: 75px;
+                    text-align: justify;
+                    padding-inline: 19px;
+                }
             }
             .founder-desc{
                 .founder-h1{

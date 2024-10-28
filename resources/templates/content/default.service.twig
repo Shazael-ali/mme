@@ -1,6 +1,7 @@
 {% content "cms.contents.default.service" %}
 
 {% set lang = language() %}
+{% set featuredserv = content.local.featured %}
 {{"banner" | vue ({text1 : content.local.excerpt ,
 text2:content.local.bannertxt2 ,
 img:content.bannerimg.url ,
@@ -42,7 +43,7 @@ lang:lang}) }}
             <div class="feature-serv-card">
                 {{ "" | t | link("/default/content",  {id: 'cms.contents.default.details-service' , service: content.id}) }}
                 <div class="featured-serv-mark">
-                    Featured Services
+                    {{featuredserv}}
                 </div>
                 <div class="svg-feature-serv">
                     <svg width="80" height="80" viewBox="0 0 103 103" fill="none" xmlns="http://www.w3.org/2000/svg">

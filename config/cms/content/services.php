@@ -10,6 +10,8 @@ $setting->local()->field("desctext")->label("Description Text")->type("text");
 
 $setting->local()->field("yellowtext")->label("Yellow Part Text")->type("text");
 
+
+
 $setting->col1()->field("imgmain")->label("Service Main Image")->type("image");
 
 $setting->col1()->field("homeserv")->label("Display on the Home page")
