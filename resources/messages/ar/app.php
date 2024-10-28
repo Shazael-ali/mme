@@ -55,7 +55,7 @@ return [
     "All States"=>'جميع المحافظات',
     "All Branches"=>'جميع الفروع',
     "Search"=>'أبحث',
-    "Read More"=>'اقرأ التفاصيل',
+    "Read More"=>'أقرا المزيد',
     "View All"=>'الكل',
 
     "A-Z"=>'أ-ي',

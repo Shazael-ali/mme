@@ -56,7 +56,9 @@ watch(bannerImages, () => {
     preloadImages();
 }, { immediate: true });
 
-const formatDescription = (description: string) => {
+
+const formatDescription = (description: string | undefined) => {
+  if (!description) return '';
   return description.replace(/\/nextline\//g, '<br>');
 };
 const changeSlide = (index: number) => {
@@ -210,7 +212,7 @@ onUnmounted(() => {
         }
         .dots {
             @media (max-width: 767px) { 
-                width: 88%;
+                width: fit-content;
                 margin: auto;
             }
             display: flex;

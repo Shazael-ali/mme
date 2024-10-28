@@ -9,7 +9,9 @@
         <p class="desc-p">
           {{content.local.excerpt}}
         </p>
-        <button class="desc-btn">{{"More About Us" | t}}</button>
+        <button class="desc-btn">
+          {{"More About Us" | t | link("/default/content", {id: 'cms.contents.default.about'}) }}
+        </button>
       </div>
       <div class="homeabout-pic col-6">
          <div class="pic-card1">

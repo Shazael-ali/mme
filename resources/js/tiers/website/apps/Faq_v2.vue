@@ -112,12 +112,16 @@ onMounted(() => {
 
         .quest_v2-1 {
             @media (max-width: 991px) {
-                font-size: 4.5vw;
+               // font-size: 4.5vw;
                 text-align: left;
+                @include ar {
+                    text-align: right;
+                }
             }
 
             @media (max-width : 767px) {
                 margin-bottom: 0px;
+                font-size: 4.5vw;
             }
 
             font-size: 1.2em;
@@ -137,8 +141,8 @@ onMounted(() => {
 
             svg {
                 @media (max-width: 991px) {
-                    width: 24px;
-                    height: 24px;
+                    width: 41px;
+        height: 37px;
                 }
                 @media (max-width: 767px){
                     width: 40px;
@@ -154,7 +158,7 @@ onMounted(() => {
         }
 
         @media (max-width: 991px) {
-            font-size: 3vw;
+           // font-size: 3vw;
         }
         @media (max-width: 767px){
             width: 80%;

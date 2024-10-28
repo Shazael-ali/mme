@@ -20,7 +20,7 @@ const fetchBranches = () => {
     let apiUrl = `/branches?expand=local&sort=position,local.titl&lang=${props.lang}`;
     api().get(apiUrl).then(({ data }: any) => {
         branches.value = data;
-        console.log('Fetched branches:', data);
+       // console.log('Fetched branches:', data);
         defaultDistrict();
     });
 
@@ -34,7 +34,7 @@ const formatDistrictName = (id: string): string => {
 };
 
 const filterBranches = (txt: string) => {
-    console.log('Filtering for city:', txt.toLowerCase());
+    //console.log('Filtering for city:', txt.toLowerCase());
     if (txt == 'default') {
         filteredBranches.value = branches.value
     } else {
@@ -44,12 +44,12 @@ const filterBranches = (txt: string) => {
     }
     numberBranches.value = filteredBranches.value.length;
 
-    console.log('Filtered branches:', filteredBranches.value);
-    console.log('Number of branches:', numberBranches.value);
+  //  console.log('Filtered branches:', filteredBranches.value);
+   // console.log('Number of branches:', numberBranches.value);
 
-    console.log('Before filter:', branches.value.length);
-    console.log('After filter:', filteredBranches.value.length);
-    console.log('numberBranches updated to:', numberBranches.value);
+   // console.log('Before filter:', branches.value.length);
+//console.log('After filter:', filteredBranches.value.length);
+//console.log('numberBranches updated to:', numberBranches.value);
 };
 
 const isClickable = ref(true);
@@ -104,7 +104,7 @@ const handleDistrictClick = (event: Event) => {
         activePathId.value = element.id;
         filterBranches(element.id);
         state.value = element.id ; 
-        console.log('update state mn handler bl if' , state);
+        //console.log('update state mn handler bl if' , state);
         
     } else {
         element.classList.remove('active');
@@ -118,7 +118,7 @@ const handleDistrictClick = (event: Event) => {
         filterBranches('default');
         activePathId.value = null;
         state.value = 'all' ; 
-        console.log('update state mn handler bl if' , state);
+       // console.log('update state mn handler bl if' , state);
     }
 };
 

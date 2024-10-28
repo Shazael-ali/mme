@@ -40,6 +40,9 @@
                 text-align: justify;
                 padding-inline: 19px;
             }
+            @include ar {
+                padding: 9% 260px 3% 126px;
+            }
             .founder-desc{
                 .founder-h1{
                     font-family: "Montserrat", sans-serif;

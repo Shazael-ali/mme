@@ -182,11 +182,16 @@
 
             @media (max-width : 767px) {
                 padding-right: 0px;
+                padding-left: 0px;
             }
 
             @include ar {
                 padding-right: unset;
                 padding-left: 92px;
+                @media (max-width : 767px) {
+                    padding-right: 0px;
+                    padding-left: 0px;
+                }
             }
 
             .visit-h1 {
@@ -278,12 +283,31 @@
                 @include ar {
                     left: unset;
                     right: -55px;
+                    @media (max-width : 767px) {
+                        margin-inline: auto;
+                        margin-top: 25px;
+                        position: unset;
+                        width: fit-content;
+                        position: absolute;
+                        left: 0;
+                        right: 0;
+                        padding-inline: 12px;
+                        padding-block: 4px;
+                        height: fit-content;
+                    }
                 }
 
                 @media (max-width : 767px) {
                     margin-inline: auto;
                     margin-top: 25px;
                     position: unset;
+                    width: fit-content;
+                    position: absolute;
+                    left: 0;
+                    right: 0;
+                    padding-inline: 12px;
+                    padding-block: 4px;
+                    height: fit-content;
                 }
 
                 .imgs-row {

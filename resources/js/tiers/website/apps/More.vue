@@ -20,7 +20,8 @@ const props = defineProps({
 const isExpanded = ref(false);
 const showMoreButton = ref<HTMLSpanElement | null>(null);
 
-const formatDescription = (description: string) => {
+const formatDescription = (description: string | undefined) => {
+  if (!description) return '';
   return description.replace(/\/nextline\//g, '<br>');
 };
 

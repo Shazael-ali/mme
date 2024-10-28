@@ -35,6 +35,15 @@
       "__plugin-vue_export-helper.c27b6911.js"
     ]
   },
+  "_More.c5e8e8f3.js": {
+    "file": "chunk/More.c5e8e8f3.js",
+    "imports": [
+      "_m597d4b2d54932809.652129af.js",
+      "_m05d145dba0ac72e9.7b7f181b.js",
+      "_m68705abf88c5baf4.ed13f6a4.js",
+      "__plugin-vue_export-helper.c27b6911.js"
+    ]
+  },
   "__plugin-vue_export-helper.c27b6911.js": {
     "file": "chunk/_plugin-vue_export-helper.c27b6911.js"
   },
@@ -139,7 +148,7 @@
     ]
   },
   "resources/js/tiers/website/startup/Banner.ts": {
-    "file": "apps/banner.4870d919.js",
+    "file": "apps/banner.694d652d.js",
     "imports": [
       "_app.de4abf03.js",
       "_m502f33b25d7248f3.b784527e.js",
@@ -171,7 +180,7 @@
     "src": "resources/js/tiers/website/startup/Bannerslider.ts"
   },
   "resources/js/tiers/website/startup/Bannersliderv2.ts": {
-    "file": "apps/bannersliderv2.15c9c660.js",
+    "file": "apps/bannersliderv2.43d9380d.js",
     "imports": [
       "_app.de4abf03.js",
       "_api.6e78f69b.js",
@@ -191,7 +200,7 @@
     "src": "resources/js/tiers/website/startup/Bannersliderv2.ts"
   },
   "resources/js/tiers/website/startup/Branches.ts": {
-    "file": "apps/branches.4d64c361.js",
+    "file": "apps/branches.6b67aba9.js",
     "imports": [
       "_app.de4abf03.js",
       "_api.6e78f69b.js",
@@ -271,7 +280,7 @@
     "src": "resources/js/tiers/website/startup/Faq.ts"
   },
   "resources/js/tiers/website/startup/Faq_v2.ts": {
-    "file": "apps/faq_v2.b594d4c0.js",
+    "file": "apps/faq_v2.6af8a10a.js",
     "imports": [
       "_app.de4abf03.js",
       "_api.6e78f69b.js",
@@ -346,12 +355,12 @@
     "src": "resources/js/tiers/website/startup/Langselector.ts"
   },
   "resources/js/tiers/website/startup/Locations.ts": {
-    "file": "apps/locations.89663fea.js",
+    "file": "apps/locations.7c9ca354.js",
     "imports": [
       "_app.de4abf03.js",
       "_m502f33b25d7248f3.b784527e.js",
       "_api.6e78f69b.js",
-      "_More.99a83ec5.js",
+      "_More.c5e8e8f3.js",
       "_m597d4b2d54932809.652129af.js",
       "_m05d145dba0ac72e9.7b7f181b.js",
       "_m68705abf88c5baf4.ed13f6a4.js",
@@ -367,10 +376,10 @@
     "src": "resources/js/tiers/website/startup/Locations.ts"
   },
   "resources/js/tiers/website/startup/More.ts": {
-    "file": "apps/more.d83b73db.js",
+    "file": "apps/more.cbb5602c.js",
     "imports": [
       "_app.de4abf03.js",
-      "_More.99a83ec5.js",
+      "_More.c5e8e8f3.js",
       "_m0361d74c90921ad7.bef31084.js",
       "_m3f30a9aba5a92860.71ba0ef2.js",
       "_mf8968d6d9044cb78.3971ca39.js",

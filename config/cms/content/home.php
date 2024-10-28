@@ -34,6 +34,7 @@ $setting->local()->field("why4desc")->label("forth section description")->type("
 
 $setting->local()->field("servh")->label("Services Header")->type("string");
 $setting->local()->field("servp")->label("Services sub-header")->type("string");
+$setting->local()->field("servmore")->label("More Services Button")->type("string");
 
 $setting->local()->field("legacyh1")->label("Our Legacy Header")->type("string");
 

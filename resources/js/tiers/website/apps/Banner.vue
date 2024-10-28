@@ -19,8 +19,9 @@ const isMobile = () => {
     }
 }
 
-const formatDescription = (description: string) => {
-    return description.replace(/\/nextline\//g, '<br>');
+const formatDescription = (description: string | undefined) => {
+  if (!description) return '';
+  return description.replace(/\/nextline\//g, '<br>');
 };
 
 function imageLoaded() {

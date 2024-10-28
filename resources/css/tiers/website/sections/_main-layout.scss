@@ -641,10 +641,11 @@
             display: flex;
             font-family: Museo300normal;
             text-decoration: none;
+            gap: 6px;
             .map-iconc {
               padding: 0px;
               gap: 0;
-              margin-right: 6px;
+              //margin-right: 6px;
             }
           }
         }
