@@ -42,6 +42,7 @@
     </div>
 
     <div class="line-1 row">
+
       <div class="space1 col-md-5">
         {{content.local.excerpt}}
       </div>
@@ -54,6 +55,7 @@
 
       <div class="space2 col-md-5">
       </div>
+
     </div>
     {% else %}
 
@@ -89,6 +91,7 @@
     <div class='yellow-row1'>
       <img class="yellow-line1" src='{{ ' images/yellow-line.png' | alias }}' />
     </div>
+    
     <div class='row1-phone row'>
       <div class="pic-col col-4">
         {{content.local.title}}
@@ -118,11 +121,9 @@
     {% endfor %}
     {% endcontents %}
   </div>
-
   <img class="img-hist-1" alt="image" src="{{ 'images/triangles3.png' | alias }}" />
   <img class="img-hist-2" alt="image" src="{{ 'images/triangles3.png' | alias }}" />
 </div>
-
 
   <div class="home-privacy">
     {% contents type="home" limit=1 sort="position" %}
@@ -178,34 +179,13 @@
     </h1>
     <p class="faq-sub-h1">
       {{content.local.faqp | styletext}}
-      {# Find answers to commonly raised concerns about using
-      <span class="mme-faq">MME</span> #}
     </p>
     {% endfor %}
     {% endcontents %}
 
-    {% contents type="faq" sort="position" %}
-    {% for content in contents %}
-    <div class="faq-quest">
-      <button class="quest">
-        <p class="quest-1">{{content.local.title}}</p>
-        <div class="quest-icon">
-          <svg width="38" height="38" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-              d="M24 4C12.98 4 4 12.98 4 24C4 35.02 12.98 44 24 44C35.02 44 44 35.02 44 24C44 12.98 35.02 4 24 4ZM29.58 25.06L22.52 32.12C22.22 32.42 21.84 32.56 21.46 32.56C21.08 32.56 20.7 32.42 20.4 32.12C19.82 31.54 19.82 30.58 20.4 30L26.4 24L20.4 18C19.82 17.42 19.82 16.46 20.4 15.88C20.98 15.3 21.94 15.3 22.52 15.88L29.58 22.94C30.18 23.52 30.18 24.48 29.58 25.06Z" />
-          </svg>
-        </div>
-      </button>
-      <div class="answer">
-        {{content.local.excerpt}}
-        <div class="answ-space"></div>
-      </div>
-    </div>
-    {% endfor %}
-    {% endcontents %}
+    {% set lang = language() %}
+    {{"faq_v2" | vue ({lang : lang}) }}
 
     <img class="img-faq-1" alt="image" src="{{ 'images/triangles3.png' | alias }}" />
     <img class="img-faq-2" alt="image" src="{{ 'images/triangles3.png' | alias }}" />
-
   </div>
-  {{'faq' | vue}}

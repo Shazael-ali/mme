@@ -3437,7 +3437,7 @@ onMounted(() => {
     background-color: #fff;
     border-radius: 30px;
     width: 90%;
-    max-width: 1345px;
+    max-width: 1700px;
     margin: auto;
     height: fit-content;
     position: absolute;

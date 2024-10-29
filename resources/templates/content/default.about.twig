@@ -91,6 +91,7 @@
 </div>
 
 <div class="about-mission-vision">
+
   {% content "cms.contents.default.about" %}
 
   <div class="m-v-row row">
@@ -105,11 +106,13 @@
     <div class="col-md-7 m-v-pic-cont">
       <img src="{{ content.visionimg.url }}" alt="Vision Picture" class="m-v-pic">
     </div>
-    <img class="triangle-abt-m-v-1" src="{{ 'images/triangles3.png' | alias }}" />
   </div>
+
+  <img class="triangle-abt-m-v-1" src="{{ 'images/triangles3.png' | alias }}" />
 
   <div class="m-v-row row">
     {% if isMobile() %}
+
     <div class="col-md-5 m-v-text">
       <h3 class="m-v-header">
         {{content.local.missionh1}}
@@ -121,7 +124,9 @@
     <div class="col-md-7 m-v-pic-cont">
       <img src="{{ content.missionimg.url }}" alt="Mission Picture" class="m-v-pic">
     </div>
+
     {% else %}
+
     <div class="col-md-7 m-v-pic-cont">
       <img src="{{ content.missionimg.url }}" alt="Mission Picture" class="m-v-pic">
     </div>
@@ -133,11 +138,14 @@
         {{content.local.missionp | styletext}}
       </p>
     </div>
+
     {% endif %}
   </div>
 
   {% endcontent %}
+
   <img class="triangle-abt-m-v" src="{{ 'images/triangles3.png' | alias }}" />
+  
 </div>
 
 

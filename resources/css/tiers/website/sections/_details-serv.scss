@@ -1,6 +1,8 @@
 .main-details{
     position: relative;
     padding-inline: 6%;
+    max-width: 1700px;
+    margin-inline: auto;
     .main-details-header{
         font-family: Museo700normal;
     }
@@ -99,6 +101,8 @@
 .latest-serv{
     padding-inline: 6%;
     padding-bottom: 65px;
+    max-width: 1700px;
+    margin-inline: auto;
     .latest-serv-h2{
         font-family: Museo700normal;
         color: black;

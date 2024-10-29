@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import Button from "@/modules/bootstrap/components/Button.vue";
 import StringInput from "@/modules/form/components/StringInput.vue";
+import RecaptchaInput from "@/modules/form/components/RecaptchaInput.vue";
 import TextInput from "@/modules/form/components/TextInput.vue";
 import { createModel } from "@/modules/form/hooks/model";
 import { Field } from "@/modules/form/lib/field";
@@ -47,6 +48,9 @@ class email extends Model {
       translate("Message"),
       this.initData?.message ?? ""
     );
+  }
+  get recap(): Field {
+    return this.field("recap", translate("Recap"), this.initData?.recap ?? "");
   }
   get rules(): any[] {
     return [
@@ -117,6 +121,9 @@ onUnmounted(() => {
 
     <TextInput :field="model.message" :class="'message col-12'" id="msg-in">
     </TextInput>
+
+    <RecaptchaInput :field="model.recap"> 
+    </RecaptchaInput>
 
     <Button type="submit" id="btn-in" color="primary" class="submit col-12" spinner-color="light" ref="button">
       {{ translate("Submit") }}
@@ -220,6 +227,9 @@ textarea#email-in {
   width: 50%;
 }
 
+.field-wrapper-recap {
+  margin-top: 24px;
+}
 button#btn-in {
   @media (max-width: 767px) {
     width: fit-content;
