@@ -1,0 +1,23 @@
+.main-privacy{
+    padding-top: 176px;
+    padding-inline: 75px;
+    text-align: center;
+    padding-bottom: 24px;
+    max-width: 1500px;
+    margin-inline: auto;
+    @media (max-width : 767px) {
+        padding-inline : 24px;
+    }
+    .privacy-h1{
+        color: #000;
+        text-align: center;
+        width: 100%;
+        margin-bottom: 30px;
+        FONT-WEIGHT: 600;
+        font-size: 42px;
+    }
+    .privacy-p{
+        color: black;
+        font-size: 19px;
+    }
+}

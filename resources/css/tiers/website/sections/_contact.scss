@@ -276,7 +276,7 @@
                 background-color: #fff;
                 border-radius: 35px;
                 bottom: 40px;
-                height: 50px;
+                height: 57px;
                 width: 218px;
                 left: -55px;
 
@@ -293,7 +293,7 @@
                         right: 0;
                         padding-inline: 12px;
                         padding-block: 4px;
-                        height: fit-content;
+                        height: 65px;
                     }
                 }
 
@@ -307,7 +307,7 @@
                     right: 0;
                     padding-inline: 12px;
                     padding-block: 4px;
-                    height: fit-content;
+                    height: 65px;
                 }
 
                 .imgs-row {
@@ -329,7 +329,7 @@
                 }
 
                 .cust-desc {
-                    height: 100%;
+                    height: 57px;
                     display: flex;
                     flex-direction: column;
                     justify-content: center;
@@ -349,6 +349,26 @@
                     }
                 }
             }
+        }
+    }
+}
+
+.faq-contact{
+    .faq-contact-h3{
+        color: #ED2024;
+        font-size: 27px;
+        font-weight: 700;
+        font-family: Museo700normal;
+        text-align: center;
+    }
+    .faq-contact-p{
+        color: #000;
+        font-family: Museo700normal;
+        margin-bottom: 36px;
+        font-size: 32px;
+        text-align: center;
+        @media(max-width: 767px){
+            font-size: 25px;
         }
     }
 }

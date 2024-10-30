@@ -50,5 +50,8 @@ $setting->local()->field("footeroffice")->label("Footer Office Header")->type("s
 $setting->local()->field("footersocial")->label("Footer Social Header")->type("string");
 
 $setting->local()->field("footerfaq")->label("Footer FAQ Header")->type("string");
+$setting->local()->field("terms")->label("Footer Terms Header")->type("string");
+$setting->local()->field("privacy")->label("Footer Privacy Header")->type("string");
+
 
 return $setting();

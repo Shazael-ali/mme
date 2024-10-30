@@ -11,7 +11,7 @@ const props = defineProps({
 });
 
 const isMobile = () => {
-    if (screen.width <= 760) {
+    if (screen.width <= 767) {
         return true;
     }
     else {
@@ -41,7 +41,7 @@ function imageLoaded() {
             <h1 class="aboutbanner-h1">
                 <span class="first-part" v-html="formatDescription(props.text1)">
                 </span>
-                <br>
+                <br v-if="!isMobile">
                 <span class="second-part" v-html="formatDescription(props.text2)">
                 </span>
             </h1>
@@ -165,6 +165,8 @@ function imageLoaded() {
             width: fit-content;
             z-index: 3;
             position: relative;
+            display: flex;
+            flex-direction: column;
             @media (max-width: 767px) {
                 margin-inline: 24px;
             }
@@ -174,14 +176,14 @@ function imageLoaded() {
                     font-size: 22px;
                     width: 88%;
                     margin: auto;
-                    margin-bottom: 28px;
+                    margin-bottom: 0px;
                 }
-
                 color: #FFD500;
                 text-align: left;
                 font-weight: bold;
                 font-size: 2vw;
-                font-family: 'Museo700normal';
+                font-family: Museo700normal;
+                margin-bottom: 2px;
             }
 
             .second-part {

@@ -97,7 +97,7 @@ onMounted(() => {
         width: 100%;
         padding: 0px;
         cursor: pointer;
-
+        color: black;
         @media (max-width : 767px) {
             align-items: center;
         }
@@ -126,6 +126,7 @@ onMounted(() => {
 
             font-size: 1.2em;
             font-weight: 500;
+            color: black;
         }
 
         .quest_v2-icon {
@@ -134,7 +135,7 @@ onMounted(() => {
             justify-content: center;
             align-items: top;
             transition: transform 0.5s ease-in-out;
-
+            color: black;
             @include ar {
                 transform: rotate(180deg);
             }

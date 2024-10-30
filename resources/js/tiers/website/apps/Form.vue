@@ -122,7 +122,7 @@ onUnmounted(() => {
     <TextInput :field="model.message" :class="'message col-12'" id="msg-in">
     </TextInput>
 
-    <RecaptchaInput :field="model.recap"> 
+    <RecaptchaInput :field="model.recap">
     </RecaptchaInput>
 
     <Button type="submit" id="btn-in" color="primary" class="submit col-12" spinner-color="light" ref="button">
@@ -153,7 +153,7 @@ onUnmounted(() => {
 
     .field-wrapper-phone,
     .field-wrapper-email {
-      width: 50% ;
+      width: 50%;
     }
 
     button#btn-in {
@@ -165,10 +165,8 @@ onUnmounted(() => {
 .formh1 {
   @media (max-width: 767px) {
     text-align: center;
-    display: -webkit-box ;
--webkit-line-clamp: 1;
--webkit-box-orient: vertical;
-overflow-y: hidden;
+    display: -webkit-box;
+    overflow-y: hidden;
   }
 
   font-size: 32px;
@@ -179,10 +177,10 @@ overflow-y: hidden;
 .formp {
   @media (max-width: 767px) {
     text-align: center;
-    display: -webkit-box ;
--webkit-line-clamp: 2;
--webkit-box-orient: vertical;
-overflow-y: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow-y: hidden;
   }
 
   font-size: 18px;
@@ -216,6 +214,7 @@ textarea#email-in {
   @media (max-width: 767px) {
     width: 100% !important;
   }
+
   margin: auto;
 }
 
@@ -230,6 +229,7 @@ textarea#email-in {
 .field-wrapper-recap {
   margin-top: 24px;
 }
+
 button#btn-in {
   @media (max-width: 767px) {
     width: fit-content;
@@ -237,6 +237,7 @@ button#btn-in {
     padding-inline: 53px;
     border-radius: 10px;
   }
+
   background-color: #ffd500;
   color: #1d1d1b;
   margin-top: 32px;
@@ -248,5 +249,4 @@ button#btn-in {
   border: 0;
   font-size: 20px;
   margin-inline: auto;
-}
-</style>
+}</style>

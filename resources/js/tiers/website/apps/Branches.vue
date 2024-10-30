@@ -14,27 +14,25 @@ const branches = ref<any[]>([]);
 const activePathId = ref<string | null>(null);
 const filteredBranches = ref<any[]>([]);
 const numberBranches = ref<number>(0);
-const state = ref<string | null>(null); 
+const state = ref<string | null>(null);
+const highestPointLb = ref<number>(0);
+const MobilePointLb = ref<number>(0);
 
 const fetchBranches = () => {
     let apiUrl = `/branches?expand=local&sort=position,local.titl&lang=${props.lang}`;
     api().get(apiUrl).then(({ data }: any) => {
         branches.value = data;
-       // console.log('Fetched branches:', data);
         defaultDistrict();
     });
 
 };
-
 const formatDistrictName = (id: string): string => {
     const words = id.replace(/[^a-zA-Z-_]/g, '').split(/[-_]/);
-     return words
-        .map(word => translate(word).charAt(0).toUpperCase() + translate(word).slice(1).toLowerCase() )
+    return words
+        .map(word => translate(word).charAt(0).toUpperCase() + translate(word).slice(1).toLowerCase())
         .join(' ');
 };
-
 const filterBranches = (txt: string) => {
-    //console.log('Filtering for city:', txt.toLowerCase());
     if (txt == 'default') {
         filteredBranches.value = branches.value
     } else {
@@ -43,15 +41,7 @@ const filterBranches = (txt: string) => {
         );
     }
     numberBranches.value = filteredBranches.value.length;
-
-  //  console.log('Filtered branches:', filteredBranches.value);
-   // console.log('Number of branches:', numberBranches.value);
-
-   // console.log('Before filter:', branches.value.length);
-//console.log('After filter:', filteredBranches.value.length);
-//console.log('numberBranches updated to:', numberBranches.value);
 };
-
 const isClickable = ref(true);
 
 const handleDistrictClick = (event: Event) => {
@@ -82,18 +72,37 @@ const handleDistrictClick = (event: Event) => {
         const scrollY = window.scrollY;
         const x = pathDimensions.x + pathDimensions.width / 2 + scrollX;
         const y = pathDimensions.y + pathDimensions.height / 2 + scrollY;
+        console.log('scroll Y hiyi ', window.scrollY);
+        console.log('pathDimensions lal y hiyi', pathDimensions.y);
+        console.log('pathdimension lal height is ', pathDimensions.height);
+
 
         const formattedName = formatDistrictName(element.id);
 
         if (districtName && districtText) {
             districtName.style.top = `${y}px`;
-            // if (props.lang == 'ar') {
-            //     districtName.style.right = `${x}px`;
-            // }
-            // else{
-                districtName.style.left = `${x}px`;
-            // }
-            districtName.style.width = '400px';
+
+            districtName.style.left = `${x}px`;
+
+            if (isMobile()) {
+                districtName.style.transition = 'none';
+                 console.log('lama fett 3ala handler district function highest point hiyi' , highestPointLb.value); 
+                 console.log('differece bayneton ben y tab3 element',y , 'wl tab3 akkar',highestPointLb.value, 'howi',(y-highestPointLb.value) );
+                 MobilePointLb.value = y-highestPointLb.value;
+                 if ((pathDimensions.y/2)>(MobilePointLb.value )) {
+                    console.log('hon fett 3al if y3ni' ,pathDimensions.y/2 , 'akbar mn' ,MobilePointLb.value );
+                    
+                 }else{
+                    console.log('hon fett 3al else y3ni' ,pathDimensions.y/2 , 'az8ar mn' ,MobilePointLb.value );
+
+                 }
+           
+                    districtName.style.width = `${  MobilePointLb.value + 32}px`;
+
+
+            } else {
+                districtName.style.width = '400px';
+            }
 
             districtText.textContent = formattedName;
             setTimeout(() => {
@@ -103,9 +112,8 @@ const handleDistrictClick = (event: Event) => {
 
         activePathId.value = element.id;
         filterBranches(element.id);
-        state.value = element.id ; 
-        //console.log('update state mn handler bl if' , state);
-        
+        state.value = element.id;
+
     } else {
         element.classList.remove('active');
 
@@ -117,47 +125,79 @@ const handleDistrictClick = (event: Event) => {
         }
         filterBranches('default');
         activePathId.value = null;
-        state.value = 'all' ; 
-       // console.log('update state mn handler bl if' , state);
+        state.value = 'all';
     }
 };
-
 const defaultDistrict = () => {
     const defaultdistrict = document.querySelector('.default') as HTMLElement;
     const districtName = document.querySelector('.district-name') as HTMLElement;
     const districtText = document.querySelector('.district-name-main') as HTMLElement;
+    const akkardistrict = document.getElementById('AKKAR') as HTMLElement;
 
     if (!defaultdistrict) {
         console.error('Default district element not found');
         return;
     }
-
+    const akkarPathDimensions = akkardistrict.getBoundingClientRect();
     const pathDimensions = defaultdistrict.getBoundingClientRect();
+
     const scrollX = window.scrollX;
     const scrollY = window.scrollY;
+
     const x = pathDimensions.x + pathDimensions.width / 2 + scrollX;
     const y = pathDimensions.y + pathDimensions.height / 2 + scrollY;
+
+    const yAkkar = akkarPathDimensions.y + akkarPathDimensions.height / 2 + scrollY;
+    highestPointLb.value = yAkkar;
+
+    console.log('2a3la n2ta bi 3akkar ', yAkkar);
+
+
     const formattedName = formatDistrictName(defaultdistrict.id);
 
     if (districtName && districtText) {
         districtName.style.top = `${y}px`;
-        // if (props.lang == 'ar') {
-        //         districtName.style.right = `${x}px`;
-        //     }
-        //     else{
-                districtName.style.left = `${x}px`;
-            // }
-        districtName.style.width = '400px';
+        districtName.style.left = `${x}px`;
+        if (isMobile()) {
+            districtName.style.transition = 'none';
+            MobilePointLb.value = y-highestPointLb.value;
+            districtName.style.width = `${ MobilePointLb.value + 32 }px`;
+        } else {
+            districtName.style.width = '400px';
+        }
         districtText.textContent = formattedName;
     }
     filterBranches('beirut');
-    state.value = 'beirut'; 
+    state.value = 'beirut';
 };
 const goToDetails = (states: string | null) => {
     window.location.href = `/details-locations/${states}`;
 }
+const isMobile = () => {
+    return window.matchMedia("(max-width: 760px)").matches ||
+        ('ontouchstart' in window) ||
+        (navigator.maxTouchPoints > 0);
+};
+const calculateDynamicHeight = (element: HTMLElement | null) => {
+    if (!element) return '0px';
+    
+    const contentHeight = element.scrollHeight;
+    const vw = Math.round(window.innerWidth / 100); 
+    const finalHeight = Math.max(0, contentHeight - (100 * vw)); 
+    
+    return `${finalHeight}px`;
+};
+function vw(percent) {
+  var w = Math.max(document.documentElement.clientWidth, window.innerWidth || 0);
+  return (percent * w) / 100;
+}
 onMounted(() => {
     fetchBranches();
+    const form = document.querySelector('.form-sec') as HTMLElement;
+    const pathDimensionsForm = form.getBoundingClientRect();
+    if(isMobile()){
+        form.style.height = `${ pathDimensionsForm.height + vw(100) + 12}px`; 
+    }
 });
 </script>
 
@@ -170,10 +210,10 @@ onMounted(() => {
                         {{ filteredBranches.length }}
                     </div>
                     <div class="all-locations">
-                         {{ props.excerpt }}
+                        {{ props.excerpt }}
                     </div>
                     <button @click="goToDetails(state)" class="all-btn">
-                          {{ props.all }}
+                        {{ props.all }}
                     </button>
                 </div>
             </div>
@@ -3448,7 +3488,7 @@ onMounted(() => {
     padding-block: 24px;
 
     @media (max-width: 767px) {
-        top: -475px;
+        top: -100vw;
         position: relative;
         width: 100%;
     }
@@ -3458,12 +3498,24 @@ onMounted(() => {
         width: 100%;
         height: 100%;
         direction: ltr;
+
+        @media(max-width: 767px) {
+            right: 0;
+            left: 0;
+            margin-inline: 0;
+            gap: 72px;
+        }
+
         .map-svg {
             height: 31vw;
             max-height: 750px;
             width: fit-content;
             margin-inline: auto;
             padding: 0;
+
+            @media(max-width: 767px) {
+                height: 89vw;
+            }
 
             .district-group {
                 .district {

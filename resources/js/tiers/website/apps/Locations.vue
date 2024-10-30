@@ -236,7 +236,9 @@ onMounted(async () => {
         right: 0;
         background: white;
         margin-top: -22vw;
-
+        @media(max-width: 767px){
+            padding-top : 17px ; 
+        }
         .location-search {
             margin-bottom: 35px;
             text-align: center;
@@ -354,23 +356,18 @@ onMounted(async () => {
                 .location-card-desc {
                     @media(max-width: 767px) {
                         padding-inline: 0;
-                        justify-content: center;
+                        justify-content: start;
                         gap: 12px;
-
                     }
-
                     display: flex;
                     flex-wrap: wrap;
                     justify-content: space-between;
                     gap: 12px;
-
-
-
+                    height: fit-content;
                     .loca-card-data {
                         display: flex;
                         flex-direction: column;
                         gap: 12px;
-
                         .loca-card-data-row {
                             display: flex;
                             align-items: center;
@@ -425,6 +422,7 @@ onMounted(async () => {
 
                         @media (max-width: 767px) {
                             margin-top: 24px;
+                            margin-bottom: 24px ; 
                         }
                     }
                 }
@@ -433,7 +431,6 @@ onMounted(async () => {
                     position: relative;
                     overflow: hidden;
                     max-height: 350px;
-
                     @media(max-width: 767px) {
                         padding: 0;
                         height: 250px;

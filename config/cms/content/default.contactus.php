@@ -26,6 +26,9 @@ $setting->local()->field("mail")->label("Mail Us Header")->type("string");
 
 $setting->local()->field("nb")->label("Satisfied Customers Number")->type("string");
 $setting->local()->field("cust")->label("Satisfied Customers Text")->type("string");
+$setting->local()->field("faqcontacth3")->label("FAQ Section Header")->type("string");
+$setting->local()->field("faqcontact")->label("FAQ Sub-Header")->type("string");
+
 $setting->col2()->field("visitimg")->label("Visit Section Image")->type("image");
 $setting->col2()->field("img1")->label("Satisfied Customers Image 1")->type("image");
 $setting->col2()->field("img2")->label("Satisfied Customers Image 2")->type("image");

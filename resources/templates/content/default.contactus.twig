@@ -7,7 +7,7 @@ img:content.img.url ,
 lang:lang}) }}
 
 <section class="contact-form">
-    
+
     <div class="contact-form-main">
         <img class="triangle-contact-form" src="{{ 'images/triangles12.png' | alias }}" />
         <h1 class="contact-form-main-h1">
@@ -248,4 +248,16 @@ lang:lang}) }}
         </div>
     </div>
 </section>
+
+<section class="faq-contact">
+    <h3 class="faq-contact-h3">
+        {{content.local.faqcontacth3}}
+    </h3>
+    <p class="faq-contact-p">
+        {{content.local.faqcontact}}
+    </p>
+    {% set lang = language() %}
+    {{'faq_v2' | vue ({lang : lang})}}
+</section>
+
 {% endcontent %}

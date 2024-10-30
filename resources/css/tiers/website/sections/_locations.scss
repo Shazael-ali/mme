@@ -102,18 +102,27 @@
     }
   }
 
+  #branches {
+    width: 80%;
+
+    @media (max-width : 767px) {
+      width: 90%;
+      margin-bottom: 28px;
+    }
+  }
+
   .form-sec {
     width: 90%;
     margin: auto;
-    max-width:1700px;
+    max-width: 1700px;
     height: fit-content;
     margin-bottom: 105px;
 
     @media(max-width : 767px) {
-      height: 151vw;
+      height: calc(100% - 100vw);
       position: relative;
-      top: -475px;
-      margin-bottom: 0;
+      top: -100vw;
+      margin-bottom: 30px;
       bottom: 12px;
     }
 
@@ -153,7 +162,8 @@
     }
   }
 }
-.district-name{
+
+.district-name {
   position: absolute;
   top: 12px;
   background-color: rgb(3, 3, 3);
@@ -164,7 +174,12 @@
   border-radius: 10px;
   transform: rotate(180deg);
   transform-origin: left;
-  transition: width 1s ease-in, opacity 0.5s ease-in; 
+  transition: width 1s ease-in, opacity 0.5s ease-in;
+
+  @media(max-width : 767px) {
+    transform: rotate(270deg);
+  }
+
   .district-name-main {
     position: absolute;
     right: 0;
@@ -172,6 +187,14 @@
     transform: rotateX(180deg) rotateY(180deg);
     font-size: 21px;
     font-family: Museo700normal;
+
+    @media (max-width : 767px) {
+      right: unset;
+      left: 100%;
+      bottom: -30px;
+      transform: rotateX(180deg) rotateY(180deg) rotate(-90deg);
+    }
+
     // @include ar {
     //   left: 0 ;
     //   right: unset;

@@ -1,0 +1,10 @@
+<section class="main-terms">
+    {% content "cms.contents.default.terms" %}
+    <h1 class="terms-h1">
+        {{content.local.head}}
+    </h1>
+    <p class="terms-p">
+        {{content.local.excerpt | styletext}}
+    </p>
+    {% endcontent %}
+</section>

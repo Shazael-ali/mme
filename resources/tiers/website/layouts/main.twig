@@ -307,7 +307,13 @@
 				{% contents type="home" limit=1 sort="position" %}
 				{% for content in contents %}
 				<div class="col-h">
-					{{ "FAQs" | t | link("/default/content", {id: 'cms.contents.default.about'})}}
+					{{ content.local.footerfaq | t | link("/default/content", {type : 'faq'})}}
+				</div>
+				<div class="page">
+					{{ content.local.terms | t | link("/default/content", {id : 'cms.contents.default.terms'})}}
+				</div>
+				<div class="page">
+					{{ content.local.privacy | t | link("/default/content", {id : 'cms.contents.default.privacy'})}}
 				</div>
 				{% endfor %}
 				{% endcontents %}
