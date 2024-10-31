@@ -188,6 +188,7 @@
             @include ar {
                 padding-right: unset;
                 padding-left: 92px;
+
                 @media (max-width : 767px) {
                     padding-right: 0px;
                     padding-left: 0px;
@@ -220,41 +221,54 @@
             }
 
             .phone-mail-row {
-                .phone-mail-col {
-                    display: flex;
-                    gap: 12px;
+                @media(max-width : 767px) {
+                    justify-content: center;
+                    width: 100%;
+                    align-items: center;
+                }
 
-                    @media (max-width : 767px) {
-                        justify-content: center;
-                        margin-bottom: 35px;
-                    }
-
-                    .phone-mail-icon {
-                        background: #FED500;
+                .phone-mail-row-wrap {
+                    @media(max-width : 767px) {
                         width: fit-content;
-                        padding: 10px;
-                        border-radius: 50%;
-                        height: fit-content;
-                        display: flex;
-                        justify-content: center;
-                        align-items: center;
                     }
 
-                    .phone-mail-data {
-                        .phone-mail-data-header {
-                            font-family: Museo700normal;
-                            color: #1D1D1B;
-                            font-size: 14px;
+                    .phone-mail-col {
+                        display: flex;
+                        gap: 12px;
+
+                        @media (max-width : 767px) {
+                            justify-content: center;
+                            margin-bottom: 35px;
+                            width: fit-content;
                         }
 
-                        .phone-mail-data-main {
-                            font-family: Museo300normal;
-                            color: #1D1D1B;
-                            font-size: 13px;
-                            text-decoration: none;
+                        .phone-mail-icon {
+                            background: #FED500;
+                            width: fit-content;
+                            padding: 10px;
+                            border-radius: 50%;
+                            height: fit-content;
+                            display: flex;
+                            justify-content: center;
+                            align-items: center;
+                        }
 
-                            @include ar {
-                                direction: ltr;
+                        .phone-mail-data {
+                            .phone-mail-data-header {
+                                font-family: Museo700normal;
+                                color: #1D1D1B;
+                                font-size: 14px;
+                            }
+
+                            .phone-mail-data-main {
+                                font-family: Museo300normal;
+                                color: #1D1D1B;
+                                font-size: 13px;
+                                text-decoration: none;
+
+                                @include ar {
+                                    direction: ltr;
+                                }
                             }
                         }
                     }
@@ -283,6 +297,7 @@
                 @include ar {
                     left: unset;
                     right: -55px;
+
                     @media (max-width : 767px) {
                         margin-inline: auto;
                         margin-top: 25px;
@@ -353,21 +368,23 @@
     }
 }
 
-.faq-contact{
-    .faq-contact-h3{
+.faq-contact {
+    .faq-contact-h3 {
         color: #ED2024;
         font-size: 27px;
         font-weight: 700;
         font-family: Museo700normal;
         text-align: center;
     }
-    .faq-contact-p{
+
+    .faq-contact-p {
         color: #000;
         font-family: Museo700normal;
         margin-bottom: 36px;
         font-size: 32px;
         text-align: center;
-        @media(max-width: 767px){
+
+        @media(max-width: 767px) {
             font-size: 25px;
         }
     }

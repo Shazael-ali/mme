@@ -1,2 +1,0 @@
-import{d as e,k as o,l as s,p as n}from"./m597d4b2d54932809.f0ba9a4b.js";import{_ as r}from"./_plugin-vue_export-helper.c27b6911.js";const a=e({inheritAttrs:!1,__name:"CloseButton",setup(l){return(t,p)=>(o(),s("button",n({type:"button",class:"btn-close","aria-label":"Close"},t.$attrs),null,16))}}),u=r(a,[["__file","CloseButton.vue"]]);export{u as C};
-//# sourceMappingURL=CloseButton.bc90b677.js.map

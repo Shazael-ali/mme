@@ -159,18 +159,16 @@
     }
     .latest-event-main{
         .latest-event-main-row{  
+            @media(max-width : 767px){
+                gap: 24px;
+            }
             .event-col {
                 margin: auto;
-    
                 .event {
                     border: 1px solid #00000045;
                     border-radius: 9px;
                     padding: 12px;
                     position: relative;
-                    //transition: transform 0.45s ease-in-out;
-    
-    
-    
                     a {
                         position: absolute;
                         width: 100%;
