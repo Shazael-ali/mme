@@ -85,12 +85,6 @@
       "_md43055e92a0a2c28.c9bf0f92.js"
     ]
   },
-  "_m4a87cbde3e6f94c6.c9ce1009.js": {
-    "file": "chunk/m4a87cbde3e6f94c6.c9ce1009.js",
-    "imports": [
-      "_md43055e92a0a2c28.b8dca3f4.js"
-    ]
-  },
   "_m4b0a411a2715d124.59c4217e.js": {
     "file": "chunk/m4b0a411a2715d124.59c4217e.js"
   },
@@ -122,12 +116,6 @@
   },
   "_mce6bbeab96db2519.4ed993c7.js": {
     "file": "chunk/mce6bbeab96db2519.4ed993c7.js"
-  },
-  "_md43055e92a0a2c28.b8dca3f4.js": {
-    "file": "chunk/md43055e92a0a2c28.b8dca3f4.js",
-    "imports": [
-      "_m7ff43e3c2ceb3da7.2ce652f4.js"
-    ]
   },
   "_md43055e92a0a2c28.c9bf0f92.js": {
     "file": "chunk/md43055e92a0a2c28.c9bf0f92.js",
@@ -340,6 +328,22 @@
     ],
     "isEntry": true,
     "src": "resources/js/tiers/website/startup/Homeservices.ts"
+  },
+  "resources/js/tiers/website/startup/Lang.ts": {
+    "file": "apps/lang.9084a20e.js",
+    "imports": [
+      "_app.cb94a2fa.js",
+      "_m597d4b2d54932809.f0ba9a4b.js",
+      "__plugin-vue_export-helper.c27b6911.js",
+      "_m0361d74c90921ad7.bdc0da0e.js",
+      "_m3f30a9aba5a92860.71ba0ef2.js",
+      "_mf8968d6d9044cb78.3971ca39.js",
+      "_m05d145dba0ac72e9.bc6224ec.js",
+      "_m68705abf88c5baf4.ed13f6a4.js",
+      "_m502f33b25d7248f3.0d4ec741.js"
+    ],
+    "isEntry": true,
+    "src": "resources/js/tiers/website/startup/Lang.ts"
   },
   "resources/js/tiers/website/startup/Langselector.ts": {
     "file": "apps/langselector.c4bfffed.js",

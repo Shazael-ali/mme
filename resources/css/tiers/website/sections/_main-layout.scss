@@ -270,13 +270,13 @@
                 width: 67px;
                 height: 55px;
                 font-size: 18px;
-                background-size: 35% 40%;
+                background-size: 23px 23px;
               }
 
               color: white;
               background: transparent;
               border: 0px;
-              width: 49px;
+              width: 55px;
               height: 35px;
               margin-left: 13px;
               text-align: right;
@@ -285,7 +285,7 @@
               justify-content: end;
               background: url("#{$imagesPath}/Frame.svg") no-repeat left center;
               font-size: 12px;
-              background-size: 35% 50%;
+              background-size: 17px 17px;
               background-position-x: 24%;
             }
 
@@ -305,20 +305,20 @@
               button {
                 @media (max-width: 991px) {
                   font-size: 18px;
-                  background-size: auto 22px;
-                  width: 54px;
+                  background-size: 23px 23px;
+                  width: 67px;
                   margin-left: 6px;
                 }
 
                 background: url("#{$imagesPath}/Frame.svg") no-repeat left center;
                 font-size: 12px;
-                background-size: auto 17px;
-                background-position-x: 6px;
+                background-size: 17px 17px;
+                background-position-x: 24%;
                 display: flex;
                 justify-content: end;
                 color: #fff;
                 border: 0px;
-                width: 47px;
+                width: 55px;
                 height: 35px;
                 align-items: center;
               }
@@ -497,7 +497,7 @@
                   justify-content: end;
                   background: url("#{$imagesPath}/Frame.svg") no-repeat left center;
                   font-size: 12px;
-                  background-size: auto 50%;
+                  background-size: 17px 17px;
                   background-position-x: 24%;
                 }
 
@@ -534,6 +534,7 @@
                     height: 35px;
                     align-items: center;
                   }
+
                 }
               }
             }
@@ -690,7 +691,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            width: 100%;
+            width: 50%;
           }
 
           height: 100%;
@@ -698,7 +699,7 @@
 
           .col-h {
             @media (max-width: 991px) {
-              text-align: center;
+             // text-align: center;
             }
 
             color: white;
@@ -710,12 +711,12 @@
 
           .loca {
             @media (max-width: 991px) {
-              text-align: center;
+             // text-align: center;
             }
 
             @media (max-width: 767px) {
               width: 68%;
-              text-align: center;
+             // text-align: center;
             }
 
             color: white;

@@ -16,6 +16,9 @@
         height: 36vw;
         max-height: 700px;
         border-radius: 20px;
+        @media ( max-width : 767px){
+            height: auto;
+        }
     }
     .data-event-details {
         margin-bottom: 12px;
@@ -23,10 +26,25 @@
         justify-content: space-between;
         margin-top: 45px;
         padding-inline: 16px;
+        @media(max-width : 767px){
+            gap: 12px;
+            margin-top: 25px;
+        }
         .event-details-location {
             font-size: 22px;
             min-width: 50%;
             width: fit-content;
+            @media(max-width: 767px){
+                font-size: 18px;
+                width: unset;
+                min-width: unset;
+            }
+            svg{
+                @media(max-width: 767px){
+                    width: 24px;
+                    height: 24px;
+                }
+            }
         }
 
         .event-details-date {
@@ -35,6 +53,22 @@
             text-align: right;
             max-width: 50%;
             width: fit-content;
+            @media(max-width:767px){
+                font-size: 18px;
+                width: unset;
+                max-width: unset;
+                direction: ltr;
+                text-align: unset;
+                @include ar {
+                    direction: rtl;
+                }
+            }
+            svg{
+                @media(max-width: 767px){
+                    width: 24px;
+                    height: 24px;
+                }
+            }
         }
     }
     .triangle-main-details-event-2{

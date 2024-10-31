@@ -142,6 +142,8 @@
 		</div>
 		{{ content | raw }}
 </main>
+
+
 <footer class="footer-wrapper">
 	<div class="container">
 		<div class=" main-row">
@@ -191,7 +193,7 @@
 					{{ "News" | t | link("/default/content", {id: 'cms.contents.default.news '})}}
 				</div>
 			</div>
-			<div class="locat-col col col-lg-3 col-md-4 col-12">
+			<div class="locat-col col col-lg-3 col-md-4 col-6">
 				{% contents type="home" limit=1 sort="position" %}
 				{% for content in contents %}
 				<div class="col-h">{{content.local.footeroffice}}</div>
@@ -213,6 +215,22 @@
 					{% endcontent %}
 				</a>
 			</div>
+
+			<div class="faq-col col col-lg-2 col-6">
+				{% contents type="home" limit=1 sort="position" %}
+				{% for content in contents %}
+				<div class="col-h">
+					{{ content.local.footerfaq | t | link("/default/content", {type : 'faq'})}}
+				</div>
+				<div class="page">
+					{{ content.local.terms | t | link("/default/content", {id : 'cms.contents.default.terms'})}}
+				</div>
+				<div class="page">
+					{{ content.local.privacy | t | link("/default/content", {id : 'cms.contents.default.privacy'})}}
+				</div>
+				{% endfor %}
+				{% endcontents %}
+			</div>
 			<div class="media-col col col-lg-3 col-6">
 				{% contents type="home" limit=1 sort="position" %}
 				{% for content in contents %}
@@ -223,7 +241,6 @@
 				{% endcontents %}
 				{% content "cms.contents.default.contactus" %}
 				<div class="row-media">
-
 					{% if content.insta %}
 					<a href={{content.insta}} target="_blank" class="media-icon">
 						<svg width="21" height="21" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -301,22 +318,6 @@
 
 				</div>
 				{% endcontent %}
-
-			</div>
-			<div class="faq-col col col-lg-2 col-6">
-				{% contents type="home" limit=1 sort="position" %}
-				{% for content in contents %}
-				<div class="col-h">
-					{{ content.local.footerfaq | t | link("/default/content", {type : 'faq'})}}
-				</div>
-				<div class="page">
-					{{ content.local.terms | t | link("/default/content", {id : 'cms.contents.default.terms'})}}
-				</div>
-				<div class="page">
-					{{ content.local.privacy | t | link("/default/content", {id : 'cms.contents.default.privacy'})}}
-				</div>
-				{% endfor %}
-				{% endcontents %}
 			</div>
 		</div>
 		<div class="white-line"></div>
