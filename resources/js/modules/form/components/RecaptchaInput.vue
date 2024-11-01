@@ -1,6 +1,5 @@
 <script lang="ts">
 declare var window: any;
-
 const load = () => {
     const url = 'https://www.google.com/recaptcha/api.js';
     let script: any = document.querySelector(`script[src="${url}"]`);
@@ -10,11 +9,9 @@ const load = () => {
         script.src = url;
         document.head.appendChild(script);
     }
-
     if (typeof window.grecaptcha === 'undefined') {
         window.grecaptcha = {};
     }
-
     window.grecaptcha.ready = (cb) => {
         if (typeof window.grecaptcha === 'undefined') {
             // window.__grecaptcha_cfg is a global variable that stores reCAPTCHA's
@@ -28,53 +25,49 @@ const load = () => {
         }
     }
 }
-
 load();
 </script>
 <script setup lang="ts">
-import { isDark } from '@/modules/theme';
 import { onMounted, ref } from 'vue';
 import { Field } from '../lib/field';
 import { RecaptchaRule } from '../rules/recaptcha';
 import FieldWrapper, { GroupSlots } from './base/FieldWrapper.vue';
 import { metadata } from '../../../lib/metadata';
-
 defineOptions({
     inheritAttrs: false,
 });
-
 defineSlots<GroupSlots>();
-
 type Props = {
     field: Field;
 };
 const props = defineProps<Props>();
-
 const { field } = props;
-
 const container = ref<any>(null);
 const recaptcha = ref<any>(null);
-
+const update = (token: string) => {
+    field.update(token);
+};
 onMounted(() => {
     window.grecaptcha?.ready?.(() => {
         recaptcha.value = window.grecaptcha?.render?.(container.value, {
             sitekey: metadata()?.recaptchaSiteKey,
             theme: 'light',
+            callback: (token: string) => update(token),
         });
         const rule = RecaptchaRule.assign(field);
         field.parent.validationRules.push(rule);
         rule.widget = recaptcha.value
     });
 })
-
 </script>
 <template>
     <FieldWrapper :field="field" no-label>
         <template v-for="(_, slot) in $slots" v-slot:[slot]="scope">
-            <slot :name="slot" v-bind="{ ...scope }" />
+            <slot :name="slot" v-bind="{ ...scope }"/>
         </template>
         <template #="{ id }">
-            <div :id="id" ref="container"></div>
+            <div :id="id" ref="container">
+            </div>
         </template>
     </FieldWrapper>
 </template>

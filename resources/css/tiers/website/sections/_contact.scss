@@ -228,8 +228,10 @@
                 }
 
                 .phone-mail-row-wrap {
+                    display: flex;
                     @media(max-width : 767px) {
                         width: fit-content;
+                        flex-direction: column;
                     }
 
                     .phone-mail-col {

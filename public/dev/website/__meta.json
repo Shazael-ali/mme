@@ -8,37 +8,10 @@
       "_m05d145dba0ac72e9.7b7f181b.js"
     ]
   },
-  "_Button.6a7156f5.js": {
-    "file": "chunk/Button.6a7156f5.js",
-    "imports": [
-      "_m502f33b25d7248f3.0d4ec741.js",
-      "_m597d4b2d54932809.f0ba9a4b.js",
-      "__plugin-vue_export-helper.c27b6911.js",
-      "_m05d145dba0ac72e9.bc6224ec.js"
-    ]
-  },
-  "_CloseButton.bc90b677.js": {
-    "file": "chunk/CloseButton.bc90b677.js",
-    "imports": [
-      "_m597d4b2d54932809.f0ba9a4b.js",
-      "__plugin-vue_export-helper.c27b6911.js"
-    ]
-  },
   "_CloseButton.d80a833b.js": {
     "file": "chunk/CloseButton.d80a833b.js",
     "imports": [
       "_m597d4b2d54932809.652129af.js",
-      "__plugin-vue_export-helper.c27b6911.js"
-    ]
-  },
-  "_EditorView.cba6b9b5.js": {
-    "file": "chunk/EditorView.cba6b9b5.js",
-    "imports": [
-      "_m502f33b25d7248f3.0d4ec741.js",
-      "_strings.61d55b75.js",
-      "_m4b0a411a2715d124.59c4217e.js",
-      "_m597d4b2d54932809.f0ba9a4b.js",
-      "_m05d145dba0ac72e9.bc6224ec.js",
       "__plugin-vue_export-helper.c27b6911.js"
     ]
   },
@@ -50,15 +23,6 @@
       "_m4b0a411a2715d124.59c4217e.js",
       "_m597d4b2d54932809.652129af.js",
       "_m05d145dba0ac72e9.7b7f181b.js",
-      "__plugin-vue_export-helper.c27b6911.js"
-    ]
-  },
-  "_More.2adea393.js": {
-    "file": "chunk/More.2adea393.js",
-    "imports": [
-      "_m597d4b2d54932809.f0ba9a4b.js",
-      "_m05d145dba0ac72e9.bc6224ec.js",
-      "_m68705abf88c5baf4.ed13f6a4.js",
       "__plugin-vue_export-helper.c27b6911.js"
     ]
   },
@@ -87,40 +51,11 @@
       "_m7ff43e3c2ceb3da7.2ce652f4.js"
     ]
   },
-  "_api.a6c5a3b4.js": {
-    "file": "chunk/api.a6c5a3b4.js",
-    "imports": [
-      "_mb65ad4d611c0eddb.0a6fdf21.js",
-      "_CloseButton.bc90b677.js",
-      "_m597d4b2d54932809.f0ba9a4b.js",
-      "_m05d145dba0ac72e9.bc6224ec.js",
-      "_m68705abf88c5baf4.ed13f6a4.js",
-      "__plugin-vue_export-helper.c27b6911.js",
-      "_m502f33b25d7248f3.0d4ec741.js",
-      "_m7ff43e3c2ceb3da7.2ce652f4.js"
-    ]
-  },
-  "_app.cb94a2fa.js": {
-    "file": "chunk/app.cb94a2fa.js",
-    "imports": [
-      "_m0361d74c90921ad7.bdc0da0e.js",
-      "_m502f33b25d7248f3.0d4ec741.js"
-    ]
-  },
   "_app.de4abf03.js": {
     "file": "chunk/app.de4abf03.js",
     "imports": [
       "_m0361d74c90921ad7.bef31084.js",
       "_m502f33b25d7248f3.b784527e.js"
-    ]
-  },
-  "_m0361d74c90921ad7.bdc0da0e.js": {
-    "file": "chunk/m0361d74c90921ad7.bdc0da0e.js",
-    "imports": [
-      "_m3f30a9aba5a92860.71ba0ef2.js",
-      "_mf8968d6d9044cb78.3971ca39.js",
-      "_m05d145dba0ac72e9.bc6224ec.js",
-      "_m597d4b2d54932809.f0ba9a4b.js"
     ]
   },
   "_m0361d74c90921ad7.bef31084.js": {
@@ -134,12 +69,6 @@
   },
   "_m05d145dba0ac72e9.7b7f181b.js": {
     "file": "chunk/m05d145dba0ac72e9.7b7f181b.js",
-    "imports": [
-      "_m68705abf88c5baf4.ed13f6a4.js"
-    ]
-  },
-  "_m05d145dba0ac72e9.bc6224ec.js": {
-    "file": "chunk/m05d145dba0ac72e9.bc6224ec.js",
     "imports": [
       "_m68705abf88c5baf4.ed13f6a4.js"
     ]
@@ -159,13 +88,6 @@
   "_m4b0a411a2715d124.59c4217e.js": {
     "file": "chunk/m4b0a411a2715d124.59c4217e.js"
   },
-  "_m502f33b25d7248f3.0d4ec741.js": {
-    "file": "chunk/m502f33b25d7248f3.0d4ec741.js",
-    "imports": [
-      "_m597d4b2d54932809.f0ba9a4b.js",
-      "_m68705abf88c5baf4.ed13f6a4.js"
-    ]
-  },
   "_m502f33b25d7248f3.b784527e.js": {
     "file": "chunk/m502f33b25d7248f3.b784527e.js",
     "imports": [
@@ -177,13 +99,6 @@
     "file": "chunk/m597d4b2d54932809.652129af.js",
     "imports": [
       "_m05d145dba0ac72e9.7b7f181b.js",
-      "_m68705abf88c5baf4.ed13f6a4.js"
-    ]
-  },
-  "_m597d4b2d54932809.f0ba9a4b.js": {
-    "file": "chunk/m597d4b2d54932809.f0ba9a4b.js",
-    "imports": [
-      "_m05d145dba0ac72e9.bc6224ec.js",
       "_m68705abf88c5baf4.ed13f6a4.js"
     ]
   },
@@ -376,7 +291,7 @@
     "src": "resources/js/tiers/website/startup/Faq_v2.ts"
   },
   "resources/js/tiers/website/startup/Form.ts": {
-    "file": "apps/form.7ec80818.js",
+    "file": "apps/form.79074ce2.js",
     "imports": [
       "_app.de4abf03.js",
       "_m502f33b25d7248f3.b784527e.js",

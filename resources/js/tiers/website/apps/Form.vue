@@ -68,20 +68,22 @@ class email extends Model {
 const [model, newModel, destroyModel] = createModel<email>(email);
 
 const send = () => {
-
   model.value?.validate().then((valid) => {
-
     if (valid) {
-
       const formData = { ...model.value?.data };
+      console.log('Sending formData:', formData); 
       api()
         .post("/form/send-form", { formData })
         .then((res) => {
+          console.log('Response:', res); 
           successToast(translate("Message Sended"));
           destroyModel();
           nextTick(() => {
             newModel();
           });
+        })
+        .catch(error => {
+          console.error('Error:', error); 
         });
     }
   });

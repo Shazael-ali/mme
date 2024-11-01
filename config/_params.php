@@ -10,5 +10,6 @@ return function () {
         'senderEmail' => env('EMAIL_SYSTEM_RECEIVE'),
         'senderName' => env('EMAIL_SENDER_NAME'),
         //'googleMapsApiKey' => env('GOOGLE_MAPS_API_KEY'),
+        'recaptchaSecretKey' => env('RECAPTCHA_SECRETE_KEY'),
     ];
 };
