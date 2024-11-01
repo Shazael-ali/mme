@@ -40,28 +40,59 @@
 				</div>
 			</div>
 			<div class="col-5 col-lg-4 col-lang">
+
 				{{ "Contact Us" | t | link("/default/contactus")}}
+
 				<div class="lang-select">
 					{% if language() == "ar" %}
 					<button class="selected-lang" style="justify-content:start ; 
 	                                      margin-left:0px;
-	                                      margin-right:13px ; "> ع</button>
+	                                      margin-right:13px ; "> 
+										  <div class="lang-current">ع</div>
+										  <img class="fram-svg-img" src='{{ 'images/Frame.svg' | alias }}'> 
+					</button>
 
 					<div class="dropdown" style="right:unset ; left:4px ; ">
 
 						<button href={{ url.current({language: "en" }) }} class="en"
-							style="justify-content:start; ">En</button>
+							style="justify-content:start; ">
+							<div class="lang-current">
+								En
+							</div>
+							<img class="fram-svg-img" src='{{ 'images/Frame.svg' | alias }}'> 
+						</button>
 						<button href={{ url.current({language: "ar" }) }} class="ar"
-							style="height: 0px ; overflow:hidden ; padding:0px; justify-content:start; "> ع</button>
+							style="height: 0px ; overflow:hidden ; padding:0px; justify-content:start; ">
+							 <div class="lang-current">
+								ع</div>
+							<img class="fram-svg-img" src='{{ 'images/Frame.svg' | alias }}'> 
+						</button>
 
 					</div>
 
 					{% else %}
-					<button class="selected-lang">En</button>
+					<button class="selected-lang">
+						<div class="lang-current">
+							En
+						</div>
+						<img class="fram-svg-img" src='{{ 'images/Frame.svg' | alias }}'>
+					</button>
+
 					<div class="dropdown">
+
 						<button href={{ url.current({language: "en" }) }} class="en"
-							style="height: 0px ; overflow:hidden ; padding:0px; ">En</button>
-						<button href={{ url.current({language: "ar" }) }} class="ar">ع</button>
+							style="height: 0px ; overflow:hidden ; padding:0px; ">
+							<div class="lang-current">
+								En
+							</div>
+							<img class="fram-svg-img" src='{{ 'images/Frame.svg' | alias }}'>
+						</button>
+						<button href={{ url.current({language: "ar" }) }} class="ar"> 
+							<div class="lang-current">
+								ع</div>
+							<img class="fram-svg-img" src='{{ 'images/Frame.svg' | alias }}'>  
+						</button>
+
 					</div>
 					{% endif %}
 				</div>

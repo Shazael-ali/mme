@@ -283,10 +283,20 @@
               align-items: center;
               display: flex;
               justify-content: end;
-              background: url("#{$imagesPath}/Frame.svg") no-repeat left center;
+              //background: url("#{$imagesPath}/Frame.svg") no-repeat left center;
               font-size: 12px;
               background-size: 17px 17px;
               background-position-x: 24%;
+              gap : 8px;
+              background-color: transparent;
+              .lang-current{
+                font-size: 18px;
+                color: white;
+              }
+              .fram-svg-img{
+                width:20px;
+                height : 20px ; 
+              }
             }
 
             .dropdown {
@@ -307,10 +317,11 @@
                   font-size: 18px;
                   background-size: 23px 23px;
                   width: 67px;
-                  margin-left: 6px;
+                  margin-right: 0px;
+                  margin-left: 0;
                 }
 
-                background: url("#{$imagesPath}/Frame.svg") no-repeat left center;
+                //background: url("#{$imagesPath}/Frame.svg") no-repeat left center;
                 font-size: 12px;
                 background-size: 17px 17px;
                 background-position-x: 24%;
@@ -321,6 +332,16 @@
                 width: 55px;
                 height: 35px;
                 align-items: center;
+                gap: 8px;
+                background-color: transparent;
+                .lang-current{
+                  font-size: 18px;
+                  color: white;
+                }
+                .fram-svg-img{
+                  width:20px;
+                  height : 20px ; 
+                }
               }
             }
           }
@@ -499,6 +520,7 @@
                   font-size: 12px;
                   background-size: 17px 17px;
                   background-position-x: 24%;
+                 // gap: 6px;
                 }
 
                 .dropdown {
@@ -942,7 +964,9 @@
     left: 0;
     right: unset;
   }
-
+  .selected-lang{
+    width: 60px !important;
+  }
   .dropdown {
     button {
       background-position-x: 3px !important;
@@ -950,6 +974,8 @@
       @media (max-width: 767px) {
         width: 60px !important;
         background-position-x: 0px !important;
+        margin-left: 6px;
+        margin-left: 0;
       }
     }
   }

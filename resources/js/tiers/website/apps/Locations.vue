@@ -147,12 +147,13 @@ onMounted(async () => {
             <div class="location-card-row row">
 
                 <div class="location-card row" v-for="branch in searchResultBranches" :key="branch.id">
-                    <div class="loca-card-title-row row">
-                        <div class="loca-card-title col-12">
-                            {{ branch.local.title }}
-                        </div>
-                    </div>
+
                     <div class="location-card-desc col-md-6 col-12">
+                        <div class="loca-card-title-row row">
+                            <div class="loca-card-title col-12">
+                                {{ branch.local.title }}
+                            </div>
+                        </div>
                         <div class="loca-card-data">
                             <div class="loca-card-data-row" @click="goToMap(branch)">
                                 <svg class="loca-card-svg" width="60" height="20" viewBox="0 0 24 24" fill="none"
@@ -236,9 +237,11 @@ onMounted(async () => {
         right: 0;
         background: white;
         margin-top: -22vw;
-        @media(max-width: 767px){
-            padding-top : 17px ; 
+
+        @media(max-width: 767px) {
+            padding-top: 17px;
         }
+
         .location-search {
             margin-bottom: 35px;
             text-align: center;
@@ -307,7 +310,23 @@ onMounted(async () => {
 
             .location-card {
                 margin-inline: auto;
-                .loca-card-title-row {
+
+
+
+                .location-card-desc {
+                    @media(max-width: 767px) {
+                        padding-inline: 0;
+                        justify-content: start;
+                        gap: 12px;
+                    }
+
+                    display: flex;
+                    flex-wrap: wrap;
+                    justify-content: space-between;
+                    gap: 12px;
+                    height: fit-content;
+
+                    .loca-card-title-row {
                         padding-block: 16px;
                         justify-content: space-between;
                         width: 100%;
@@ -352,22 +371,13 @@ onMounted(async () => {
                             transform: translate(-100%);
                             z-index: 0;
                         }
-                }
-                .location-card-desc {
-                    @media(max-width: 767px) {
-                        padding-inline: 0;
-                        justify-content: start;
-                        gap: 12px;
                     }
-                    display: flex;
-                    flex-wrap: wrap;
-                    justify-content: space-between;
-                    gap: 12px;
-                    height: fit-content;
+
                     .loca-card-data {
                         display: flex;
                         flex-direction: column;
                         gap: 12px;
+
                         .loca-card-data-row {
                             display: flex;
                             align-items: center;
@@ -422,7 +432,7 @@ onMounted(async () => {
 
                         @media (max-width: 767px) {
                             margin-top: 24px;
-                            margin-bottom: 24px ; 
+                            margin-bottom: 24px;
                         }
                     }
                 }
@@ -430,7 +440,9 @@ onMounted(async () => {
                 .location-card-pic-col {
                     position: relative;
                     overflow: hidden;
-                    max-height: 350px;
+                    max-height: 375px;
+                    padding-top: 24px;
+
                     @media(max-width: 767px) {
                         padding: 0;
                         height: 250px;
@@ -496,5 +508,4 @@ onMounted(async () => {
     100% {
         transform: translateX(100%);
     }
-}
-</style>
+}</style>
