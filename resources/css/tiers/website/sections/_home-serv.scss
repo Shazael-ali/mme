@@ -88,6 +88,16 @@
           text-decoration: none;
           color: #ffd500;
           font-family: Museo300normal;
+          a{
+            text-decoration: none;
+            color: #ffd500;
+            font-family: Museo300normal;
+          }
+          svg{
+            @include ar {
+              transform: rotate(180deg);
+            }
+          }
         }
         &.active {
           .yellow-line {

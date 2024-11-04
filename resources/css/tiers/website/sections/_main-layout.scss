@@ -78,7 +78,7 @@
     width: 0%;
     height: 100%;
     z-index: 444;
-    overflow: hidden;
+    overflow: scroll;
     transition: width 0.6s ease-in-out;
     background: linear-gradient(to bottom, white, white, #ffd500);
 
@@ -779,6 +779,9 @@
             margin-bottom: 22px;
             font-family: Museo500normal;
             text-align: center;
+            @media(max-width : 767px){
+              margin-bottom: 10px;
+            }
           }
 
           .row-media {

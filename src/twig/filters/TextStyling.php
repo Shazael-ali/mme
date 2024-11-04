@@ -34,8 +34,8 @@ class TextStyling extends TwigFilter
             '/\/italic\//' => '<i>',
             '/\/enditalic\//' => '</i>',
             
-            '/\/redpart\//' => '<span style=" color: #da291c; font-weight: bold;">',
-            '/\/endredpart\//' => '</span>'
+            '/\/boldpart\//' => '<span style=" font-weight: bolder ;">',
+            '/\/endboldpart\//' => '</span>'
         ];
     
         foreach ($replacements as $pattern => $replacement) {

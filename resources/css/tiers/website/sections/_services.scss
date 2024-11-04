@@ -194,7 +194,7 @@
 
                 .our-serv-name {
                     background-color: #fed500;
-                    font-family: 'Museo500normal';
+                    font-family: Museo500normal;
                     font-size: 21px;
                     width: 70%;
                     padding-block: 7px;
@@ -211,6 +211,9 @@
                     -webkit-line-clamp: 1;
                     -webkit-box-orient: vertical;
                     overflow-y: hidden;
+                    @media(max-width : 767px){
+                        font-size: 17px;
+                    }
                 }
 
                 &:hover {

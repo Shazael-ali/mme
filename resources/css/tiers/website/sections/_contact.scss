@@ -96,6 +96,10 @@
                     @include ar {
                         direction: ltr;
                     }
+                    @media (max-width : 767px){
+                        padding-bottom: 20px;
+                        justify-content: space-between;
+                    }
 
                     .c-card-svg-cont {
                         margin-bottom: 16px;
@@ -129,6 +133,14 @@
 
                         .media-icon {
                             text-decoration: none;
+                            .media-icon-svg{
+                                width: 18px ;
+                                height: 24px ;
+                                @media ( max-width : 767px ){
+                                    width: 32px;
+                                    height: 32px;
+                                }
+                            }
                         }
                     }
                 }
