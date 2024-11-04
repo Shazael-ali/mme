@@ -505,7 +505,7 @@
                 margin-top: auto;
                 position: relative;
 
-                .selected-lang {
+                .selected-lang2 {
                   color: white;
                   background: transparent;
                   border: 0px;
@@ -966,6 +966,9 @@
   }
   .selected-lang{
     width: 60px !important;
+  }
+  .selected-lang2{
+    width: 46px !important;
   }
   .dropdown {
     button {

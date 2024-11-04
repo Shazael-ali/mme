@@ -131,7 +131,7 @@
       overflow: hidden;
       padding: 0;
       height: auto;
-
+      max-height: 650px;
       @include ar {
         border-radius: 0px 24px 24px 0px;
       }

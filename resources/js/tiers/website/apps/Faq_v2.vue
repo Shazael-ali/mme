@@ -98,22 +98,52 @@ onMounted(() => {
         padding: 0px;
         cursor: pointer;
         color: black;
+
         @media (max-width : 767px) {
             align-items: center;
+        }
+
+        .quest_v2-icon {
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: top;
+            transition: transform 0.5s ease-in-out;
+            color: black;
+
+            svg {
+                @media (max-width: 991px) {
+                    width: 41px;
+                    height: 37px;
+                }
+
+                @media (max-width: 767px) {
+                    width: 40px;
+                    height: 40px;
+                }
+
+                @include ar {
+                    transform: rotate(180deg);
+                }
+            }
         }
 
         &.active {
             .quest_v2-icon {
                 color: #ffd500;
                 transform: rotate(90deg);
+                @include ar {
+                    transform: rotate(-90deg);
+                }
 
             }
         }
 
         .quest_v2-1 {
             @media (max-width: 991px) {
-               // font-size: 4.5vw;
+                // font-size: 4.5vw;
                 text-align: left;
+
                 @include ar {
                     text-align: right;
                 }
@@ -129,28 +159,7 @@ onMounted(() => {
             color: black;
         }
 
-        .quest_v2-icon {
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: top;
-            transition: transform 0.5s ease-in-out;
-            color: black;
-            @include ar {
-                transform: rotate(180deg);
-            }
 
-            svg {
-                @media (max-width: 991px) {
-                    width: 41px;
-        height: 37px;
-                }
-                @media (max-width: 767px){
-                    width: 40px;
-                    height: 40px;
-                }
-            }
-        }
     }
 
     .answV2er {
@@ -159,9 +168,10 @@ onMounted(() => {
         }
 
         @media (max-width: 991px) {
-           // font-size: 3vw;
+            // font-size: 3vw;
         }
-        @media (max-width: 767px){
+
+        @media (max-width: 767px) {
             width: 80%;
         }
 
@@ -173,5 +183,4 @@ onMounted(() => {
         height: 0px;
         width: 50%;
     }
-}
-</style>
+}</style>

@@ -67,6 +67,7 @@ function imageLoaded() {
 </template>
 
 <style scoped lang="scss">
+@import "@scss/bootstrap";
 .card {
     position: absolute;
     top: 0;
@@ -184,6 +185,9 @@ function imageLoaded() {
                 font-size: 2vw;
                 font-family: Museo700normal;
                 margin-bottom: 2px;
+                @include ar {
+                    text-align: unset;
+                }
             }
 
             .second-part {

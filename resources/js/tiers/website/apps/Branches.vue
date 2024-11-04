@@ -17,6 +17,7 @@ const numberBranches = ref<number>(0);
 const state = ref<string | null>(null);
 const highestPointLb = ref<number>(0);
 const MobilePointLb = ref<number>(0);
+const ViewWidth = ref<number>(0); 
 
 const fetchBranches = () => {
     let apiUrl = `/branches?expand=local&sort=position,local.titl&lang=${props.lang}`;
@@ -26,6 +27,7 @@ const fetchBranches = () => {
     });
 
 };
+
 const formatDistrictName = (id: string): string => {
     const words = id.replace(/[^a-zA-Z-_]/g, '').split(/[-_]/);
     return words
@@ -43,7 +45,9 @@ const filterBranches = (txt: string) => {
     numberBranches.value = filteredBranches.value.length;
 };
 const isClickable = ref(true);
-
+function calculateVW(vw) {
+  return (window.innerWidth * vw) / 100;
+}
 const handleDistrictClick = (event: Event) => {
     if (!isClickable.value) {
         return;
@@ -101,7 +105,8 @@ const handleDistrictClick = (event: Event) => {
 
 
             } else {
-                districtName.style.width = '400px';
+                ViewWidth.value = calculateVW(22); 
+                districtName.style.width = `${ViewWidth.value}px`;
             }
 
             districtText.textContent = formattedName;
@@ -163,7 +168,8 @@ const defaultDistrict = () => {
             MobilePointLb.value = y-highestPointLb.value;
             districtName.style.width = `${ MobilePointLb.value + 32 }px`;
         } else {
-            districtName.style.width = '400px';
+            ViewWidth.value = calculateVW(22); 
+            districtName.style.width = `${ViewWidth.value}px`;
         }
         districtText.textContent = formattedName;
     }
