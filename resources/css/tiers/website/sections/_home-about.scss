@@ -1,7 +1,9 @@
 .homeabout-cont{
     @media (max-width: 767px) {
-        min-height: fit-content;
+        height: fit-content;
         margin-bottom: 100px;
+        min-height: unset;
+        position: unset ;
     }
     position: relative;
     height: 37vw;
@@ -34,7 +36,7 @@
                 font-size: clamp(19px, 1.9vw, 46px);
                 font-weight: bolder;
                 margin-bottom: 1.8vw;
-                font-family: 'Museo500normal';
+                font-family: Museo500normal;
             }
             .desc-p{
                 @media (max-width: 767px) {
@@ -62,7 +64,7 @@
                 width: 13vw;
                 height: 3vw;
                 border-radius: 5px;
-                font-family: 'Museo300normal';
+                font-family: Museo300normal;
                 font-size: clamp(14px, 1vw, 28px);
                 color: black !important;
                 position: relative;
