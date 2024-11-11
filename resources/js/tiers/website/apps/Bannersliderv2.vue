@@ -171,7 +171,7 @@ onUnmounted(() => {
             background-size: 100% 100% !important;
             padding-left: 0px;
             padding-top: 135vw;
-            background: linear-gradient(90deg, rgba(0,0,0,0.5242471988795518) 100%, rgba(0,212,255,1) 100%);
+            //background: linear-gradient(90deg, rgba(0,0,0,0.5242471988795518) 100%, rgba(0,212,255,1) 100%);
         }
         height: 100%;
         width: 100%;

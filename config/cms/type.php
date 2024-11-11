@@ -13,10 +13,10 @@ return [
         'name' => 'home-security',
         'label' => 'Home Security',
     ],
-    [
-        'name' => 'why',
-        'label' => 'Why Us',
-    ],
+    // [
+    //     'name' => 'why',
+    //     'label' => 'Why Us',
+    // ],
     [
         'name' => 'about-values',
         'label' => 'Our Values',
