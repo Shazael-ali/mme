@@ -27,6 +27,11 @@ const fetchFaqs = () => {
     });
 };
 
+const formatDescription = (description: string | undefined) => {
+  if (!description) return '';
+  return description.replace(/\/nextline\//g, '<br>');
+};
+
 const toggleFaq = (index: number) => {
     const answerElement = document.querySelector(`[data-faq-index="${index}"]`) as HTMLElement;
 
@@ -59,9 +64,10 @@ onMounted(() => {
                 </svg>
             </div>
         </button>
-        <div class="answV2er" :data-faq-index="index" :style="{ height: heights[index] || '0px' }">
-            {{ faq.local.excerpt }}
-            <div class="answV2-space"></div>
+        <div class="answV2er" 
+            :data-faq-index="index" 
+            :style="{ height: heights[index] || '0px' }"
+            v-html="formatDescription(faq.local.excerpt)">
         </div>
     </div>
 </template>
@@ -181,6 +187,7 @@ onMounted(() => {
         transition: height 0.5s ease-in-out;
         padding: 0px 0;
         height: 0px;
-        width: 50%;
+        width: 100%;
     }
-}</style>
+}
+</style>
