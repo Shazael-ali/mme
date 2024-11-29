@@ -1,0 +1,125 @@
+<section class="sectors">
+    {% content "cms.contents.default.sector" %}
+    <div class="sectors-main" style="background-image: url('{{ content.img.url }}');">
+        <div class="sectors-main-cont">
+            <h1 class="sectors-h">
+                {{content.local.head | styletext}}
+            </h1>
+            <p class="sectors-p">
+                {{content.local.excerpt | styletext}}
+            </p>
+            <div class="sectors-row row">
+
+                <div class="sector-col col-lg-3 col-md-3 col-12">
+                    <div class="sector row">
+                        <img src="{{content.sec1img.url}}" class="sector-icon col-4">
+                        <p class="sector-text col-8">
+                            {{content.local.sec1name}}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="sector-col col-lg-3 col-md-3 col-12">
+                    <div class="sector row">
+                        <img src="{{content.sec2img.url}}" class="sector-icon col-4">
+                        <p class="sector-text col-8">
+                            {{content.local.sec2name}}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="sector-col col-lg-3 col-md-3 col-12">
+                    <div class="sector row">
+                        <img src="{{content.sec3img.url}}" class="sector-icon col-4">
+                        <p class="sector-text col-8">
+                            {{content.local.sec3name}}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="sector-col col-lg-3 col-md-3 col-12">
+                    <div class="sector row">
+                        <img src="{{content.sec4img.url}}" class="sector-icon col-4">
+                        <p class="sector-text col-8">
+                            {{content.local.sec4name}}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="sector-col col-lg-3 col-md-3 col-12">
+                    <div class="sector row">
+                        <img src="{{content.sec5img.url}}" class="sector-icon col-4">
+                        <p class="sector-text col-8">
+                            {{content.local.sec5name}}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="sector-col col-lg-3 col-md-3 col-12">
+                    <div class="sector row">
+                        <img src="{{content.sec6img.url}}" class="sector-icon col-4">
+                        <p class="sector-text col-8">
+                            {{content.local.sec6name}}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="sector-col col-lg-3 col-md-3 col-12">
+                    <div class="sector row">
+                        <img src="{{content.sec7img.url}}" class="sector-icon col-4">
+                        <p class="sector-text col-8">
+                            {{content.local.sec7name}}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="sector-col col-lg-3 col-md-3 col-12">
+                    <div class="sector row">
+                        <img src="{{content.sec8img.url}}" class="sector-icon col-4">
+                        <p class="sector-text col-8">
+                            {{content.local.sec8name}}
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    {% endcontent %}
+</section>
+
+{% content "cms.contents.default.home" %}
+
+<section class="home-vision row">
+    <div class="vision-desc col-lg-6 col-12">
+        <img src="{{content.visionImg.url}}" alt="2030 Vision Image" class="vision-2030-img">
+        <h3 class="vision-header">
+            {{content.local.visionH}}
+        </h3>
+        <p class="vision-sub-header">
+            {{content.local.visionSub}}
+        </p>
+        <p class="vision-text">
+            {{content.local.visionTxt}}
+        </p>
+    </div>
+    <div class="vision-img col-lg-6 col-12">
+        <img src="{{content.visionImg2.url}}" alt="2030 Vision Image" class="vision-img-main">
+    </div>
+</section>
+
+<section class="home-contact row">
+    <div class="home-contact-desc col-lg-6 col-12">
+        <h1 class="home-contact-h1">
+            {{content.local.contactH}}
+        </h1>
+        <p class="home-contact-p">
+            {{content.local.contactP}}
+        </p>
+    </div>
+    <div class="home-contact-form col-lg-6 col-12">
+        {{"form" | vue}}
+    </div>
+</section>
+
+{% endcontent %}

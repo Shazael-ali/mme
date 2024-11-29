@@ -1,39 +1,54 @@
 {{ void(this.beginPage()) }}
 {{ register_asset_bundle("app/components/AppAsset") }}
 {% block html %}
-	<!doctype html>
-	<html lang="{{ app.language }}" dir="{{ language() == 'ar'?'rtl':'ltr' }}" data-tier="{{ tier().id }}" data-bs-theme="{{ ('theme-' ~ tier().id) | cookies }}">
-		<head>
-			<base href="{{ url.base(true) }}">
-			<meta charset="{{ app.charset }}"/>
-			<meta http-equiv="Content-Type" content="text/html; charset={{ app.charset }}">
-			<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
-			<meta name="viewport" content="width=device-width, initial-scale=1">
-			<link rel="preconnect" href="https://fonts.googleapis.com">
-            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-            <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Vidaloka&display=swap" rel="stylesheet">
-			<link rel="preconnect" href="https://fonts.googleapis.com">
-            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-			<link rel="icon" type="image/x-icon" href="public\images\icon-mme.png">
-            <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-			<title>{{ html.encode(this.title) }}
-				|
-				{{ env("APP_NAME") }}</title>
-			{{ html.csrfMetaTags | raw }}
-			<script>{{ initJavascriptData(tier()) }}</script>
-			{{ void(this.head) }}
-		</head>
-		{% block body %}
-			<body class="{{ isGuest() ? 'is-guest' : 'is-auth' }} route-{{ route() | replace({'/':'-'}) }} {{ this.blocks['bodyClass'] is defined ? this.blocks['bodyClass']: '' }} {{ this.blocks['layoutClass'] is defined ? this.blocks['layoutClass']: '' }}" {{ this.blocks['bodyData'] is defined ? this.blocks['bodyData']: '' }} style="{{ this.blocks['bodyStyle'] is defined ? this.blocks['bodyStyle']: '' }}">
-				{{ void(this.beginBody()) }}
-				{{ this.blocks['begin'] is defined ? this.blocks['begin'] | raw: '' }}
-				{% block content %}
-					{{ content | raw }}
-				{% endblock %}
-				{{ this.blocks['end'] is defined ? this.blocks['end'] | raw: '' }}
-				{{ void(this.endBody()) }}
-			</body>
-		{% endblock %}
-	</html>
-	{{ void(this.endPage()) }}
+<!doctype html>
+<html lang="{{ app.language }}" dir="{{ language() == 'ar'?'rtl':'ltr' }}" data-tier="{{ tier().id }}"
+	data-bs-theme="{{ ('theme-' ~ tier().id) | cookies }}">
+
+<head>
+	<base href="{{ url.base(true) }}">
+	<meta charset="{{ app.charset }}" />
+	<meta http-equiv="Content-Type" content="text/html; charset={{ app.charset }}">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link
+		href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Vidaloka&display=swap"
+		rel="stylesheet">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="icon" type="image/x-icon" href="public\images\logo.png">
+	<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+		rel="stylesheet">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link
+		href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+		rel="stylesheet">
+	<title>{{ html.encode(this.title) }}
+		|
+		{{ env("APP_NAME") }}</title>
+	{{ html.csrfMetaTags | raw }}
+	<script>{{ initJavascriptData(tier()) }}</script>
+	{{ void(this.head) }}
+</head>
+{% block body %}
+
+<body
+	class="{{ isGuest() ? 'is-guest' : 'is-auth' }} route-{{ route() | replace({'/':'-'}) }} {{ this.blocks['bodyClass'] is defined ? this.blocks['bodyClass']: '' }} {{ this.blocks['layoutClass'] is defined ? this.blocks['layoutClass']: '' }}"
+	{{ this.blocks['bodyData'] is defined ? this.blocks['bodyData']: '' }}
+	style="{{ this.blocks['bodyStyle'] is defined ? this.blocks['bodyStyle']: '' }}">
+	{{ void(this.beginBody()) }}
+	{{ this.blocks['begin'] is defined ? this.blocks['begin'] | raw: '' }}
+	{% block content %}
+	{{ content | raw }}
+	{% endblock %}
+	{{ this.blocks['end'] is defined ? this.blocks['end'] | raw: '' }}
+	{{ void(this.endBody()) }}
+</body>
+{% endblock %}
+
+</html>
+{{ void(this.endPage()) }}
 {% endblock %}

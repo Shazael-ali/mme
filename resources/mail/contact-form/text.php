@@ -1,5 +1,4 @@
-First Name : <?= $data['fname']; ?>
-Last Name : <?= $data['lname']; ?>
+Full Name : <?= $data['fname']; ?>
 Email: <?= $data['email']; ?>
 Phone: <?= $data['phone']; ?>
 Message

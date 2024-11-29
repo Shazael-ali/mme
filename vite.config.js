@@ -2,11 +2,6 @@ import { defineConfig, loadEnv } from "vite";
 import vue from "@vitejs/plugin-vue";
 import { VitePWA } from "vite-plugin-pwa";
 import { md5 } from "md5js";
-
-import { compression } from "vite-plugin-compression2";
-import { analyzer } from "vite-bundle-analyzer";
-import legacy from "@vitejs/plugin-legacy";
-
 const { resolve } = require("path");
 const fs = require("fs");
 
@@ -127,51 +122,6 @@ export default defineConfig(async (args) => {
           trim: true,
         },
       }),
-      ...(isProd ? [
-        legacy({
-          targets: ["defaults", "not IE 11"],
-          modernPolyfills: true,
-          renderLegacyChunks: false,
-        }),
-        compression({
-          algorithm: "gzip",
-          exclude: [/\.(br)$/, /\.(gz)$/],
-        }),
-        compression({
-          algorithm: "brotliCompress",
-          exclude: [/\.(br)$/, /\.(gz)$/],
-        }),
-        // analyzer({
-        //   analyzerMode: "json",
-        //   reportTitle: tier,
-        // }),
-        VitePWA({
-          mode,
-          strategies: "generateSW",
-          registerType: "prompt",
-          devOptions: {
-            enabled: isDev,
-            type: "classic",
-            navigateFallback: null,
-          },
-          workbox: {
-            globPatterns: ["*/*.{js,css,jpg,png,svg,eot,ttf,woff,woff2}"],
-            cleanupOutdatedCaches: true,
-            navigateFallback: null,
-          },
-          includeAssets: [
-            "favicon.ico",
-            "robots.txt",
-            "*.svg",
-            "*.{png,ico}",
-          ],
-          manifest: require(resolve(__dirname, "./public/manifest.json")),
-          manifestFilename: "manifest.json",
-          outDir: "public",
-          filename: `sw-${directoryName}.js`,
-          minify: isProd,
-        }),
-      ] : []),
       VitePWA({
         mode,
         strategies: "generateSW",

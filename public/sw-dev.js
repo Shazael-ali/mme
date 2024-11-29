@@ -67,7 +67,7 @@ if (!self.define) {
     });
   };
 }
-define(['./workbox-50944883'], (function (workbox) { 'use strict';
+define(['./workbox-fe216d21'], (function (workbox) { 'use strict';
 
   self.addEventListener('message', event => {
     if (event.data && event.data.type === 'SKIP_WAITING') {
@@ -90,272 +90,74 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "url": "images/3.jpg",
     "revision": "23cae6b334b957666c6a61c68b717213"
   }, {
-    "url": "images/about-home.jpg",
-    "revision": "db8d5538747b35ee4537719fd5a8b2d6"
+    "url": "images/arrow-left.svg",
+    "revision": "632a421d389c6653bc0db7da7739f0d9"
   }, {
-    "url": "images/about-mission.jpg",
-    "revision": "7adcd07454fe96302fdfdea9379d6a72"
+    "url": "images/arrow.svg",
+    "revision": "186542be87891589144ebfc27f166f46"
   }, {
-    "url": "images/about-row-1.jpg",
-    "revision": "e6201514d98934acb786279bb2855234"
+    "url": "images/footer-background.png",
+    "revision": "a21537a957ac5f1a3b374231988678c4"
   }, {
-    "url": "images/about-row-2.jpg",
-    "revision": "046de7b6e4d327f65a03aee3918e003b"
+    "url": "images/herbs.png",
+    "revision": "a2b64745400ed0e3f556119965cf72e4"
   }, {
-    "url": "images/about-vision.jpg",
-    "revision": "190cee9e641ab611f4509f0d72484836"
+    "url": "images/home-banner.jpg",
+    "revision": "61dec95ba6c331a234c388de9398fc54"
   }, {
-    "url": "images/aboutbanner.jpg",
-    "revision": "24cc08a5d49d8f40cb5c887a728a037f"
+    "url": "images/logo-aalico.png",
+    "revision": "887167d0ab49570fc94fe717feaa0ddd"
   }, {
-    "url": "images/arrow-circle-right.svg",
-    "revision": "524297a8758c70559f6cc8567c2742e9"
-  }, {
-    "url": "images/arrow-down.png",
-    "revision": "0b7fde32bdfdd62d2e7a4638f3e63f2e"
-  }, {
-    "url": "images/arrow-right.svg",
-    "revision": "cb55caeae3dab0f32627283a8d801e35"
-  }, {
-    "url": "images/arrow-up-right.svg",
-    "revision": "d707a330819b7deecb09e0df82c10e11"
-  }, {
-    "url": "images/Banner.jpg",
-    "revision": "930a4cfdbe55d3789f3c5a7d8072e19a"
-  }, {
-    "url": "images/contact_banner.jpg",
-    "revision": "6706dec9be8bca693c603966680a7596"
-  }, {
-    "url": "images/contact_visit.jpg",
-    "revision": "0d7906076767638531aa81049f969e2d"
-  }, {
-    "url": "images/cust1.jpg",
-    "revision": "18fd538e6d5934841fd414ebd46eb7fe"
-  }, {
-    "url": "images/cust2.jpg",
-    "revision": "042074bd2250921fcfc87d722f8e5106"
-  }, {
-    "url": "images/cust3.jpg",
-    "revision": "e65990c03197e0b1a7094a45fe2a4131"
-  }, {
-    "url": "images/details-banner.jpg",
-    "revision": "82ba503d4832a3f7ae48ca027d9ad1e0"
-  }, {
-    "url": "images/email-svg.svg",
-    "revision": "ba3e9b0bc3307c6892bbe180b1b3e501"
-  }, {
-    "url": "images/email.svg",
-    "revision": "c4309055706a78f42ed840d0888caa60"
-  }, {
-    "url": "images/event.jpg",
-    "revision": "2669e267f8c22b4153905363f21d62d8"
-  }, {
-    "url": "images/Facebook.svg",
-    "revision": "fa6b8fd422ec711a3c996c7e7386201c"
-  }, {
-    "url": "images/faq-1.jpg",
-    "revision": "0c8b3190640130a89b32be2231875953"
-  }, {
-    "url": "images/faq-banner.jpg",
-    "revision": "a40594a7f5bd8688db038d4d1c53485a"
-  }, {
-    "url": "images/form-pic.jpg",
-    "revision": "cdbe3104807953ef84430214cf2180de"
-  }, {
-    "url": "images/founder.jpg",
-    "revision": "718fd12997cee744d2206caa9c118f89"
-  }, {
-    "url": "images/Frame.svg",
-    "revision": "f2b8fba07876e896aeb64080574f1f0c"
-  }, {
-    "url": "images/history-specialline.png",
-    "revision": "ff9605b5533be181e58c3fcd178ca352"
-  }, {
-    "url": "images/home-priv-1.jpg",
-    "revision": "3415eb95c781eb3f78ea5a10a027f074"
-  }, {
-    "url": "images/home-priv-2.jpg",
-    "revision": "aacfb328a367e747df18e1c935e619bd"
-  }, {
-    "url": "images/home-priv-3.jpg",
-    "revision": "c7c254401be457385b43113b3f652362"
-  }, {
-    "url": "images/icon-mme.png",
-    "revision": "010f29f273ec81288712b191546e3482"
-  }, {
-    "url": "images/images.jpg",
-    "revision": "05035cb60972256d3d9fb43d4b268ace"
-  }, {
-    "url": "images/Instagram.svg",
-    "revision": "6aae702b76e74825b7d267720086664e"
-  }, {
-    "url": "images/loader.png",
-    "revision": "23ba66005695acf3306830a159da45c0"
-  }, {
-    "url": "images/location-svg.svg",
-    "revision": "5639938d43252477f2e1d4f5c14628c9"
-  }, {
-    "url": "images/location.svg",
-    "revision": "c0d2d29eaab9380145d3bbc74c6ab1c4"
-  }, {
-    "url": "images/locationbanner.jpg",
-    "revision": "532226298233004b1aac450fa1c993d6"
-  }, {
-    "url": "images/logo-black.png",
-    "revision": "cd2ef84a587568b29c34c51d85b3ec40"
-  }, {
-    "url": "images/logo-black2.png",
-    "revision": "622f696ecc98d99527881b2cb7025c11"
-  }, {
-    "url": "images/logo-h.svg",
-    "revision": "966d9cc7b1bae6746af6c414ad0731f9"
+    "url": "images/logo-nav.svg",
+    "revision": "ff5b98080183cd11e42f2b8ad41fa484"
   }, {
     "url": "images/logo.png",
-    "revision": "b5c36c06932c6b9a8b41e8b97c0666e6"
-  }, {
-    "url": "images/logo.svg",
-    "revision": "99ce866012792169de7317a2385e2c62"
-  }, {
-    "url": "images/map.png",
-    "revision": "9b0f74387278858b9191d42235fbab3a"
-  }, {
-    "url": "images/map.svg",
-    "revision": "91a2b296d654fe5e7acb076b2965add8"
-  }, {
-    "url": "images/map1.svg",
-    "revision": "33ab36d9197bd5b3d47ad26babcbb470"
-  }, {
-    "url": "images/mobile.svg",
-    "revision": "1b648315d3849635390ec183c4a89e7a"
-  }, {
-    "url": "images/our-serv1.jpg",
-    "revision": "2d7f22b06176d45b486b3a55100e22c3"
-  }, {
-    "url": "images/our-serv2.jpg",
-    "revision": "9912e1dae8aaee97806c6d2f26abdcc4"
-  }, {
-    "url": "images/our-serv3.jpg",
-    "revision": "13da23db852f71747d7f2888af69942b"
-  }, {
-    "url": "images/our-serv4.jpg",
-    "revision": "ff19c938554c68d8aa31a73eb9155e2b"
-  }, {
-    "url": "images/our-serv5.jpg",
-    "revision": "d9891bcdd1f1226543e0cb6ca59babae"
-  }, {
-    "url": "images/our-serv6.jpg",
-    "revision": "6fbc87f5f028d04caaa4359f03beaae8"
+    "revision": "887167d0ab49570fc94fe717feaa0ddd"
   }, {
     "url": "images/phone-svg.svg",
-    "revision": "f114c3f7088a4b60b587ca3e8163e167"
+    "revision": "3c35d6996719afa216cf8667e6db59b7"
   }, {
-    "url": "images/phone.svg",
-    "revision": "93b6c4adf74c64d9a886ff2267114453"
+    "url": "images/sec1.svg",
+    "revision": "ecf5209046ecaca5a58db3b6d152f5aa"
   }, {
-    "url": "images/serv1.jpg",
-    "revision": "c132baabf39f55b0864ee175a4d725e3"
+    "url": "images/sec2.svg",
+    "revision": "c4c10466f5be62750c9067a1a66c34c7"
   }, {
-    "url": "images/signature.jpg",
-    "revision": "ab4415d806e1617058d5cd9ecc31b6a8"
+    "url": "images/sec3.svg",
+    "revision": "78dc414a64c6055b0c0773067d8a1dc3"
   }, {
-    "url": "images/sms.svg",
-    "revision": "de14b001a2967fd45d4737980f99de81"
+    "url": "images/sec4.svg",
+    "revision": "8943a502fd7114f78f65f1b02e901a81"
   }, {
-    "url": "images/team-banner.jpg",
-    "revision": "3db096b1d978a52207d47472af57d2be"
+    "url": "images/sec5.svg",
+    "revision": "15bd341290d901492e3396860f98212b"
   }, {
-    "url": "images/tiktok.svg",
-    "revision": "3ffe41cda86ebad8c7a4c30466b505bd"
+    "url": "images/sec6.svg",
+    "revision": "488c7b31e1f1b0b8d524b159f2e85952"
   }, {
-    "url": "images/triangles.png",
-    "revision": "770483c9921cb3ab6427f98fa78cf180"
+    "url": "images/sec7.png",
+    "revision": "92d4318f0a146d7892a6e07c681766c5"
   }, {
-    "url": "images/triangles10.png",
-    "revision": "e245dc2bdb4a4b568651c11eed6c5282"
+    "url": "images/sec8.svg",
+    "revision": "8c3f3dc7b812066c70e9c3d632690739"
   }, {
-    "url": "images/triangles11.png",
-    "revision": "5330e7ddad09129dad1fba85582a6383"
+    "url": "images/sector-banner.jpg",
+    "revision": "aac613d4372bcd3c6f0494e9fbd31fc0"
   }, {
-    "url": "images/triangles12.png",
-    "revision": "f83758b92334a4df044e8ef8f95439c3"
+    "url": "images/sector-icon.png",
+    "revision": "36ce6d10a23129fd1af524e07fbf4475"
   }, {
-    "url": "images/triangles13.png",
-    "revision": "0a4cc1bbe7f567ec752a043fdc078ee7"
+    "url": "images/swiper-one.png",
+    "revision": "821698e8e25a35bc6eb91bcbc2a2dbf3"
   }, {
-    "url": "images/triangles2.png",
-    "revision": "3de6d16f5f8ffd5009b97bb2442b8278"
+    "url": "images/swiper-two.png",
+    "revision": "4ef2ae8ca4c854c5b7062555d2e06f72"
   }, {
-    "url": "images/triangles3.png",
-    "revision": "a5213c1da20d86db1a03442896001fe5"
+    "url": "images/vision-icon-2030.png",
+    "revision": "700f9f955b0573d94a06b5d3e0ce9d5a"
   }, {
-    "url": "images/triangles4.png",
-    "revision": "050f7075af03bcad37f5e32313018243"
-  }, {
-    "url": "images/triangles5.png",
-    "revision": "f9d6905c6e5253211f96dca3bfe0d885"
-  }, {
-    "url": "images/triangles6.png",
-    "revision": "885a244ebd28f0595b1e9bc7950546f9"
-  }, {
-    "url": "images/triangles7.png",
-    "revision": "db7b8003823eaa94d347d148af248525"
-  }, {
-    "url": "images/triangles8.png",
-    "revision": "8f249ffced090d0bef0a95e9c8482787"
-  }, {
-    "url": "images/triangles9.png",
-    "revision": "3aad110c5b6cacc4df30fbb596fad91b"
-  }, {
-    "url": "images/values-1.jpg",
-    "revision": "70a599f5f70df1177b273c8c5e30fbc3"
-  }, {
-    "url": "images/values-2.jpg",
-    "revision": "1701218e79e939eadba441e852aeb9c2"
-  }, {
-    "url": "images/values-3.jpg",
-    "revision": "9f49ed7463204406d82c12681f615fdd"
-  }, {
-    "url": "images/values-4.jpg",
-    "revision": "4a8de29d1e142dc13bd69a3a805a70c2"
-  }, {
-    "url": "images/values-5.jpg",
-    "revision": "9b18ab9c3b8609734b729dfa1799011b"
-  }, {
-    "url": "images/values-6.jpg",
-    "revision": "691be9eadcc1fb8540442642e3832bd1"
-  }, {
-    "url": "images/white-pure.jpg",
-    "revision": "d0a8f3d11ee23c76814bc2f7884be987"
-  }, {
-    "url": "images/white-shape.png",
-    "revision": "ab94f1dbed4219db3ef71f8aac617862"
-  }, {
-    "url": "images/whiteshape.png",
-    "revision": "1f3b256ea070eff7f098ef4d23714929"
-  }, {
-    "url": "images/why-1.svg",
-    "revision": "059992f7be160aea85c5e316bf4afd50"
-  }, {
-    "url": "images/why-2.svg",
-    "revision": "fdf207e3726b84f8bb29dc9ee1b15933"
-  }, {
-    "url": "images/why-3.svg",
-    "revision": "f4e9c6b786fd92c0e9a9180ce2b6113a"
-  }, {
-    "url": "images/why-4.svg",
-    "revision": "77109bd3c8e181bce1b3f36671a8cdeb"
-  }, {
-    "url": "images/yellow-line.png",
-    "revision": "149b976e0b19352c4c3518bb18b77e70"
-  }, {
-    "url": "images/yellow-shap.png",
-    "revision": "cb6f7936ed2506231eb1154e8e049e3e"
-  }, {
-    "url": "images/yellowframe.png",
-    "revision": "9f7aa9fdbcf0193b8143a2c12636558c"
-  }, {
-    "url": "images/youtube.svg",
-    "revision": "fd0ae283668e73f3867824ea0a599de5"
+    "url": "images/vision-icon.png",
+    "revision": "bcfd213e72d8390671381a2cd3dd6c07"
   }, {
     "url": "manifest.json",
     "revision": "9e00d3d643c8e73256f7fe3919d84c13"

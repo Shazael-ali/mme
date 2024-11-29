@@ -1,75 +1,3 @@
-@import "@scss/mixins/font-size";
-
-@font-face {
-  font-family: "Museo100normal";
-  src: url("/fonts/MuseoSans-100.otf") format("opentype");
-  font-weight: 100;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: "Museo100italic";
-  src: url("/fonts/MuseoSans-100Italic.otf") format("opentype");
-  font-weight: 100;
-  font-style: italic;
-}
-
-@font-face {
-  font-family: "Museo300normal";
-  src: url("/fonts/MuseoSans-300.otf") format("opentype");
-  font-weight: 300;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: "Museo300italic";
-  src: url("/fonts/MuseoSans-300Italic.otf") format("opentype");
-  font-weight: 300;
-  font-style: italic;
-}
-
-@font-face {
-  font-family: "Museo500normal";
-  src: url("/fonts/MuseoSans_500.otf") format("opentype");
-  font-weight: 500;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: "Museo500italic";
-  src: url("/fonts/MuseoSans_500Italic.otf") format("opentype");
-  font-weight: 500;
-  font-style: italic;
-}
-
-@font-face {
-  font-family: "Museo700normal";
-  src: url("/fonts/MuseoSans_700.otf") format("opentype");
-  font-weight: 700;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: "Museo700italic";
-  src: url("/fonts/MuseoSans-700Italic.otf") format("opentype");
-  font-weight: 700;
-  font-style: italic;
-}
-
-@font-face {
-  font-family: "Museo900normal";
-  src: url("/fonts/MuseoSans_900.otf") format("opentype");
-  font-weight: 900;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: "Museo900italic";
-  src: url("/fonts/MuseoSans-900Italic.otf") format("opentype");
-  font-weight: 900;
-  font-style: italic;
-}
-
 .main-layout {
   .overlay {
     position: fixed;
@@ -127,22 +55,20 @@
     top: 0;
     z-index: 3;
     background: rgba(0, 0, 0, 0);
-    height: 0px;
+    height:fit-content;
     width: 100%;
-    padding-top: 40px;
 
     .container {
       @media (max-width: 991px) {
         height: 100%;
       }
 
-      height: 0px;
+      height: fit-content;
       overflow: hidden;
-      max-width: 90%;
-      width: 90%;
+      max-width: 1100px;
+      width: 80vw;
       margin: auto;
       background: transparent;
-      border-radius: 6px;
 
       .row {
         height: 100%;
@@ -154,9 +80,13 @@
 
           display: flex;
           flex-direction: column;
-          justify-content: center;
-          height: 100%;
-          padding-right: 22px;
+          justify-content: start;
+          height: 133px;
+          align-items: center;
+          position: relative;
+          background-size: 100% 100%;
+          background-repeat: no-repeat;
+          background-position-x: left;
 
           .logo {
             @media (max-width: 991px) {
@@ -165,17 +95,24 @@
               margin-left: 3.1vw;
             }
 
-            position: relative;
+            position: absolute;
             display: block;
-            height: 3.8vw;
-            width: 9vw;
-            background: url("#{$imagesPath}/logo.png") no-repeat left center;
-            background-size: 100% 100%;
+            height:100%;
+            width: 100%;
+            top: 0;
+            right: 0;
+            //background: url("#{$imagesPath}/logo-nav.svg") no-repeat left center;
+            //background-size: 100% 100%;
             margin-left: 0.1vw;
             max-width: 181px;
-            max-height: 75px;
+          }
+
+          .logo-svg-nav {
+            width: 100%;
+            height: 100%;
           }
         }
+
 
         .col-menu {
           @media (max-width: 991px) {
@@ -192,8 +129,8 @@
             position: relative;
             display: flex;
             flex-direction: row;
-            height: 89px;
-            width: 76%;
+            height: 133px;
+            width: 100%;
 
             >a {
               flex: auto;
@@ -204,23 +141,18 @@
               align-items: center;
               text-decoration: none;
               color: white;
-              transition: all 0.25s ease;
-              font-weight: 400;
-              font-size: 13px;
+              font-size: 15px;
+              font-weight: 500;
               width: fit-content;
 
               &.active {
-                color: #ffd500;
-              }
-
-              &:hover {
                 color: #ffd500;
               }
             }
           }
         }
 
-        .col-lang {
+        .col-down {
           @media (max-width: 991px) {
             padding: 0vw;
             align-items: center;
@@ -228,33 +160,29 @@
           }
 
           display: flex;
-          height: 100%;
-          padding-bottom: 35px;
-          text-align: right;
-          padding-right: 8%;
+          height: 133px;
           justify-content: center;
+          align-items: center;
 
           a {
             @media (max-width: 991px) {
               display: none;
             }
 
-            background-color: #ffd500;
-            color: #000;
+            background-color: #ffffff;
+            color: #086531;
             text-decoration: none;
-            font-size: 13px;
+            font-size: 14px;
             text-align: center;
-            width: 100px;
-            height: 35px;
-            border-radius: 4px;
-            padding-block: 8px;
-            font-family: Museo500normal;
+            width: 180px;
+            height: 60px;
+            border-radius: 60px;
             font-optical-sizing: auto;
-            font-weight: 500;
+            font-weight: 700;
             font-style: normal;
-            font-variation-settings: "wdth" 100;
-            padding-inline: 15px;
-            margin-top: auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
           }
 
           .lang-select {
@@ -290,13 +218,15 @@
               background-position-x: 24%;
               gap : 8px;
               background-color: transparent;
-              .lang-current{
+
+              .lang-current {
                 font-size: 18px;
                 color: white;
               }
-              .fram-svg-img{
-                width:20px;
-                height : 20px ; 
+
+              .fram-svg-img {
+                width: 20px;
+                height: 20px;
               }
             }
 
@@ -335,13 +265,15 @@
                 align-items: center;
                 gap: 8px;
                 background-color: transparent;
-                .lang-current{
+
+                .lang-current {
                   font-size: 18px;
                   color: white;
                 }
-                .fram-svg-img{
-                  width:20px;
-                  height : 20px ; 
+
+                .fram-svg-img {
+                  width: 20px;
+                  height: 20px;
                 }
               }
             }
@@ -521,7 +453,7 @@
                   font-size: 12px;
                   background-size: 17px 17px;
                   background-position-x: 24%;
-                 // gap: 6px;
+                  // gap: 6px;
                 }
 
                 .dropdown {
@@ -568,446 +500,89 @@
   }
 
   .footer-wrapper {
-    position: unset;
     bottom: 0;
     z-index: 3;
     margin-top: auto;
     min-height: 50px;
-    background: #1d1d1b;
+    background-image: url("#{$imagesPath}/footer-background.png");
     user-select: none;
+    background-size: 100%;
+    position: relative;
+    padding-top: 120px;
+    padding-bottom: 20px;
 
-    .container {
-      @media (max-width: 991px) {
-        width: 80%;
-      }
-
-      width: 69vw;
-      max-width: 1700px;
-      padding-inline: 0px;
-
-      .main-row {
-        @media (max-width: 991px) {
-          height: fit-content;
-
-        }
-
-        padding-bottom: 20px;
-        padding-top: 80px;
-        margin: auto;
-        display: flex;
-        height: fit-content;
-        justify-content: center;
-        flex-wrap: wrap;
-        row-gap: 42px;
-
-        .col {
-          width: 20%;
-
-          @media (max-width: 1100px) {
-            width: 33%;
-          }
-
-          @media (max-width: 767px) {
-            width: unset;
-          }
-        }
-
-        .logo-col {
-          @media (max-width: 767px) {
-            width: 50%;
-          }
-
-          height: 100%;
-
-          .logo {
-            background-image: url("#{$imagesPath}/logo.png");
-            background-repeat: no-repeat;
-            background-size: 100%;
-            width: 145px;
-            height: 64px;
-            margin: auto;
-          }
-
-          .phone-line {
-            display: flex;
-            width: 100%;
-            gap: 5px;
-            justify-content: center;
-
-            svg {
-              color: white;
-              font-size: 13px;
-              margin: 11px 0 12px;
-            }
-
-            .phone {
-              color: white;
-              font-size: 13px;
-              margin-top: 29px;
-              text-decoration: none;
-              width: fit-content;
-              display: block;
-              margin: 0px;
-              margin-top: 10px;
-              margin-bottom: 12px;
-              direction: ltr !important;
-            }
-          }
-
-          .email {
-            color: #fff;
-            font-size: 13px;
-            margin-top: 5px;
-            text-decoration: none;
-            text-align: center;
-            width: 100%;
-            display: block;
-          }
-        }
-
-        .pages-col {
-          @media (max-width: 767px) {
-            width: 50%;
-          }
-
-          text-align: center;
-          height: 100%;
-
-          .col-h {
-            @media (max-width: 767px) {
-              //text-align: right;
-            }
-
-            color: white;
-            font-size: 20px;
-            font-weight: 500;
-            margin-bottom: 20px;
-            margin: auto;
-            margin-top: 0px;
-            margin-bottom: 0vw;
-          }
-
-          .page {
-            @media (max-width: 767px) {
-              // text-align: right;
-              width: 100%;
-              text-align: center;
-            }
-
-            color: #fff;
-            font-size: 13px;
-            margin: 15px auto auto;
-            margin-bottom: 0vw;
-            text-align: left;
-            width: fit-content;
-
-            a {
-              color: white;
-              text-decoration: none;
-            }
-          }
-        }
-
-        .locat-col {
-          @media (max-width: 767px) {
-            //margin-top: 11vw;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            width: 50%;
-          }
-
-          height: 100%;
-          padding-inline: 2vw;
-
-          .col-h {
-            @media (max-width: 991px) {
-             // text-align: center;
-            }
-
-            color: white;
-            font-size: 18px;
-            font-weight: 500;
-            margin-bottom: 22px;
-            font-family: Museo500normal;
-          }
-
-          .loca {
-            @media (max-width: 991px) {
-             // text-align: center;
-            }
-
-            @media (max-width: 767px) {
-              width: 100%;
-             // text-align: center;
-            }
-
-            color: white;
-            font-size: 13px;
-            display: flex;
-            font-family: Museo300normal;
-            text-decoration: none;
-            gap: 6px;
-
-            .map-iconc {
-              padding: 0px;
-              gap: 0;
-              //margin-right: 6px;
-            }
-          }
-        }
-
-        .media-col {
-          @media (max-width: 991px) {
-            //margin-top: 11vw;
-          }
-
-          @media (max-width: 767px) {
-            margin-top: 0vw;
-            width: 50%;
-          }
-
-          @include ar {
-            direction: ltr;
-          }
-
-          height: 100%;
-
-          .col-h {
-            color: white;
-            font-size: 20px;
-            font-weight: 500;
-            margin-bottom: 22px;
-            font-family: Museo500normal;
-            text-align: center;
-            @media(max-width : 767px){
-              margin-bottom: 10px;
-            }
-          }
-
-          .row-media {
-            display: flex;
-            gap: 19px;
-            justify-content: center;
-          }
-        }
-
-        .faq-col {
-
-          @media (max-width: 767px) {
-            margin-top: 0vw;
-            width: 50%;
-          }
-
-          height: 100%;
-
-          .col-h {
-            @media (max-width: 991px) {
-              text-align: center;
-            }
-
-            color: white;
-            font-size: 20px;
-            font-weight: 500;
-            margin-bottom: 22px;
-            font-family: Museo500normal;
-            text-align: center;
-
-            a {
-              color: white;
-              text-decoration: none;
-            }
-          }
-
-          .page {
-            @media (max-width: 767px) {
-              width: 100%;
-              text-align: center;
-            }
-
-            color: #fff;
-            font-size: 13px;
-            margin: 15px auto auto;
-            margin-bottom: 0vw;
-            text-align: left;
-            width: fit-content;
-
-            a {
-              color: white;
-              text-decoration: none;
-              //font-family: Museo500normal;
-            }
-          }
-        }
-      }
-
-      .white-line {
-        background-color: #ffffff;
-        height: 2px;
-        width: 100%;
-        opacity: 0.2;
-      }
-
-      .right-row {
-        color: #fff;
-        text-align: center;
-        font-family: Museo300normal;
-        padding-block: 19px;
-        padding-bottom: 30px;
-
-        @media (max-width: 991px) {
-          gap: 10px;
-        }
-
-        .pw {
-          @media (max-width: 991px) {
-            text-align: center;
-          }
-
-          text-align: right;
-
-          a {
-            text-decoration: none;
-            color: white;
-          }
-        }
-
-        .mm {
-          @media (max-width: 991px) {
-            text-align: center;
-          }
-
-          text-align: left;
-        }
-      }
+    .herbs-shap-footer {
+      position: absolute;
+      top: -120px;
+      margin-inline: auto;
+      left: 0;
+      right: 0;
+      width: 910px;
+      height: 270px;
     }
 
-    .rights {
-      color: white;
-      position: relative;
-      height: 50px;
-      line-height: 50px;
+    .footer-main {
+      max-width: 1100px;
+      width: 80vw;
+      margin-inline: auto;
       display: flex;
-      flex-direction: row;
-      gap: 5px;
-
-      .name {
-        font-weight: bold;
-        color: $primary;
-      }
-
-      .year {
-        color: $primary;
-      }
-    }
-
-    .copy {
-      color: white;
-    }
-
-    .power {
-      color: white;
-      position: relative;
-      height: 50px;
-      line-height: 50px;
-      text-align: right;
-
-      @include ar {
-        text-align: left;
-      }
-
-      a {
-        text-decoration: none;
-        font-weight: bold;
-        transition: all 0.25s ease;
-        color: white;
-
-        &:hover {
-          color: $primary;
-        }
-      }
-    }
-
-    .languages {
-      position: relative;
-      height: 50px;
-      display: flex;
-      flex-direction: row;
-      align-items: center;
       justify-content: center;
+      margin-block: 24px;
+      margin-bottom: 38px;
 
-      .language {
-        position: relative;
+      .footer-logo-col {
+        text-align: center;
+
+        .footer-logo {
+          width: 94px;
+          height: 110px;
+        }
+      }
+
+      .footer-main-cols {
         display: flex;
-        flex-direction: row;
-        min-height: 100%;
-        align-items: center;
-        padding: 0 20px;
 
-        &.link {
-          text-decoration: none;
-          transition: all 0.25s ease;
+        .footer-main-col {
+          width: 25%;
+          display: flex;
+          flex-direction: column;
+          gap: 7px;
 
-          &:hover {
-            color: $primary;
-            background: $gray-1;
+          .footer-col-header {
+            font-size: 13px;
+            font-weight: 500;
+            color: black;
+            margin: 0;
+          }
+
+          .footer-col-item {
+            font-weight: lighter;
+            font-size: 13px;
+            color: black;
+            margin: 0;
           }
         }
+      }
+    }
 
-        &.active {
-          background: $primary;
-          color: $white;
+    .right-row {
+      display: flex;
+      justify-content: space-between;
+      max-width: 1500px;
+      width: 90vw;
+      margin-inline: auto;
+
+      .power {
+        color: #212529;
+        font-size: 10px;
+        width: fit-content;
+
+        a {
+          text-decoration: none;
+          color: #212529;
+          font-weight: 700;
         }
       }
     }
-  }
-}
-
-[lang="ar"] {
-  .overlay {
-    left: 0;
-    right: unset;
-  }
-  .selected-lang{
-    width: 60px !important;
-  }
-  .selected-lang2{
-    width: 46px !important;
-  }
-  .dropdown {
-    button {
-      background-position-x: 3px !important;
-
-      @media (max-width: 767px) {
-        width: 60px !important;
-        background-position-x: 0px !important;
-        margin-left: 6px;
-        margin-left: 0;
-      }
-    }
-  }
-
-  .page {
-    @media (max-width: 767px) {
-      text-align: left;
-      margin-right: auto !important;
-      margin-left: 0 !important;
-    }
-  }
-
-  .mm {
-    @media (max-width: 767px) {
-      text-align: center !important;
-    }
-
-    text-align: right !important;
-  }
-
-  .pw {
-    @media (max-width: 767px) {
-      text-align: center !important;
-    }
-
-    text-align: left !important;
   }
 }

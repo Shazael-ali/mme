@@ -1,10 +1,10 @@
 /**
  * Dashboard.vue Startup File
  *
- * @project MME
+ * @project Aalico
  * @company Codendot <https://codendot.com>
  * @author Jawdat Sobh <jawdat@codendot.com>
- * @since Thursday, August 8, 2024 at 08:43 AM GMT+3
+ * @since Thursday, November 28, 2024 at 08:15 AM GMT+2
  *
  */
 

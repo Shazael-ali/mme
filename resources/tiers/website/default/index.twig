@@ -1,20 +1,12 @@
 {{ "Home" | title }}
 {{ seo('home-' ~ language(), this.title, "", [], true) }}
+{% set lang = language() %}
+
 {{ use('app/widgets/HomeBanner')}}
 {{ use('app/widgets/HomeAbout')}}
-{{ use('app/widgets/HomeWhy')}}
-{{ use('app/widgets/HomeServ')}}
-{{ use('app/widgets/HomeLegacy')}}
+{{ use('app/widgets/HomeSectors')}}
 
-{# {{'secondnav' | vue}} #}
-{# {{home_banner_widget()}} #}
-{% set lang = language() %}
-{{'bannersliderv2' | vue ({lang : lang})}}
 
+{{home_banner_widget()}}
 {{home_about_widget()}}
-{{home_why_widget()}}
-{{home_serv_widget()}}
-{{home_legacy_widget()}}
-
-
-
+{{home_sectors_widget()}}
