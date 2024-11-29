@@ -76,9 +76,9 @@ const handleDistrictClick = (event: Event) => {
         const scrollY = window.scrollY;
         const x = pathDimensions.x + pathDimensions.width / 2 + scrollX;
         const y = pathDimensions.y + pathDimensions.height / 2 + scrollY;
-        console.log('scroll Y hiyi ', window.scrollY);
-        console.log('pathDimensions lal y hiyi', pathDimensions.y);
-        console.log('pathdimension lal height is ', pathDimensions.height);
+        //console.log('scroll Y hiyi ', window.scrollY);
+        //console.log('pathDimensions lal y hiyi', pathDimensions.y);
+        //console.log('pathdimension lal height is ', pathDimensions.height);
 
 
         const formattedName = formatDistrictName(element.id);
@@ -90,14 +90,14 @@ const handleDistrictClick = (event: Event) => {
 
             if (isMobile()) {
                 districtName.style.transition = 'none';
-                 console.log('lama fett 3ala handler district function highest point hiyi' , highestPointLb.value); 
-                 console.log('differece bayneton ben y tab3 element',y , 'wl tab3 akkar',highestPointLb.value, 'howi',(y-highestPointLb.value) );
+                // console.log('lama fett 3ala handler district function highest point hiyi' , highestPointLb.value); 
+                // console.log('differece bayneton ben y tab3 element',y , 'wl tab3 akkar',highestPointLb.value, 'howi',(y-highestPointLb.value) );
                  MobilePointLb.value = y-highestPointLb.value;
                  if ((pathDimensions.y/2)>(MobilePointLb.value )) {
-                    console.log('hon fett 3al if y3ni' ,pathDimensions.y/2 , 'akbar mn' ,MobilePointLb.value );
+                    //console.log('hon fett 3al if y3ni' ,pathDimensions.y/2 , 'akbar mn' ,MobilePointLb.value );
                     
                  }else{
-                    console.log('hon fett 3al else y3ni' ,pathDimensions.y/2 , 'az8ar mn' ,MobilePointLb.value );
+                    //console.log('hon fett 3al else y3ni' ,pathDimensions.y/2 , 'az8ar mn' ,MobilePointLb.value );
 
                  }
            
@@ -155,7 +155,7 @@ const defaultDistrict = () => {
     const yAkkar = akkarPathDimensions.y + akkarPathDimensions.height / 2 + scrollY;
     highestPointLb.value = yAkkar;
 
-    console.log('2a3la n2ta bi 3akkar ', yAkkar);
+    //console.log('2a3la n2ta bi 3akkar ', yAkkar);
 
 
     const formattedName = formatDistrictName(defaultdistrict.id);

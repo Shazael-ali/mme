@@ -15,10 +15,10 @@
       {% for content in contents %}
       {% if content.homeserv == 'appear' %}
       {% if loop.index0 == 0 %}
-      <button class="serv-dots active">
-        {% else %}
+        <button class="serv-dots active">
+      {% else %}
         <button class="serv-dots">
-          {% endif %}
+      {% endif %}
 
           <div class="yellow-line">
           </div>
