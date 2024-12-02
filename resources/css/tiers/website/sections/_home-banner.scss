@@ -1,50 +1,104 @@
-.home-banner{
-    background-size: 100% 135%;
-    background-repeat: no-repeat;
-    display: flex;
-    align-items: end;
-    justify-content: center;
-    height: 42vw;
-    margin-bottom: 120px;
-    background-position-y: center;
-    position: relative;
-    padding-bottom: 100px;
-    &::before {
-        content: '';
-        position: absolute;
-        width: 100%;
-        height: 100%;
-        top: 0;
-        left: 0;
-        background: linear-gradient(to bottom, #086531, transparent, transparent, transparent, #086531);
-    }
-    .home-banner-desc{
-        display: flex;
-        flex-direction: column;
-        height: fit-content;
-        width: fit-content;
-        z-index: 2;
-        text-align: center;
-        .home-b-h{
-            color: white;
-            font-size: 40px;
-            font-weight: 700;
-            font-family: "Poppins", sans-serif;
-        }
-        .home-b-txt{
-            color: white;
-            font-size: 22px;
-            font-family: "Poppins", sans-serif;
-        }
-    }
-    .herbs-shap{
-        position: absolute;
-        bottom: -150px;
-        height: 260px;
-        width: 798px;
-    }
-}
+// .homebanner-cont{
+//     @media (max-width: 767px) {
+//         height: 195vw;
+//     }
+//     position: relative;
+//     height:59vw;
+//     width: 100%;
+// .homebanner{
+//     @media (max-width: 767px) {
+//         background-size: cover !important;
+//         padding-left: 0px;
+//         padding-top: 81vw;
+//     }
+//     height: 100%;
+//     width: 100%;
+//     background-size: 100% 100% !important;
+//     background-position: center;
+//     padding-top: 32vw;
+//     padding-left: 5vw;
+//     .homebanner-h1{
+//         margin-bottom: 3vw;
+//         width: fit-content;
+//         .first-part{
+//             @media (max-width: 767px) {
+//                display: block;
+//             //    text-align: center;
+//                font-size: 22px;
+//                width: 88%;
+//                margin: auto;
+//                margin-bottom: 28px;
+//             }
+//             color:  #FFD500;
+//             text-align: left;
+//             font-weight: bold;
+//             font-size: 2vw;
+//             font-family: 'Museo700normal';
+//         }
+//         .second-part{
+//             @media (max-width: 767px) {
+//                 display: block;
+//                 // text-align: center;
+//                 font-size: 22px;
+//                 width: 88%;
+//                 margin: auto;
+//                 margin-bottom: 28px;              
+//              }
+//             color: white;
+//             font-weight: lighter;
+//             font-size: 2vw;
+//         }
 
+//     }
+//     .dots{
+//         @media (max-width: 767px) { 
+//            width: fit-content;
+//            margin: auto;
+//         }
+//         button {
+//             background: gray;
+//            // border: 1px rgb(0, 0, 0) solid;
+//             height: 13px;
+//             width: 13px;
+//             border-radius: 50%;
+//             margin-right: 8px;
+
+//             .sub-dot{
+//                 display: none;
+//             }
+//             &.active{
+//                 //border: #FFD500 1px solid;
+//                 justify-content: center;
+//                 align-items: center;
+//                 padding: 0px;
+//                 background: black;
+//                 // .sub-dot{
+//                 //     background-color: #000000;
+//                 //     height: 80%;
+//                 //     width: 80%;
+//                 //     border-radius: 50%;
+//                 //     display: block;
+//                 //     margin: auto;
+//                 //     margin-top: 0px;
+//                 // }
+//             }
+//         }
+//     }
+// }
+
+// .custom-shape-divider-bottom-1722925591 {
+//     position: absolute;
+//     bottom: -1px;
+//     left: -50vw;
+//     width: 151vw;
+//     overflow: hidden;
+//     line-height: 0;
+//     svg{
+//         transform:rotateY(180deg)  ;
+//     }
+// }
+
+// }
 [lang="ar"] {
     .custom-shape-divider-bottom-1722925591 {
         left: 0;

@@ -128,7 +128,7 @@ class PageLoader extends Widget
         height: 178px;
         aspect-ratio: 1;
         position: relative;
-        background:url('images/logo.png') no-repeat center center;
+        background:url('images/loader.png') no-repeat center center;
         background-size: contain ;
       }
   

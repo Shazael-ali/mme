@@ -1,0 +1,2 @@
+import{H as o,B as a}from"./md43055e92a0a2c28.c9bf0f92.js";function n(e,t){var r=p(t),c=o(e,r).toString(a);return c.replace(/\+/g,"-").replace(/\//g,"_")}function f(e,t){typeof e=="string"&&(e=new URL(e));var r="".concat(e.pathname).concat(e.search);return n(r,t)}function i(e,t){return typeof e=="string"&&(e=new URL(e)),new URL(e.toString()+"&signature="+f(e,t))}function p(e){var t=e.replace(/-/g,"+").replace(/_/g,"/");return a.parse(t)}export{i as s};
+//# sourceMappingURL=m4a87cbde3e6f94c6.51e3b660.js.map

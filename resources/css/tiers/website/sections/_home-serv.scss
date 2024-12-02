@@ -1,0 +1,203 @@
+.home-serv {
+  position: relative;
+  .yellow-img {
+    @media (max-width: 991px) {
+      display: none;
+    }
+    @media (max-width: 1270px) {
+      height: 48vw;
+    }
+    @media (min-width: 1800px) {
+        top: 6vw;
+    }
+    position: absolute;
+    top: 7vw;
+    height: 46vw;
+    width: 78vw;
+    z-index: -1;
+    right: -26vw;
+  }
+  .serv-h1 {
+    @media (max-width: 991px) {
+      font-size: 5.7vw;
+    }
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.7vw;
+    margin-bottom: 1.3vw;
+    font-family: Museo500normal;
+    letter-spacing: 0.5px;
+  }
+  .serv-p {
+    @media (max-width: 991px) {
+      width: 82vw;
+      margin-top: 8vw;
+    }
+    width: 58%;
+    text-align: center;
+    margin: auto;
+    margin-bottom: 7vw;
+    font-family: Museo300normal;
+    letter-spacing: 0.5px;
+  }
+  .serv-slider {
+    padding-inline: 7vw;
+    .dots-col {
+      padding-top: 5vw;
+      .serv-dots {
+        @media (max-width: 991px) {
+          width: 100%;
+          margin-bottom: 35px;
+        }
+        width: 75%;
+        margin-bottom: 3vw;
+        border: 0px;
+        background: white;
+        text-align: left;
+        padding-inline: 0px;
+        position: relative;
+        .yellow-line {
+          @media (max-width: 991px) {
+            display: none;
+          }
+          background-color: #ffd500;
+          width: 3.2px;
+          // height: 142px;
+          height: 0px;
+          position: absolute;
+          left: -1.2vw;
+          border-radius: 22px;
+          top: -0.8vw;
+        }
+        .serv-h3 {
+          font-size: 17px;
+          font-weight: bold;
+          color: #999;
+          font-family: Museo700normal;
+        }
+        .serv-desc {
+          color: #999;
+          font-family: Museo300normal;
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          -webkit-box-orient: vertical;
+          overflow-y: hidden;
+          min-height: 48px;
+        }
+        .serv-a {
+          text-decoration: none;
+          color: #ffd500;
+          font-family: Museo300normal;
+          a{
+            text-decoration: none;
+            color: #ffd500;
+            font-family: Museo300normal;
+          }
+          svg{
+            @include ar {
+              transform: rotate(180deg);
+            }
+          }
+        }
+        &.active {
+          .yellow-line {
+            height: 142px;
+          }
+          .serv-h3,
+          .serv-desc {
+            color: #000000;
+          }
+        }
+      }
+    }
+    .window-col {
+      @media (max-width: 991px) {
+        display: none;
+      }
+      padding-top: 7vw;
+      padding-left: 4vw;
+
+      .window-serv {
+        background-size: cover;
+        width: 36vw;
+        height: 23vw;
+        border-radius: 30px;
+      }
+      .window-serv-non {
+        width: 0vw;
+        height: 0vw;
+      }
+    }
+  }
+  .serv-btn {
+
+    @media (max-width: 991px) and (min-width: 768px) {
+      width: 18vw;
+      height: 5vw;
+    }
+    @media (max-width: 767px) {
+        display: flex;
+        text-align: center;
+        margin: auto;
+        margin-top: 5vw;
+        width: fit-content;
+        height: 11vw;
+        justify-content: center;
+        align-items: center;
+        font-size: 16px;
+        margin-top: 6vw;
+        padding: 5vw;
+    }
+    background-color: #ffd500;
+    color: #000;
+    border-radius: 4px;
+    border: 0;
+    width: 13vw;
+    height: 3vw;
+    margin-left: 6vw;
+    margin-top: 2vw;
+    font-family: Museo300normal;
+    font-size: 1vw;
+
+    a {
+      color: black !important; 
+      text-decoration: none !important;
+      -webkit-tap-highlight-color: transparent;
+      width: -webkit-fill-available;
+      height: 100%;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      @media (max-width: 991px) and (min-width: 767px) {
+        font-size: 14px;
+      }
+    }
+  }
+}
+[lang="ar"] {
+  .yellow-img {
+    transform: rotateY(180deg);
+    right: unset;
+    left: -26vw;
+  }
+  .window-col {
+    padding-right: 4vw;
+    padding-left: unset;
+  }
+  .serv-dots {
+    text-align: right !important;
+  }
+  .yellow-line {
+    left: 0 !important;
+    right: -1.2vw;
+  }
+  .serv-btn {
+    margin-right: 6vw;
+    margin-left: 0 !important;
+    @media (max-width: 991px) {
+      margin-right: auto !important ;
+      margin-left: auto !important ;
+    }
+  }
+}

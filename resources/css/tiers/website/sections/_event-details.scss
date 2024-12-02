@@ -1,0 +1,310 @@
+.main-details-event{
+    position: relative;
+    padding-inline: 6%;
+    max-width: 1700px;
+    margin-inline: auto;
+    .main-details-event-header{
+        font-family: Museo700normal;
+    }
+    .main-details-event-p{
+        font-family: Museo300normal;
+        font-size: 25px;
+        margin-top: 23px;
+    }
+    .main-details-event-img{
+        width: 100%;
+        height: 36vw;
+        max-height: 700px;
+        border-radius: 20px;
+        @media ( max-width : 767px){
+            height: auto;
+        }
+    }
+    .data-event-details {
+        margin-bottom: 12px;
+        display: flex;
+        justify-content: space-between;
+        margin-top: 45px;
+        padding-inline: 16px;
+        @media(max-width : 767px){
+            gap: 12px;
+            margin-top: 25px;
+        }
+        .event-details-location {
+            font-size: 22px;
+            min-width: 50%;
+            width: fit-content;
+            @media(max-width: 767px){
+                font-size: 18px;
+                width: unset;
+                min-width: unset;
+            }
+            svg{
+                @media(max-width: 767px){
+                    width: 24px;
+                    height: 24px;
+                }
+            }
+        }
+
+        .event-details-date {
+            direction: rtl;
+            font-size: 22px;
+            text-align: right;
+            max-width: 50%;
+            width: fit-content;
+            @media(max-width:767px){
+                font-size: 18px;
+                width: unset;
+                max-width: unset;
+                direction: ltr;
+                text-align: unset;
+                @include ar {
+                    direction: rtl;
+                }
+            }
+            svg{
+                @media(max-width: 767px){
+                    width: 24px;
+                    height: 24px;
+                }
+            }
+        }
+    }
+    .triangle-main-details-event-2{
+        position: absolute;
+        bottom: -94px;
+        z-index: -1;
+        right: 9px;
+        width: 300px;
+        height: 450px;
+        @media(max-width:1400px){        
+            right: 10px;
+            width: 254px;
+            height: 450px;
+        }
+        @media(max-width:1200px){
+            right: 5px;
+            width: 236px;
+        }
+        @media(max-width:991px){
+            display: none;
+        }
+    }
+    .triangle-main-details-event{
+        position: absolute;
+        left: 0px;
+        top: 109px;
+        z-index: -3;
+        width: 99px;
+        @media(max-width:1400px){        
+            left: 0px;
+            top: 151px;
+            width: 82px;
+        }
+        @media(max-width:1150px){
+            left: 1px;
+            top: 151px;
+            width: 65px;
+        }
+        @media(max-width:991px){
+            display: none;
+        }
+    }
+}
+
+.details-list-event{
+    padding-inline: 6%;
+    padding-top: 50px;
+    .details-list-event-h2{
+        font-family: Museo700normal;
+    }
+    .details-list-event-p{
+        font-family: Museo300normal;
+        font-size: 25px;
+        margin-top: 20px;
+    }
+    .point-event{
+        font-size: 24px;
+        .list-point-event-header{
+            font-family: Museo300normal;
+            margin-bottom: 40px;
+        }
+        ul{
+            list-style-type: disc;
+            .list-point-event-text{
+                font-family: Museo300normal;
+            }
+        }
+    }
+    .yellow-section-event{
+        background-color: #fed500;
+        font-family: Museo300normal;
+        color: black;
+        border-radius: 10px;
+        font-size: 25px;
+        padding-inline: 31px;
+        padding-block: 32px;
+        margin-bottom: 145px;
+    }
+}
+
+.latest-event{
+    padding-inline: 6%;
+    padding-bottom: 65px;
+    .latest-event-h2{
+        font-family: Museo700normal;
+        color: black;
+        margin-bottom: 30px;
+    }
+    .latest-event-main{
+        .latest-event-main-row{  
+            @media(max-width : 767px){
+                gap: 24px;
+            }
+            .event-col {
+                margin: auto;
+                .event {
+                    border: 1px solid #00000045;
+                    border-radius: 9px;
+                    padding: 12px;
+                    position: relative;
+                    a {
+                        position: absolute;
+                        width: 100%;
+                        height: 100%;
+                        top: 0;
+                        right: 0;
+                        left: 0;
+                        bottom: 0;
+                        z-index: 6;
+                        &:hover {
+                            & ~ .event-img {
+                                .black-read-more{
+                                    opacity: 1;
+                                }
+                            }
+                        }
+                    }
+    
+                    .event-img {
+                        width: 100%;
+                        border-radius: 13px;
+                        margin: auto;
+                        height: 374px;
+                        margin-bottom: 20px;
+                        background-repeat: no-repeat;
+                        background-size:100% 100%;
+                        position: relative;
+                        .black-read-more{
+                            position: absolute;
+                            width: 100%;
+                            height: 100%;
+                            top: 0;
+                            bottom: 0;
+                            right: 0;
+                            left: 0;
+                            color: white;
+                            background-color: #000000a1;
+                            opacity: 0;
+                            transition: opacity 0.7s ease-in-out;
+                            display: flex;
+                            justify-content: center;
+                            align-items: center;
+                            gap: 7px;
+                            border-radius: 13px;
+                        }
+                    }
+    
+                    .data-event {
+                        margin-bottom: 12px;
+                        display: flex;
+                        justify-content: space-between;
+    
+                        .event-location {
+                            font-size: 12px;
+                            min-width: 50%;
+                            width: fit-content;
+                        }
+    
+                        .event-date {
+                            font-size: 12px;
+                            text-align: right;
+                            max-width: 50%;
+                            width: fit-content;
+                        }
+                    }
+    
+                    .event-title {
+                        font-size: 19px;
+                        color: #1D1D1B;
+                        display: -webkit-box;
+                        -webkit-line-clamp: 1;
+                        -webkit-box-orient: vertical;
+                        // overflow-y: hidden;
+                    }
+    
+                    .event-desc {
+                        font-family: Museo300normal;
+                        display: -webkit-box;
+                        -webkit-line-clamp: 2;
+                        -webkit-box-orient: vertical;
+                        overflow-y: hidden;
+                    }
+                }
+            }  
+            // .latest-event-main-col{
+            //     padding: 12px;
+            //     margin-bottom: 40px;
+            //     position: relative;
+            //     margin-inline: auto;
+            //     .latest-event-main-card{
+            //         border-radius: 20px;
+            //         overflow: hidden;
+            //         height: 313px;
+            //         width: auto;
+            //         a{
+            //             position: absolute;
+            //             width: 100% ;
+            //             height: 100%;
+            //             opacity: 0;
+            //             top: 0;
+            //             left: 0;
+            //             right: 0;
+            //             bottom: 0;
+            //             z-index: 5;
+            //         }
+            //         .latest-event-main-card-img{
+            //             width: 100%;
+            //             height: 100%;
+            //             transition: transform 0.4s ease-in-out; 
+            //         }
+            //         .latest-event-main-name{
+            //             background-color: #fed500;
+            //             font-family: Museo500normal;
+            //             font-size: 21px;
+            //             width: 70%;
+            //             padding-block: 7px;
+            //             color: black;
+            //             padding-inline: 12px;
+            //             text-align: center;
+            //             position: absolute;
+            //             bottom: -9px;
+            //             left: 0;
+            //             right: 0;
+            //             margin: auto;
+            //             transition: transform 0.4s ease-in-out;
+            //         }
+            //         &:hover{
+            //             .latest-event-main-card-img{
+            //                 transform: scale(1.2);
+            //             }
+            //             .latest-event-main-name{
+            //                 transform: translateY(-150px);
+            //             }
+            //         }
+            //     }
+            // }
+        }
+    }
+}

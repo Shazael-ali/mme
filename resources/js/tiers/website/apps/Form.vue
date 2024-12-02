@@ -16,145 +16,239 @@ import { successToast } from "@/modules/bootstrap/lib/toast";
 import { PhoneRule } from "@/modules/form/rules/phone";
 import { defineProps } from "vue";
 
-
+const props = defineProps({
+  header: { type: String, required: true },
+  text: { type: String, required: true },
+  contact: { type: Boolean, default: false },
+});
 class email extends Model {
-    get fname(): Field {
-        return this.field(
-            "fname",
-            translate("Full Name"),
-            this.initData?.name ?? ""
-        );
-    }
-    get phone(): Field {
-        return this.field("phone", translate("Phone"), this.initData?.phone ?? "");
-    }
-    get email(): Field {
-        return this.field("email", translate("Email"), this.initData?.email ?? "");
-    }
-    get message(): Field {
-        return this.field(
-            "message",
-            translate("Message"),
-            this.initData?.message ?? ""
-        );
-    }
-    get recap(): Field {
-        return this.field("recap", translate("Recap"), this.initData?.recap ?? "");
-    }
-    get rules(): any[] {
-        return [
-            [[this.fname, this.email, this.message], StringRule],
-            [
-                [this.fname, this.email, this.message, this.phone],
-                RequiredRule,
-            ],
-            [[this.email], EmailRule],
-            [[this.phone], PhoneRule],
-        ];
-    }
+  get fname(): Field {
+    return this.field(
+      "fname",
+      translate("First Name"),
+      this.initData?.name ?? ""
+    );
+  }
+  get lname(): Field {
+    return this.field(
+      "lname",
+      translate("Last Name"),
+      this.initData?.name ?? ""
+    );
+  }
+  get phone(): Field {
+    return this.field("phone", translate("Phone"), this.initData?.phone ?? "");
+  }
+  get email(): Field {
+    return this.field("email", translate("Email"), this.initData?.email ?? "");
+  }
+  get message(): Field {
+    return this.field(
+      "message",
+      translate("Message"),
+      this.initData?.message ?? ""
+    );
+  }
+  get recap(): Field {
+    return this.field("recap", translate("Recap"), this.initData?.recap ?? "");
+  }
+  get rules(): any[] {
+    return [
+      [[this.fname, this.lname, this.email, this.message], StringRule],
+      [
+        [this.fname, this.lname, this.email, this.message, this.phone],
+        RequiredRule,
+      ],
+      [[this.email], EmailRule],
+      [[this.phone], PhoneRule],
+    ];
+  }
 }
 
 const [model, newModel, destroyModel] = createModel<email>(email);
 
 const send = () => {
-    model.value?.validate().then((valid) => {
-        if (valid) {
-            const formData = { ...model.value?.data };
-            console.log('Sending formData:', formData);
-            api()
-                .post("/form/send-form", { formData })
-                .then((res) => {
-                    console.log('Response:', res);
-                    successToast(translate("Message Sended"));
-                    destroyModel();
-                    nextTick(() => {
-                        newModel();
-                    });
-                })
-                .catch(error => {
-                    console.error('Error:', error);
-                });
-        }
-    });
+  model.value?.validate().then((valid) => {
+    if (valid) {
+      const formData = { ...model.value?.data };
+      console.log('Sending formData:', formData); 
+      api()
+        .post("/form/send-form", { formData })
+        .then((res) => {
+          console.log('Response:', res); 
+          successToast(translate("Message Sended"));
+          destroyModel();
+          nextTick(() => {
+            newModel();
+          });
+        })
+        .catch(error => {
+          console.error('Error:', error); 
+        });
+    }
+  });
 };
 
 onMounted(() => {
-    newModel();
+  newModel();
 });
 
 onUnmounted(() => {
-    destroyModel();
+  destroyModel();
 });
 </script>
 <template>
-    <form v-if="model" @submit.prevent="send" class="contact-form-vue row">
-        <StringInput :field="model.fname" :class="'name'" id="name-in">
-        </StringInput>
+  <h1 class="formh1">{{ props.header }}</h1>
+  <p class="formp">{{ props.text }}</p>
+  <form v-if="model" @submit.prevent="send" class="contact-form-vue row" :class="{ 'has-contact': props.contact }">
+    <StringInput :field="model.fname" :class="'name col-lg-6 col-12'" id="name-in">
+    </StringInput>
 
-        <StringInput :field="model.phone" :class="'number'" id="phone-in">
-        </StringInput>
+    <StringInput :field="model.lname" :class="'name col-lg-6 col-12'" id="name-in">
+    </StringInput>
+
+    <StringInput :field="model.phone" :class="[
+      'number',
+      props.contact ? 'col-lg-6 col-12' : 'col-12'
+    ]" id="phone-in">
+    </StringInput>
 
 
-        <StringInput :field="model.email" :class="'mail'" id="email-in">
-        </StringInput>
+    <StringInput :field="model.email" :class="[
+      'mail',
+      props.contact ? 'col-lg-6 col-12' : 'col-12'
+    ]" id="email-in">
+    </StringInput>
 
 
-        <TextInput :field="model.message" :class="'message'" id="msg-in">
-        </TextInput>
+    <TextInput :field="model.message" :class="'message col-12'" id="msg-in">
+    </TextInput>
 
-        <RecaptchaInput :field="model.recap">
-        </RecaptchaInput>
+    <RecaptchaInput :field="model.recap">
+    </RecaptchaInput>
 
-        <Button type="submit" id="btn-in" color="primary" class="submit" spinner-color="light" ref="button">
-            {{ translate("Send") }}
-            <svg width="12" height="12" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <line x1="1.51921" y1="9.86192" x2="7.49634" y2="3.8848" stroke="#086531" stroke-width="2" />
-                <path d="M1 3.70819L7.57945 3.70818L7.57945 10.2876" stroke="#086531" stroke-width="2" />
-            </svg>
-        </Button>
-    </form>
+    <Button type="submit" id="btn-in" color="primary" class="submit col-12" spinner-color="light" ref="button">
+      {{ translate("Submit") }}
+    </Button>
+  </form>
 </template>
-<style scoped lang="scss">
+<style lang="scss">
 @import "@scss/bootstrap";
 
+.input-group {
+  >.form-control {
+    border: 0;
+    border: 1px #dcdcdc solid;
+    border-radius: 6px;
+    font-size: 19px;
+    padding-inline: 20px;
+    padding-block: 14px;
+
+    &::placeholder {
+      color: #bdbdbd;
+    }
+  }
+}
+
 .contact-form-vue {
-    row-gap: 32px;
-    .field-wrapper {
-        &.field-wrapper-fname,
-        &.field-wrapper-phone {
-            width: 50%;
-        }
-        :deep(.form-label) {
-            display: none !important;
-        }
+  &.has-contact {
+
+    .field-wrapper-phone,
+    .field-wrapper-email {
+      width: 50%;
     }
 
-    .submit {
-        color: #086531;
-        font-weight: 700;
-        font-family: "Poppins", sans-serif;
-        background-color: transparent;
-        font-size: 14px;
-        display: flex;
-        align-items: baseline;
-        gap: 4px;
-        padding: 0px;
-        border: 0;
-        justify-content: start;
-        padding-inline: 12px;
-        position: relative;
-        &::before{
-            content: '';
-            position: absolute;
-            height: 3px;
-            background-color: #086531;
-            width: 28px;
-            top: -7px;
-            left: 12px;
-        }
-        &:hover{
-            color: black;
-        }
+    button#btn-in {
+      width: calc(100% - 24px);
     }
+  }
 }
-</style>
+
+.formh1 {
+  @media (max-width: 767px) {
+    text-align: center;
+    display: -webkit-box;
+    overflow-y: hidden;
+  }
+
+  font-size: 32px;
+  color: #1d1d1b;
+  font-family: Museo700normal;
+}
+
+.formp {
+  @media (max-width: 767px) {
+    text-align: center;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow-y: hidden;
+  }
+
+  font-size: 18px;
+  color: #1d1d1b;
+  font-family: Museo300normal;
+
+}
+
+label.form-label {
+  height: 0;
+  overflow: hidden;
+}
+
+textarea#msg-in {
+  height: 145px;
+}
+
+textarea#phone-in {
+  @include ar {
+    direction: ltr;
+  }
+}
+
+textarea#email-in {
+  @include ar {
+    direction: ltr;
+  }
+}
+
+.field-wrapper {
+  @media (max-width: 767px) {
+    width: 100% !important;
+  }
+
+  margin: auto;
+}
+
+.field-wrapper-fname {
+  width: 50%;
+}
+
+.field-wrapper-lname {
+  width: 50%;
+}
+
+.field-wrapper-recap {
+  margin-top: 24px;
+}
+
+button#btn-in {
+  @media (max-width: 767px) {
+    width: fit-content;
+    margin-inline: auto;
+    padding-inline: 53px;
+    border-radius: 10px;
+  }
+
+  background-color: #ffd500;
+  color: #1d1d1b;
+  margin-top: 32px;
+  border-radius: 3px;
+  width: 200px;
+  height: 52px;
+  font-weight: 500;
+  margin-left: 0;
+  border: 0;
+  font-size: 20px;
+  margin-inline: auto;
+}</style>

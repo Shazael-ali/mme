@@ -1,0 +1,103 @@
+{% content "cms.contents.default.details-service" %}
+
+{% set lang = language() %}
+{{"banner" | vue ({text1 : content.local.excerpt ,
+                   text2:content.local.text2 ,
+                   img:content.pic.url ,
+                   lang:lang}) 
+}}
+
+{% endcontent %}
+
+{% contents type="services" sort="position"%}
+{% for content in contents %}
+{% if content.id == get('service') %}
+<section class="main-details">
+    <h2 class="main-details-header">
+        {{content.local.title}}
+    </h2>
+    <p class="main-details-p">
+        {{content.local.excerpt}}
+    </p>
+    <img src="{{ content.imgmain.url }}" alt="Service Image" class="main-details-img">
+    <img class="triangle-main-details-2" src="{{ 'images/triangles7.png' | alias }}" />
+    </img>
+    <img class="triangle-main-details" src="{{ 'images/triangles.png' | alias }}" />
+</section>
+
+<section class="details-list">
+    <h2 class="details-list-h2">
+        {{content.local.desch}}
+    </h2>
+    <p class="details-list-p">
+        {{content.local.desctext}}
+    </p>
+    {% set c = content.toArray([],['local']) %}
+    {% set blocks = c.local.blocks.blocks %}
+    <ol class="point">
+        {% for block in blocks %}
+        {% if block.type == 'Points' %}
+
+        <li class="list-point-header">
+            {{block.data.header}}
+            <ul>
+                {% for bullet in block.data.list %}
+                <li class="list-point-text">
+                    {{bullet.bulletpoint}}
+                </li>
+                {% endfor %}
+            </ul>
+        </li>
+
+        {% endif %}
+        {% endfor %}
+    </ol>
+ 
+    {% if content.local.yellowtext %}
+    <div class="yellow-section">
+        {{content.local.yellowtext}}
+    </div>
+    {% endif %}
+
+</section>
+{% endif %}
+{% endfor %}
+{% endcontents %}
+<section class="latest-serv">
+    {% content "cms.contents.default.details-service" %}
+    <h2 class="latest-serv-h2">
+       {{content.local.lat}}
+    </h2>
+    {% endcontent %}
+    <div class="latest-serv-main">
+        <div class="latest-serv-main-row row">
+            {% contents type="services" sort="position"%}
+            {% set count = 0 %} 
+            {% for content in contents %}
+            {% if content.id != get('service') and count < 3 %}
+            <div class="latest-serv-main-col col-lg-4 col-md-6 col-12">
+                <div class="latest-serv-main-card">
+                    {{ "" | t | link("/default/content",  {id: 'cms.contents.default.details-service' , service: content.id}) }}
+                    <img src="{{content.imgmain.url}}" alt="Service Image" class="latest-serv-main-card-img">
+                    <div class="latest-serv-main-name">
+                        {{content.local.title}}
+                        <svg width="35" height="35" viewBox="0 0 103 103" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                 d="M69.4895 63.3777C69.0255 63.7234 68.4341 63.8982 67.7948 63.8049C66.5588 63.6244 65.6853 62.4521 65.8658 61.2161L69.314 37.6047L45.7026 34.1565C44.4667 33.976 43.5932 32.8037 43.7737 31.5678C43.9542 30.3318 45.1264 29.4583 46.3624 29.6388L72.2327 33.4169C73.4686 33.5974 74.3421 34.7697 74.1616 36.0056L70.3835 61.8759C70.2902 62.5152 69.9535 63.0319 69.4895 63.3777Z"
+                                 fill="#292D32" />
+                            <path
+                                 d="M72.8521 37.8168L31.7498 68.4437C30.7485 69.1898 29.2994 68.9782 28.5533 67.9769C27.8072 66.9756 28.0188 65.5265 29.0201 64.7804L70.1224 34.1535C71.1237 33.4073 72.5728 33.619 73.3189 34.6203C74.065 35.6216 73.8534 37.0707 72.8521 37.8168Z"
+                                 fill="#292D32" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            {% set count = count + 1 %}
+            {% endif %}
+            {% endfor %}
+            {% endcontents %}
+        </div>
+    </div>
+</section>
+

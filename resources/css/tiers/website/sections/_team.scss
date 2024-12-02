@@ -1,0 +1,89 @@
+.main-team{
+    width: 81%;
+    margin: auto;
+    max-width: 1700px;
+    padding-bottom: 125px;
+    .main-team-row{
+        .founder-pic-col{
+            @media (max-width: 991px) {
+                margin-top: 0;
+                display: flex;
+                justify-content: center;
+                margin-bottom: 35px;
+            }
+            @media (max-width: 767px) {
+                margin-bottom: -55px;
+            }
+            margin-top: 15px;
+            .founder-pic{
+                width: 430px;
+                border-radius: 50%;
+                z-index: 8;
+                position: relative;
+                @media (max-width: 767px) {
+                    width: 72%;
+                }
+            }
+        }
+        .founder-desc-col{
+            border-radius: 20px;
+            padding: 9% 126px 3% 260px;
+            box-shadow: 0px 2px 34px 0px rgba(0, 0, 0, 0.1);
+            margin-top: 15px;
+            @media (max-width: 991px) {
+                padding-inline: 126px;
+                text-align: center;        
+            }
+            @media (max-width: 767px) {
+                margin-top: 0;
+                padding-top: 75px;
+                text-align: justify;
+                padding-inline: 19px;
+            }
+            @include ar {
+                padding: 9% 260px 3% 126px;
+                @media (max-width: 991px) {
+                    padding-inline: 126px;
+                    text-align: center;        
+                }
+                @media (max-width: 767px) {
+                    margin-top: 0;
+                    padding-top: 75px;
+                    text-align: justify;
+                    padding-inline: 19px;
+                }
+            }
+            .founder-desc{
+                .founder-h1{
+                    font-family: "Montserrat", sans-serif;
+                    font-weight: 700;
+                    font-size: 50px;
+                    margin-bottom: 38px;
+                    color: #1D1D1B;
+                    @media (max-width: 767px) {
+                        margin-bottom: 30px;
+                        font-size: 37px;
+                        text-align: center;
+                    }
+                    
+                }    
+                .founder-p{
+                    font-family: Museo500normal;
+                }
+                .founder-name{
+                    font-family: Museo700normal;
+                }
+                .founder-sub-name{
+                    font-family: sans-serif;
+                    font-style: italic;
+                }
+                .signature{
+                    @media (max-width: 767px) {
+                        margin-inline: auto;
+                        display: flex;
+                    } 
+                }
+            }
+        }
+    }
+}

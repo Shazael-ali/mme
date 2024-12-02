@@ -1,30 +1,26 @@
-{% content "cms.contents.default.home" %}
-<section class="homeabout-cont">
-    <h1 class="home-abt-h">
-        {{content.local.abouth | styletext}}
-    </h1>
-    <p class="home-abt-p">
-        {{content.local.excerpt | styletext}}
-    </p>
-    <button class="home-abt-link-btn btn">
-        {{ 'More About us' | t }}
-        {{ " " | t | link( "/default/content" , { id: 'cms.contents.default.about' }) }}
-        <svg width="11" 
-             height="11" 
-             viewBox="0 0 11 11" 
-             fill="none" 
-             xmlns="http://www.w3.org/2000/svg">
-            <line x1="1.51921" y1="9.86192" x2="7.49634" y2="3.8848" stroke="#086531" stroke-width="2"/>
-            <path d="M1 3.70819L7.57945 3.70818L7.57945 10.2876" stroke="#086531" stroke-width="2"/>
-        </svg>
-    </button>
-    
-    {#  #}
-</section>
-
-<section class="featured-project">
-    {% set lang = language() %}
-    {{'featuredslider' | vue  ({lang : lang , header : content.local.featureh }) }}
-</section>
-
-{% endcontent %}
+{% contents type="home" limit=1 sort="position" %}
+{% for content in contents %}
+<div class="homeabout-cont" id="section2"  lang="{{ language() }}">
+   <div class="homeabout-row row">
+      <div class="homeabout-desc col-md-6 col-12">
+        <h1 class="desc-h1">
+          {{content.local.abouth1 | styletext}}
+        </h1>
+        <p class="desc-p">
+          {{content.local.excerpt}}
+        </p>
+        <button class="desc-btn">
+          {{"More About Us" | t | link("/default/content", {id: 'cms.contents.default.about'}) }}
+        </button>
+      </div>
+      <div class="homeabout-pic col-6">
+         <div class="pic-card1">
+         </div>
+         <div class="pic-card2" style="background-image: url('{{content.aboutimg.url}}');">
+         </div>
+         <h1 class="h1-card2">{{content.local.abouth2 | styletext}}</h1>
+      </div>
+   </div>
+</div>
+{% endfor %}
+{% endcontents %}

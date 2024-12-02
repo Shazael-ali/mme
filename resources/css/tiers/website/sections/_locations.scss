@@ -1,0 +1,203 @@
+.location-page {
+  .section1 {
+    @media (max-width: 767px) {
+      height: 195vw;
+    }
+
+    position: relative;
+    height: 59vw;
+    width: 100%;
+
+    .locationbanner {
+      @media (max-width: 767px) {
+        background-size: auto 100%;
+        padding-left: 0px;
+        padding-top: 43vw;
+      }
+
+      height: 100%;
+      width: 100%;
+      background-size: cover;
+      background-position: center;
+      padding-top: 18vw;
+      padding-left: 5vw;
+      filter: brightness(0.7);
+    }
+
+    .custom-shape-divider-bottom-1722925591 {
+      position: absolute;
+      bottom: -1px;
+      left: -50vw;
+      width: 151vw;
+      overflow: hidden;
+      line-height: 0;
+
+      svg {
+        transform: rotateY(180deg);
+      }
+    }
+  }
+
+  .section2 {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    height: 250px;
+
+    @media (max-width: 1200px) {
+      margin-bottom: 50px;
+      height: fit-content;
+    }
+
+    .triangle-loca-1 {
+      position: absolute;
+      left: 0;
+      z-index: 5;
+      width: 5.7vw;
+      top: -178px;
+
+      @media (max-width: 1470px) {
+        width: 74px;
+        top: -168px;
+      }
+
+      @media (max-width: 1350px) {
+        width: 67px;
+        top: -154px;
+      }
+
+      @media (max-width: 1260px) {
+        width: 59px;
+        top: -138px;
+      }
+
+      @media (max-width: 1150px) {
+        width: 54px;
+        top: -121px;
+      }
+
+      @media (max-width: 991px) {
+        display: none;
+      }
+    }
+
+    .triangle-loca-2 {
+      position: absolute;
+      right: 0;
+      z-index: 5;
+      width: 5vw;
+      top: -10vw;
+
+      @media (max-width: 991px) {
+        display: none;
+      }
+    }
+  }
+
+  #branches_v2 {
+    width: 90%;
+
+    @media (max-width: 767px) {
+      height: fit-content;
+    }
+  }
+
+  #branches {
+    width: 80%;
+
+    @media (max-width : 767px) {
+      width: 90%;
+      margin-bottom: 28px;
+    }
+  }
+
+  .form-sec {
+    width: 90%;
+    margin: auto;
+    max-width: 1700px;
+    height: fit-content;
+    margin-bottom: 105px;
+
+    @media(max-width : 767px) {
+      height: calc(100% - 100vw);
+      position: relative;
+      top: -100vw;
+      margin-bottom: 30px;
+      bottom: 12px;
+    }
+
+    .pic-sec {
+      border-radius: 24px 0px 0px 24px;
+      overflow: hidden;
+      padding: 0;
+      height: auto;
+      max-height: 650px;
+      @include ar {
+        border-radius: 0px 24px 24px 0px;
+      }
+
+      @media (max-width: 767px) {
+        border-radius: 24px;
+      }
+
+      .pic {
+        width: 100%;
+        height: 100%;
+      }
+    }
+
+    .form-main {
+
+      @include ar {
+        padding-left: unset;
+        padding-right: 55px;
+      }
+
+      padding-top: 40px;
+      padding-left: 55px;
+
+      @media (max-width: 767px) {
+        padding-inline: 12px;
+      }
+    }
+  }
+}
+
+.district-name {
+  position: absolute;
+  top: 12px;
+  background-color: rgb(3, 3, 3);
+  //width: 400px;
+  width: 0;
+  height: 2px;
+  //display: none;
+  border-radius: 10px;
+  transform: rotate(180deg);
+  transform-origin: left;
+  transition: width 1s ease-in, opacity 0.5s ease-in;
+
+  @media(max-width : 767px) {
+    transform: rotate(270deg);
+  }
+
+  .district-name-main {
+    position: absolute;
+    right: 0;
+    bottom: -12px;
+    transform: rotateX(180deg) rotateY(180deg);
+    font-size: 21px;
+    font-family: Museo700normal;
+
+    @media (max-width : 767px) {
+      right: unset;
+      left: 100%;
+      bottom: -30px;
+      transform: rotateX(180deg) rotateY(180deg) rotate(-90deg);
+    }
+
+    // @include ar {
+    //   left: 0 ;
+    //   right: unset;
+    // }
+  }
+}

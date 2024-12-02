@@ -25,7 +25,7 @@
 <header class="header-wrapper" lang="{{ language() }}">
 	<div class="container" id="nav1">
 		<div class="row">
-			<div class="col-5 col-lg-3 col-logo" style="background-image: url('{{ 'images/logo-nav.svg' | alias }}');">
+			<div class="col-5 col-lg-2 col-logo">
 				<a href="{{ " /" | url }}" class="logo">
 				</a>
 			</div>
@@ -33,14 +33,70 @@
 				<div class="menu">
 					{{ "About Us" | t | link("/default/content", {id: 'cms.contents.default.about'})}}
 					{{ "Services" | t | link("/default/content", {id: 'cms.contents.default.service'}) }}
-					{{ "Projects" | t | link("/default/content", {id: 'cms.contents.default.team'})}}
-					{{ "Sustainability" | t | link("/default/content", {id: 'cms.contents.default.news'})}}
-					{{ "Subsidiaris" | t | link("/default/contents", {type : 'location'})}}
-					{{ "Contact Us" | t | link("/default/content", {type : 'faq'})}}
+					{{ "Team" | t | link("/default/content", {id: 'cms.contents.default.team'})}}
+					{{ "News" | t | link("/default/content", {id: 'cms.contents.default.news'})}}
+					{{ "Locations" | t | link("/default/contents", {type : 'location'})}}
+					{{ "FAQ" | t | link("/default/content", {type : 'faq'})}}
 				</div>
 			</div>
-			<div class="col-5 col-lg-3 col-down">
-				<a href="" target="_blank">Download our profile</a>
+			<div class="col-5 col-lg-4 col-lang">
+
+				{{ "Contact Us" | t | link("/default/contactus")}}
+
+				<div class="lang-select">
+					{% if language() == "ar" %}
+					<button class="selected-lang" style="justify-content:start ; 
+	                                      margin-left:0px;
+	                                      margin-right:13px ; "> 
+										  <div class="lang-current">ع</div>
+										  <img class="fram-svg-img" src='{{ 'images/Frame.svg' | alias }}'> 
+					</button>
+
+					<div class="dropdown" style="right:unset ; left:4px ; ">
+
+						<button href={{ url.current({language: "en" }) }} class="en"
+							style="justify-content:start; ">
+							<div class="lang-current">
+								En
+							</div>
+							<img class="fram-svg-img" src='{{ 'images/Frame.svg' | alias }}'> 
+						</button>
+						<button href={{ url.current({language: "ar" }) }} class="ar"
+							style="height: 0px ; overflow:hidden ; padding:0px; justify-content:start; ">
+							 <div class="lang-current">
+								ع</div>
+							<img class="fram-svg-img" src='{{ 'images/Frame.svg' | alias }}'> 
+						</button>
+
+					</div>
+
+					{% else %}
+					<button class="selected-lang">
+						<div class="lang-current">
+							En
+						</div>
+						<img class="fram-svg-img" src='{{ 'images/Frame.svg' | alias }}'>
+					</button>
+
+					<div class="dropdown">
+
+						<button href={{ url.current({language: "en" }) }} class="en"
+							style="height: 0px ; overflow:hidden ; padding:0px; ">
+							<div class="lang-current">
+								En
+							</div>
+							<img class="fram-svg-img" src='{{ 'images/Frame.svg' | alias }}'>
+						</button>
+						<button href={{ url.current({language: "ar" }) }} class="ar"> 
+							<div class="lang-current">
+								ع</div>
+							<img class="fram-svg-img" src='{{ 'images/Frame.svg' | alias }}'>  
+						</button>
+
+					</div>
+					{% endif %}
+				</div>
+
 			</div>
 			<div class="col-2 col-mobile-header">
 				<button class="icon-menu">
@@ -49,112 +105,275 @@
 					<div class="icon-row"></div>
 				</button>
 			</div>
+			{{"langselector" | vue}}
+			{{'overlay' | vue }}
 		</div>
 	</div>
 </header>
 <main class="body-wrapper" lang="{{ language() }}">
-	{{ content | raw }}
+
+	<div class="container2" id="nav2">
+		<div class="cont2">
+			<div class="row">
+
+				<div class="col-2 col-logo">
+
+					<a href="{{ " /" | url }}" class="logo">
+					</a>
+
+				</div>
+				<div class="col-6 col-menu">
+					<div class="menu">
+						{{ "About Us" | t | link("/default/content", {id: 'cms.contents.default.about'}) }}
+						{{ "Services" | t | link("/default/content", {id: 'cms.contents.default.service'}) }}
+						{{ "Team" | t | link("/default/content", {id: 'cms.contents.default.team'}) }}
+						{{ "News" | t | link("/default/content", {id: 'cms.contents.default.news'}) }}
+						{{ "Locations" | t | link("/default/contents", {type : 'location'}) }}
+						{{ "FAQ" | t | link("/default/content", {type : 'faq'}) }}
+					</div>
+				</div>
+					<div class="col-4 col-lang">
+						
+						<div class="row-lang">
+							{{ "Contact Us" | t | link("/default/content", {id: 'cms.contents.default.contactus'})}}
+							<div class="lang-select">
+								{% if language() == "ar" %}
+								<button class="selected-lang2" style="justify-content:start; 
+	               margin-left:0px;
+	               margin-right:13px;">
+									ع
+								</button>
+								<div class="dropdown" style="right:unset ; left:4px ; ">
+									<button href={{ url.current({language: "en" }) }} class="en"
+										style="justify-content:start; ">En</button>
+									<button href={{ url.current({language: "ar" }) }} class="ar" style="height: 0px ; 
+		                                  overflow:hidden ; 
+										  padding:0px;
+										  justify-content:start; ">
+										ع</button>
+								</div>
+								{% else %}
+								<button class="selected-lang2">
+									En
+								</button>
+								<div class="dropdown">
+									<button href={{ url.current({language: "en" }) }} class="en" style="height: 0px ; 
+		                                   overflow:hidden ; 
+										   padding:0px; ">
+										En
+									</button>
+									<button href={{ url.current({language: "ar" }) }} class="ar">ع</button>
+								</div>
+								{% endif %}
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		{{ content | raw }}
 </main>
-{{'topbutton' | vue}}
+
+
 <footer class="footer-wrapper">
-	<img src="{{ 'images/herbs.png' | alias }}" class="herbs-shap-footer">
-	<div class="footer-main row">
-		<div class="footer-logo-col col-md-2 col-0">
-			<img src='{{ 'images/logo.png' | alias }}' class="footer-logo">
-		</div>
-		<div class="footer-main-cols col-lg-9">
-
-			<div class="footer-main-col">
-				<h5 class="footer-col-header">
-					{{"About us" | t}}
-				</h5>
-				<p class="footer-col-item">
-					GM Message
-				</p>
-				<p class="footer-col-item">
-					GM Message
-				</p>
-				<p class="footer-col-item">
-					GM Message
-				</p>
-				<p class="footer-col-item">
-					GM Message
-				</p>
-			</div>
-
-			<div class="footer-main-col">
-				<h5 class="footer-col-header">
-					{{"About us" | t}}
-				</h5>
-				<p class="footer-col-item">
-					GM Message
-				</p>
-				<p class="footer-col-item">
-					GM Message
-				</p>
-				<p class="footer-col-item">
-					GM Message
-				</p>
-				<p class="footer-col-item">
-					GM Message
-				</p>
-			</div>
-
-			<div class="footer-main-col">
-				<h5 class="footer-col-header">
-					{{"About us" | t}}
-				</h5>
-				<p class="footer-col-item">
-					GM Message
-				</p>
-				<p class="footer-col-item">
-					GM Message
-				</p>
-				<p class="footer-col-item">
-					GM Message
-				</p>
-				<p class="footer-col-item">
-					GM Message
-				</p>
-			</div>
-
-			<div class="footer-main-col">
-				<h5 class="footer-col-header">
-					{{"Sustainability" | t}}
-				</h5>
-				<h5 class="footer-col-header">
-					{{"Careers" | t}}
-				</h5>
-				<h5 class="footer-col-header">
-					{{"Subsidiaries" | t}}
-				</h5>
-				<h5 class="footer-col-header">
-					{{"Contact Us" | t}}
-				</h5>
-				<p class="footer-col-item">
-					<svg width="25" height="26" 
-					     viewBox="0 0 25 26" fill="none" 
-						 xmlns="http://www.w3.org/2000/svg">
-						<path d="M15.2481 4.31786C15.274 4.21789 15.3386 4.13227 15.4275 4.07974C15.5164 4.02722 15.6226 4.01206 15.7227 4.03759C17.1056 4.39779 18.3674 5.12048 19.3778 6.13108C20.3883 7.14169 21.1108 8.4036 21.4707 9.78661C21.4963 9.88657 21.4813 9.99258 21.4289 10.0815C21.3766 10.1704 21.2912 10.235 21.1914 10.2612C21.1597 10.2703 21.1268 10.2749 21.0938 10.2749C21.0074 10.2746 20.9235 10.2457 20.8553 10.1927C20.7871 10.1397 20.7384 10.0656 20.7168 9.98193C20.3907 8.73394 19.7381 7.59535 18.826 6.68327C17.9139 5.77119 16.7753 5.11854 15.5274 4.79247C15.4276 4.76628 15.3422 4.70168 15.2898 4.61276C15.2375 4.52383 15.2225 4.41782 15.2481 4.31786ZM14.7461 7.91747C16.2109 8.31103 17.1983 9.29833 17.5918 10.7632C17.6134 10.8468 17.6621 10.9209 17.7303 10.9739C17.7985 11.027 17.8824 11.0559 17.9688 11.0561C18.0018 11.0561 18.0347 11.0515 18.0664 11.0425C18.1663 11.0157 18.2515 10.9504 18.3033 10.8608C18.3551 10.7713 18.3693 10.6649 18.3428 10.5649C17.874 8.80712 16.6973 7.63525 14.9414 7.16259C14.8438 7.14372 14.7427 7.16276 14.6587 7.21584C14.5746 7.26892 14.514 7.35204 14.4891 7.44827C14.4642 7.54449 14.4769 7.6466 14.5247 7.73377C14.5724 7.82095 14.6516 7.88664 14.7461 7.91747ZM22.2598 17.5581C22.0977 18.7875 21.4934 19.9159 20.5599 20.7322C19.6264 21.5485 18.4276 21.9969 17.1875 21.9936C9.64845 21.9936 3.51564 15.8608 3.51564 8.32177C3.51307 7.0822 3.96182 5.88408 4.77807 4.9512C5.59432 4.01831 6.72225 3.41446 7.95118 3.25243C8.20295 3.22182 8.45785 3.27372 8.67761 3.40033C8.89737 3.52694 9.07013 3.72142 9.16993 3.95458L11.2305 8.5581C11.3075 8.7366 11.3389 8.93146 11.3219 9.12513C11.3048 9.31879 11.2398 9.50517 11.1328 9.66747C11.124 9.68017 11.1152 9.69286 11.1055 9.70458L9.03517 12.1665C9.00268 12.2204 8.98407 12.2816 8.981 12.3445C8.97793 12.4073 8.99051 12.47 9.01759 12.5268C9.78321 14.0942 11.4248 15.7231 13.0108 16.4888C13.068 16.5153 13.131 16.5273 13.194 16.5238C13.257 16.5202 13.3182 16.5011 13.3721 16.4683L15.8008 14.4058L15.8379 14.3774C16.0004 14.2701 16.1872 14.2049 16.3812 14.1879C16.5752 14.1708 16.7705 14.2024 16.9492 14.2798L21.5606 16.3462C21.7914 16.4466 21.9837 16.6187 22.1092 16.837C22.2346 17.0552 22.2863 17.3081 22.2568 17.5581H22.2598ZM21.249 17.0581L16.6358 14.9917C16.5797 14.9682 16.5189 14.9583 16.4583 14.9629C16.3976 14.9675 16.339 14.9864 16.2871 15.0181L13.8672 17.0806L13.8311 17.1079C13.6628 17.2202 13.4683 17.2871 13.2666 17.302C13.0648 17.3169 12.8626 17.2793 12.6797 17.1929C10.9219 16.3442 9.17286 14.6069 8.32423 12.8696C8.23695 12.6881 8.19793 12.4872 8.21093 12.2862C8.22393 12.0852 8.28851 11.8909 8.39845 11.7222C8.40724 11.7085 8.417 11.6968 8.42677 11.6841L10.4961 9.22314C10.5271 9.17039 10.5453 9.1111 10.5492 9.05003C10.5531 8.98897 10.5426 8.92784 10.5186 8.87157L8.45411 4.26806C8.42502 4.19669 8.37547 4.13553 8.3117 4.09226C8.24793 4.04899 8.17278 4.02555 8.09571 4.02489C8.0801 4.02392 8.06445 4.02392 8.04884 4.02489C7.00807 4.1628 6.05316 4.67504 5.36263 5.46586C4.67211 6.25667 4.29325 7.27191 4.29689 8.32177C4.29689 15.4292 10.0801 21.2124 17.1875 21.2124C18.2374 21.216 19.2526 20.8372 20.0434 20.1466C20.8342 19.4561 21.3465 18.5012 21.4844 17.4604C21.4934 17.3766 21.475 17.2922 21.4321 17.2197C21.3892 17.1472 21.3239 17.0905 21.2461 17.0581H21.249Z" 
-						      fill="black"/>
-					</svg>  
-					+9661478939
-				</p>
-			</div>
-
-		</div>
-	</div>
-	<div class="right-row row">
-		<div class="power col-12 col-lg-4">
-			Copyright &copy; {{ '2024. All rights reserved' | t }}
-		</div>
-		<div class="power col-12 col-lg-4">
-			{{ 'Powered by ' | t }}
-			<strong>
-				 <a href="https://codendot.com" target="_blank"> 
-					Codendot
+	<div class="container">
+		<div class=" main-row">
+			<div class="logo-col col col-lg-2 col-md-4 col-6">
+				<div class="logo">
+				</div>
+				{% content "cms.contents.default.contactus" %}
+				<div class="phone-line">
+					<svg width="18" height="18" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<path
+							d="M14.543 19.183C13.6013 19.183 12.6096 18.958 11.5846 18.5247C10.5846 18.0997 9.5763 17.5164 8.59297 16.808C7.61797 16.0914 6.6763 15.2914 5.78464 14.4164C4.9013 13.5247 4.1013 12.583 3.39297 11.6164C2.6763 10.6164 2.1013 9.61636 1.69297 8.64969C1.25964 7.61636 1.04297 6.61636 1.04297 5.67469C1.04297 5.02469 1.15964 4.40802 1.38464 3.83302C1.61797 3.24136 1.99297 2.69136 2.5013 2.21636C3.14297 1.58302 3.8763 1.26636 4.65964 1.26636C4.98464 1.26636 5.31797 1.34136 5.6013 1.47469C5.9263 1.62469 6.2013 1.84969 6.4013 2.14969L8.33464 4.87469C8.50964 5.11636 8.64297 5.34969 8.73464 5.58302C8.84297 5.83302 8.9013 6.08302 8.9013 6.32469C8.9013 6.64136 8.80964 6.94969 8.63464 7.24136C8.50964 7.46636 8.31797 7.70802 8.0763 7.94969L7.50964 8.54136C7.51797 8.56636 7.5263 8.58302 7.53464 8.59969C7.63464 8.77469 7.83464 9.07469 8.21797 9.52469C8.6263 9.99136 9.00964 10.4164 9.39297 10.808C9.88464 11.2914 10.293 11.6747 10.6763 11.9914C11.1513 12.3914 11.4596 12.5914 11.643 12.683L11.6263 12.7247L12.2346 12.1247C12.493 11.8664 12.743 11.6747 12.9846 11.5497C13.443 11.2664 14.0263 11.2164 14.6096 11.458C14.8263 11.5497 15.0596 11.6747 15.3096 11.8497L18.0763 13.8164C18.3846 14.0247 18.6096 14.2914 18.743 14.608C18.868 14.9247 18.9263 15.2164 18.9263 15.508C18.9263 15.908 18.8346 16.308 18.6596 16.683C18.4846 17.058 18.268 17.383 17.993 17.683C17.518 18.208 17.0013 18.583 16.4013 18.8247C15.8263 19.058 15.2013 19.183 14.543 19.183ZM4.65964 2.51636C4.2013 2.51636 3.7763 2.71636 3.36797 3.11636C2.98464 3.47469 2.71797 3.86636 2.5513 4.29136C2.3763 4.72469 2.29297 5.18302 2.29297 5.67469C2.29297 6.44969 2.4763 7.29136 2.84297 8.15802C3.21797 9.04136 3.74297 9.95802 4.40964 10.8747C5.0763 11.7914 5.83464 12.683 6.66797 13.5247C7.5013 14.3497 8.4013 15.1164 9.3263 15.7914C10.2263 16.4497 11.1513 16.983 12.068 17.3664C13.493 17.9747 14.8263 18.1164 15.9263 17.658C16.3513 17.483 16.7263 17.2164 17.068 16.833C17.2596 16.6247 17.4096 16.3997 17.5346 16.133C17.6346 15.9247 17.6846 15.708 17.6846 15.4914C17.6846 15.358 17.6596 15.2247 17.593 15.0747C17.568 15.0247 17.518 14.933 17.3596 14.8247L14.593 12.858C14.4263 12.7414 14.2763 12.658 14.1346 12.5997C13.9513 12.5247 13.8763 12.4497 13.593 12.6247C13.4263 12.708 13.2763 12.833 13.1096 12.9997L12.4763 13.6247C12.1513 13.9414 11.6513 14.0164 11.268 13.8747L11.043 13.7747C10.7013 13.5914 10.3013 13.308 9.85964 12.933C9.45964 12.5914 9.0263 12.1914 8.5013 11.6747C8.09297 11.258 7.68464 10.8164 7.25964 10.3247C6.86797 9.86636 6.58464 9.47469 6.40964 9.14969L6.30964 8.89969C6.25964 8.70802 6.24297 8.59969 6.24297 8.48302C6.24297 8.18302 6.3513 7.91636 6.55964 7.70802L7.18464 7.05802C7.3513 6.89136 7.4763 6.73302 7.55964 6.59136C7.6263 6.48302 7.6513 6.39136 7.6513 6.30802C7.6513 6.24136 7.6263 6.14136 7.58464 6.04136C7.5263 5.90802 7.43464 5.75802 7.31797 5.59969L5.38464 2.86636C5.3013 2.74969 5.2013 2.66636 5.0763 2.60802C4.94297 2.54969 4.8013 2.51636 4.65964 2.51636ZM11.6263 12.733L11.493 13.2997L11.718 12.7164C11.6763 12.708 11.643 12.7164 11.6263 12.733Z"
+							fill="white" />
+					</svg>
+					<a class="phone" target="_blank" href="tel:{{ content.phone }}">
+						{{content.phone}}
+					</a>
+				</div>
+				<a class="email" target="_blank" href="mailto:{{content.email}}">
+					<svg width="18" height="18" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<path
+							d="M14.168 17.933H5.83464C2.79297 17.933 1.04297 16.183 1.04297 13.1414V7.30802C1.04297 4.26636 2.79297 2.51636 5.83464 2.51636H14.168C17.2096 2.51636 18.9596 4.26636 18.9596 7.30802V13.1414C18.9596 16.183 17.2096 17.933 14.168 17.933ZM5.83464 3.76636C3.4513 3.76636 2.29297 4.92469 2.29297 7.30802V13.1414C2.29297 15.5247 3.4513 16.683 5.83464 16.683H14.168C16.5513 16.683 17.7096 15.5247 17.7096 13.1414V7.30802C17.7096 4.92469 16.5513 3.76636 14.168 3.76636H5.83464Z"
+							fill="white" />
+						<path
+							d="M10.001 10.9496C9.30095 10.9496 8.59262 10.7329 8.05096 10.2913L5.44262 8.20792C5.17595 7.99125 5.12596 7.59958 5.34262 7.33292C5.55929 7.06625 5.95096 7.01625 6.21763 7.23292L8.82595 9.31625C9.45928 9.82459 10.5343 9.82459 11.1676 9.31625L13.776 7.23292C14.0426 7.01625 14.4426 7.05792 14.651 7.33292C14.8676 7.59958 14.826 7.99959 14.551 8.20792L11.9426 10.2913C11.4093 10.7329 10.701 10.9496 10.001 10.9496Z"
+							fill="white" />
+					</svg>
+					{{content.email}}
 				</a>
-			</strong>
+				{% endcontent %}
+			</div>
+			<div class="pages-col col col-lg-2 col-md-4 col-6">
+				{% contents type="home" limit=1 sort="position" %}
+				{% for content in contents %}
+				<div class="col-h">{{ content.local.footerpages }}</div>
+				{% endfor %}
+				{% endcontents %}
+				<div class="page">
+					{{ "About Us" | t | link("/default/content", {id: 'cms.contents.default.about'}) }}
+				</div>
+				<div class="page">
+					{{ "Services" | t | link("/default/content", {id: 'cms.contents.default.service'}) }}
+				</div>
+				{# <div class="page">
+					{{ "Team" | t | link("/default/content", {id: 'cms.contents.default.team'})}}
+				</div> #}
+				<div class="page">
+					{{ "Locations" | t | link("/default/contents", {type : 'location'}) }}
+				</div>
+				<div class="page">
+					{{ "News" | t | link("/default/content", {id: 'cms.contents.default.news '}) }}
+				</div>
+			</div>
+			<div class="locat-col col col-lg-3 col-md-4 col-6">
+				{% contents type="home" limit=1 sort="position" %}
+				{% for content in contents %}
+				<div class="col-h"> {{ content.local.footeroffice }} </div>
+				{% endfor %}
+				{% endcontents %}
+				<a class="loca" 
+				   target="_blank" 
+				   href="{{content.localink}}">
+					<div class="map-iconc">
+						<svg width="20" 
+						     height="20" 
+							 viewBox="0 0 24 24" 
+							 fill="none" 
+							 xmlns="http://www.w3.org/2000/svg">
+							<path
+								d="M11.9989 14.1699C9.86891 14.1699 8.12891 12.4399 8.12891 10.2999C8.12891 8.15994 9.86891 6.43994 11.9989 6.43994C14.1289 6.43994 15.8689 8.16994 15.8689 10.3099C15.8689 12.4499 14.1289 14.1699 11.9989 14.1699ZM11.9989 7.93994C10.6989 7.93994 9.62891 8.99994 9.62891 10.3099C9.62891 11.6199 10.6889 12.6799 11.9989 12.6799C13.3089 12.6799 14.3689 11.6199 14.3689 10.3099C14.3689 8.99994 13.2989 7.93994 11.9989 7.93994Z"
+								fill="white" />
+							<path
+								d="M12.0016 22.76C10.5216 22.76 9.03164 22.2 7.87164 21.09C4.92164 18.25 1.66164 13.72 2.89164 8.33C4.00164 3.44 8.27164 1.25 12.0016 1.25C12.0016 1.25 12.0016 1.25 12.0116 1.25C15.7416 1.25 20.0116 3.44 21.1216 8.34C22.3416 13.73 19.0816 18.25 16.1316 21.09C14.9716 22.2 13.4816 22.76 12.0016 22.76ZM12.0016 2.75C9.09164 2.75 5.35164 4.3 4.36164 8.66C3.28164 13.37 6.24164 17.43 8.92164 20C10.6516 21.67 13.3616 21.67 15.0916 20C17.7616 17.43 20.7216 13.37 19.6616 8.66C18.6616 4.3 14.9116 2.75 12.0016 2.75Z"
+								fill="white" />
+						</svg>
+					</div>
+					{% content "cms.contents.default.contactus" %}
+					{{content.local.location}}
+					{% endcontent %}
+				</a>
+			</div>
+
+			<div class="faq-col col col-lg-2 col-6">
+				{% contents type="home" limit=1 sort="position" %}
+				{% for content in contents %}
+				<div class="col-h">
+					{{ content.local.footerfaq | t | link( "/default/content", {type : 'faq'} ) }}
+				</div>
+				<div class="page">
+					{{ content.local.terms | t | link( "/default/content", {id : 'cms.contents.default.terms' } ) }}
+				</div>
+				<div class="page">
+					{{ content.local.privacy | t | link( "/default/content", {id : 'cms.contents.default.privacy' } ) }}
+				</div>
+				{% endfor %}
+				{% endcontents %}
+			</div>
+			<div class="media-col col col-lg-3 col-6">
+				{% contents type="home" limit=1 sort="position" %}
+				{% for content in contents %}
+				<div class="col-h">
+					{{content.local.footersocial}}
+				</div>
+				{% endfor %}
+				{% endcontents %}
+				{% content "cms.contents.default.contactus" %}
+				<div class="row-media">
+					{% if content.insta %}
+					<a href={{content.insta}} target="_blank" class="media-icon">
+						<svg width="21" height="21" viewBox="0 0 24 24" fill="none" class="media-icon-svg" class="media-icon-svg" xmlns="http://www.w3.org/2000/svg">
+							<g clip-path="url(#clip0_178_2795)">
+								<path
+									d="M14.1094 12C14.1094 13.1649 13.1649 14.1094 12 14.1094C10.8351 14.1094 9.89062 13.1649 9.89062 12C9.89062 10.8351 10.8351 9.89062 12 9.89062C13.1649 9.89062 14.1094 10.8351 14.1094 12Z"
+									fill="white" />
+								<path
+									d="M15.5625 5.625H8.4375C6.88659 5.625 5.625 6.88659 5.625 8.4375V15.5625C5.625 17.1134 6.88659 18.375 8.4375 18.375H15.5625C17.1134 18.375 18.375 17.1134 18.375 15.5625V8.4375C18.375 6.88659 17.1134 5.625 15.5625 5.625ZM12 15.5156C10.0615 15.5156 8.48438 13.9385 8.48438 12C8.48438 10.0615 10.0615 8.48438 12 8.48438C13.9385 8.48438 15.5156 10.0615 15.5156 12C15.5156 13.9385 13.9385 15.5156 12 15.5156ZM16.0312 8.67188C15.6429 8.67188 15.3281 8.35711 15.3281 7.96875C15.3281 7.58039 15.6429 7.26562 16.0312 7.26562C16.4196 7.26562 16.7344 7.58039 16.7344 7.96875C16.7344 8.35711 16.4196 8.67188 16.0312 8.67188Z"
+									fill="white" />
+								<path
+									d="M17.6719 0H6.32812C2.83884 0 0 2.83889 0 6.32812V17.6719C0 21.1612 2.83889 24 6.32812 24H17.6719C21.1612 24 24 21.1611 24 17.6719V6.32812C24 2.83884 21.1611 0 17.6719 0ZM19.7812 15.5625C19.7812 17.8887 17.8887 19.7812 15.5625 19.7812H8.4375C6.11133 19.7812 4.21875 17.8887 4.21875 15.5625V8.4375C4.21875 6.11133 6.11133 4.21875 8.4375 4.21875H15.5625C17.8887 4.21875 19.7812 6.11133 19.7812 8.4375V15.5625Z"
+									fill="white" />
+							</g>
+							<defs>
+								<clipPath id="clip0_178_2795">
+									<rect width="24" height="24" fill="white" />
+								</clipPath>
+							</defs>
+						</svg>
+					</a>
+					{% endif %}
+
+					{% if content.facebook %}
+					<a href="{{content.facebook}}" target="_blank" class="media-icon">
+						<svg width="21" height="21" viewBox="0 0 24 24" fill="none" class="media-icon-svg" xmlns="http://www.w3.org/2000/svg">
+							<g clip-path="url(#clip0_178_2800)">
+								<path
+									d="M20.7657 0H3.23405C1.44797 0 0 1.44791 0 3.23405V20.7658C0 22.552 1.44791 23.9999 3.23405 23.9999H11.8806L11.8953 15.4236H9.66721C9.52813 15.4236 9.39472 15.3685 9.2962 15.2704C9.19767 15.1722 9.14205 15.039 9.14152 14.8999L9.13084 12.1354C9.13057 12.0662 9.14398 11.9977 9.17028 11.9336C9.19658 11.8696 9.23527 11.8114 9.28412 11.7624C9.33296 11.7134 9.39101 11.6745 9.45493 11.6479C9.51884 11.6214 9.58737 11.6077 9.65658 11.6077H11.8806V8.9365C11.8806 5.83661 13.7739 4.14869 16.5392 4.14869H18.8083C18.9478 4.14869 19.0815 4.20408 19.1801 4.30268C19.2787 4.40128 19.3341 4.53501 19.3341 4.67444V7.00547C19.3341 7.14486 19.2787 7.27854 19.1802 7.37713C19.0817 7.47572 18.948 7.53114 18.8086 7.53122L17.4161 7.53186C15.9122 7.53186 15.621 8.24648 15.621 9.29522V11.6078H18.9255C19.2404 11.6078 19.4847 11.8827 19.4476 12.1954L19.1199 14.9599C19.1047 15.0877 19.0432 15.2055 18.947 15.291C18.8508 15.3765 18.7266 15.4237 18.5978 15.4237H15.6357L15.621 24H20.7658C22.5519 24 23.9998 22.5521 23.9998 20.766V3.23405C23.9998 1.44791 22.5519 0 20.7657 0Z"
+									fill="white" />
+							</g>
+							<defs>
+								<clipPath id="clip0_178_2800">
+									<rect width="24" height="24" fill="white" />
+								</clipPath>
+							</defs>
+						</svg>
+					</a>
+					{% endif %}
+
+					{% if content.youtube %}
+					<a href={{content.youtube}} target="_blank" class="media-icon">
+						<svg width="21" height="21" viewBox="0 0 24 24" fill="none" class="media-icon-svg" xmlns="http://www.w3.org/2000/svg">
+							<g clip-path="url(#clip0_178_2803)">
+								<path d="M10.2539 9.43066L14.7004 11.9604L10.2539 14.4896V9.43066Z" fill="white" />
+								<path
+									d="M21.4066 0H2.59337C1.16114 0 0 1.16114 0 2.59337V21.4066C0 22.8389 1.16114 24 2.59337 24H21.4066C22.8389 24 24 22.8389 24 21.4066V2.59337C24 1.16114 22.8389 0 21.4066 0ZM20.1448 16.0813C19.9496 16.8183 19.3728 17.3984 18.641 17.595C17.3141 17.9532 11.9944 17.9532 11.9944 17.9532C11.9944 17.9532 6.67468 17.9532 5.3478 17.595C4.616 17.3984 4.03917 16.8183 3.84393 16.0813C3.4881 14.746 3.4881 11.9602 3.4881 11.9602C3.4881 11.9602 3.4881 9.17394 3.84393 7.83863C4.03917 7.10215 4.616 6.52158 5.3478 6.32493C6.67468 5.96723 11.9944 5.96723 11.9944 5.96723C11.9944 5.96723 17.3141 5.96723 18.641 6.32493C19.3728 6.52158 19.9496 7.10215 20.1448 7.83863C20.5007 9.17394 20.5007 11.9602 20.5007 11.9602C20.5007 11.9602 20.5007 14.746 20.1448 16.0813Z"
+									fill="white" />
+							</g>
+							<defs>
+								<clipPath id="clip0_178_2803">
+									<rect width="24" height="24" fill="white" />
+								</clipPath>
+							</defs>
+						</svg>
+					</a>
+					{% endif %}
+
+					{% if content.tiktok %}
+					<a href={{content.tiktok}} target="_blank" class="media-icon">
+						<svg width="21" height="21" viewBox="0 0 24 24" fill="none" class="media-icon-svg" xmlns="http://www.w3.org/2000/svg">
+							<g clip-path="url(#clip0_178_2791)">
+								<path
+									d="M21.4066 0H2.59337C1.16114 0 0 1.16114 0 2.59337V21.4066C0 22.8389 1.16114 24 2.59337 24H21.4066C22.8389 24 24 22.8389 24 21.4066V2.59337C24 1.16114 22.8389 0 21.4066 0ZM19.4032 10.4549C17.8839 10.4549 16.476 9.96894 15.3266 9.14397V15.0981C15.3266 18.0721 12.9074 20.4913 9.93383 20.4913C8.78486 20.4913 7.71923 20.1289 6.84323 19.5137C5.45267 18.5375 4.54108 16.9227 4.54108 15.0981C4.54108 12.1245 6.96028 9.70534 9.93383 9.70534C10.1806 9.70534 10.4226 9.72548 10.6605 9.75778V12.7491C10.4306 12.677 10.1871 12.6353 9.93383 12.6353C8.57557 12.6353 7.47109 13.7403 7.47109 15.0981C7.47109 16.0439 8.00718 16.8655 8.79142 17.278C9.1332 17.4583 9.52134 17.5613 9.93383 17.5613C11.2607 17.5613 12.3427 16.506 12.3919 15.1908L12.3966 3.44877H15.3266C15.3266 3.70254 15.3514 3.95068 15.3959 4.19181C15.6028 5.30847 16.2653 6.26594 17.183 6.86477C17.8225 7.28147 18.5848 7.52493 19.4032 7.52493V10.4549Z"
+									fill="white" />
+							</g>
+							<defs>
+								<clipPath id="clip0_178_2791">
+									<rect width="24" height="24" fill="white" />
+								</clipPath>
+							</defs>
+						</svg>
+					</a>
+					{% endif %}
+
+				</div>
+				{% endcontent %}
+			</div>
+		</div>
+		<div class="white-line"></div>
+		<div class="row right-row">
+			{% if isMobile() %}
+			{% else %}
+			<div class="col-12 col-lg-4 mm">
+				Masri Money Express
+			</div>
+			{% endif %}
+			<div class="col-12 col-lg-4">
+				Copyright &copy; {{ '2024. All rights reserved' | t }}
+			</div>
+			<div class="col-12 col-lg-4 pw">
+				{{ 'Powered by' | t }}<a href="https://codendot.com" target="_blank"> Codendot</a>
+			</div>
 		</div>
 	</div>
 </footer>
