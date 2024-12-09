@@ -33,7 +33,7 @@
 {% endcontent %}
 
 
-<div class="about-legacy">
+{# <div class="about-legacy">
   <img class="triangle-abt-legacy" src="{{ 'images/triangles3.png' | alias }}" />
   {% contents type="home" limit=1 sort="position" %}
   {% for content in contents %}
@@ -58,7 +58,33 @@
     {% endcontents %}
   </div>
 
-</div>
+</div> #}
+{# {% content "cms.contents.default.team" %}
+<section class="main-team">
+  <div class="row main-team-row">
+      <div class="col-lg-3 founder-pic-col">
+          <img src="{{ content.founder.url }}" alt="founder picture" class="founder-pic">
+      </div>
+      <div class="col-lg-9 founder-desc-col">
+          <div class="founder-desc">
+              <h1 class="founder-h1">
+                  {{content.local.header}}
+              </h1>
+              <p class="founder-p">
+                  {{content.local.excerpt | styletext}}
+              </p>
+              <div class="founder-name">
+                  {{content.local.foundername}}
+              </div>
+              <div class="founder-sub-name">
+                  {{content.local.desc}}
+              </div>
+              <img src="{{content.sign.url}}" alt="Founder Signature" class="signature">
+          </div>
+      </div>
+  </div>
+</section>
+{% endcontent %} #}
 
 <div class="about-values">
 
