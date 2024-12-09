@@ -19,5 +19,9 @@
     .terms-p{
         color: black;
         font-size: 19px;
+        text-align: left;
+        @include ar {
+            text-align: right;
+        }
     }
 }
