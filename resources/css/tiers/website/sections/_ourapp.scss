@@ -17,7 +17,7 @@
         justify-content: center;
         align-items: center;
         gap: 24px;
-        margin-bottom: 4vw;
+        margin-bottom: 3vw;
 
         @media (max-width : 767px) {
             margin-bottom: unset;
@@ -45,17 +45,43 @@
             }
         }
 
-        .app-download-text {
-            max-width: 152px;
-            max-height: 50px;
-            width: 9vw;
-            height: 3vw;
+        .app-now-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(10px, 1.7vw, 32px);
+            .app-download-text {
+                margin: 0;
+                text-align: center;
+                color: white;
+                font-size: clamp(10px, 1vw, 15px);
+                font-weight: lighter;
+                @media (max-width : 767px) {
+                    font-size: 16px;
+                }
+                .app-down-text-2 {
+                    font-weight: 700;
+                    font-size: clamp(10px, 1.7vw, 32px);
+                    @media (max-width : 767px) {
+                        font-size: 30px;
+                    }
+                }
+            }
 
-            @media (max-width : 767px) {
-                width: 38vw;
-                height: 13vw;
+            .app-download-picture {
+                max-width: 160px;
+                max-height: 12px;
+                width: 10.4vw;
+                height: 0.75vw;
+                @media (max-width : 767px) {
+                    width: 37vw;
+                    height: 3vw;
+                    margin-top: 10px;
+                }
             }
         }
+
 
         .app-download {
             display: flex;
@@ -90,9 +116,11 @@
         transform: rotateY(180deg);
     }
 }
-.app-main-cont{
+
+.app-main-cont {
     padding-bottom: 24px;
-    a{
+
+    a {
         text-decoration: none;
         color: gray;
         text-align: center;
@@ -100,19 +128,23 @@
         display: block;
     }
 }
-.terms-app{
+
+.terms-app {
     padding-top: 176px;
     padding-inline: 75px;
     text-align: center;
     padding-bottom: 24px;
     max-width: 1500px;
     margin-inline: auto;
+
     @media (max-width : 767px) {
-        padding-inline : 24px;
+        padding-inline: 24px;
     }
+
     color: black;
     font-size: 19px;
     text-align: left;
+
     @include ar {
         text-align: right;
     }

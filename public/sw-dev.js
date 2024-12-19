@@ -108,9 +108,6 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "url": "images/aboutbanner.jpg",
     "revision": "24cc08a5d49d8f40cb5c887a728a037f"
   }, {
-    "url": "images/app_download.png",
-    "revision": "fc811c9af9ef07b33800c3ef26fdce1e"
-  }, {
     "url": "images/app_store.png",
     "revision": "6c2d23e70d7211f6dcbd30d85885b6dd"
   }, {
@@ -395,6 +392,9 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
   }, {
     "url": "images/why-4.svg",
     "revision": "77109bd3c8e181bce1b3f36671a8cdeb"
+  }, {
+    "url": "images/yellow-line-download.png",
+    "revision": "fc2ce655d220f9b0500f5884cfe377e3"
   }, {
     "url": "images/yellow-line.png",
     "revision": "149b976e0b19352c4c3518bb18b77e70"
