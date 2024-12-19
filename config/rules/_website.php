@@ -86,5 +86,19 @@ return [
             "id" => "cms.contents.default.privacy",
         ],
     ],
+    [
+        "route" => "/default/content",
+        "pattern" => "our_app",
+        "defaults" => [
+            "id" => "cms.contents.default.ourapp",
+        ],
+    ],
+    [
+        "route" => "/default/content",
+        "pattern" => "terms_mobile_app",
+        "defaults" => [
+            "id" => "cms.contents.default.terms-app",
+        ],
+    ],
    // 'google-maps/proxy' => 'Proxy/proxy',
 ];

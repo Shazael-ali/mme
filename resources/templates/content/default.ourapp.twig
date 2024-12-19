@@ -1,0 +1,26 @@
+{% content "cms.contents.default.ourapp" %}
+<div class="appbanner-cont">
+    <div class="appbanner">
+       <img src="{{content.appIcon.url}}" 
+            alt="MEE Pay App Icon" 
+            class="app-icon">
+       <h2 class="app-banner-header">
+           {{content.local.excerpt | styletext}}
+       </h2>
+       <img src="{{content.appNow.url}}" class="app-download-text">
+       <div class="app-download">
+           <a href="{{content.iosLink}}" style="background-image: url(' {{ content.appStore.url }} ');"></a>
+           <a href="{{content.playLink}}" style="background-image: url(' {{ content.appGooglePlay.url }} ');"></a>
+       </div>
+    </div>
+    <svg class="app-banner-svg" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path
+            d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z"
+            class="shape-fill" fill="white">
+        </path>
+    </svg>
+</div>
+<section class="app-main-cont">
+    {{ "Terms & Conditions" | t | link("/default/content", {id: 'cms.contents.default.terms-app'})}}
+</section>
+{% endcontent %}

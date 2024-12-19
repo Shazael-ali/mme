@@ -1,0 +1,119 @@
+.appbanner-cont {
+    @media (max-width: 767px) {
+        height: 195vw;
+    }
+
+    position: relative;
+    height: 59vw;
+    width: 100%;
+    background-color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .appbanner {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 24px;
+        margin-bottom: 4vw;
+
+        @media (max-width : 767px) {
+            margin-bottom: unset;
+        }
+
+        .app-icon {
+            max-width: 124px;
+            width: 8vw;
+
+            @media (max-width : 767px) {
+                max-width: 149px;
+                width: 33vw;
+            }
+        }
+
+        .app-banner-header {
+            font-family: Museo700normal;
+            color: white;
+            text-align: center;
+            margin: 0;
+            font-size: clamp(10px, 1.7vw, 32px);
+
+            @media (max-width : 767px) {
+                font-size: 1.5rem;
+            }
+        }
+
+        .app-download-text {
+            max-width: 152px;
+            max-height: 50px;
+            width: 9vw;
+            height: 3vw;
+
+            @media (max-width : 767px) {
+                width: 38vw;
+                height: 13vw;
+            }
+        }
+
+        .app-download {
+            display: flex;
+
+            @media (max-width : 767px) {
+                flex-direction: column;
+            }
+
+            a {
+                max-width: 185px;
+                max-height: 74px;
+                display: block;
+                background-size: 100% 100%;
+                width: 12vw;
+                height: 5vw;
+
+                @media (max-width : 767px) {
+                    width: 46vw;
+                    height: 19vw;
+                }
+            }
+        }
+    }
+
+    .app-banner-svg {
+        position: absolute;
+        bottom: -1px;
+        left: -50vw;
+        width: 151vw;
+        overflow: hidden;
+        line-height: 0;
+        transform: rotateY(180deg);
+    }
+}
+.app-main-cont{
+    padding-bottom: 24px;
+    a{
+        text-decoration: none;
+        color: gray;
+        text-align: center;
+        width: 100%;
+        display: block;
+    }
+}
+.terms-app{
+    padding-top: 176px;
+    padding-inline: 75px;
+    text-align: center;
+    padding-bottom: 24px;
+    max-width: 1500px;
+    margin-inline: auto;
+    @media (max-width : 767px) {
+        padding-inline : 24px;
+    }
+    color: black;
+    font-size: 19px;
+    text-align: left;
+    @include ar {
+        text-align: right;
+    }
+}

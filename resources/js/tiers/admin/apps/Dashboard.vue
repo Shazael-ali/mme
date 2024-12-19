@@ -10,11 +10,16 @@ type NumberItem = {
 
 const numbers = ref<null | Array<NumberItem>>(null);
 
-const fetchNumbers = () => {
+  const fetchNumbers = () => {
   api()
     .get("/statistic")
     .then(({ data }: any) => {
-      numbers.value = JSON.parse(data.numbers) as Array<NumberItem>;
+      numbers.value = JSON.parse(data.numbers).map((item) => {
+        try {
+          item = JSON.parse(item);
+        } catch (e) {}
+        return item;
+      }) as Array<NumberItem>;
     });
 };
 

@@ -108,6 +108,30 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "url": "images/aboutbanner.jpg",
     "revision": "24cc08a5d49d8f40cb5c887a728a037f"
   }, {
+    "url": "images/app_download.png",
+    "revision": "fc811c9af9ef07b33800c3ef26fdce1e"
+  }, {
+    "url": "images/app_store.png",
+    "revision": "6c2d23e70d7211f6dcbd30d85885b6dd"
+  }, {
+    "url": "images/app-icon-1.png",
+    "revision": "67e708acd0f43621e8de5789bf93f9ec"
+  }, {
+    "url": "images/app-icon-2.png",
+    "revision": "675e86c8822d4c673d8b86509527ee67"
+  }, {
+    "url": "images/app-icon-3.png",
+    "revision": "d2fbfa0a302152ad315d516672fa1719"
+  }, {
+    "url": "images/app-icon-4.png",
+    "revision": "e8b367070ed549f6d219fbe33b157970"
+  }, {
+    "url": "images/app-icon-5.png",
+    "revision": "d441c9d122a0cba673a48f6d938b288e"
+  }, {
+    "url": "images/app-main.png",
+    "revision": "0111dd0782cc3186e8bd1d42dc5906d0"
+  }, {
     "url": "images/arrow-circle-right.svg",
     "revision": "524297a8758c70559f6cc8567c2742e9"
   }, {
@@ -177,14 +201,11 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "url": "images/Frame.svg",
     "revision": "f2b8fba07876e896aeb64080574f1f0c"
   }, {
-    "url": "images/herbs.png",
-    "revision": "a2b64745400ed0e3f556119965cf72e4"
+    "url": "images/google_play.png",
+    "revision": "9415739be40cc74a38c1b56b087faf6f"
   }, {
     "url": "images/history-specialline.png",
     "revision": "ff9605b5533be181e58c3fcd178ca352"
-  }, {
-    "url": "images/home-banner.jpg",
-    "revision": "61dec95ba6c331a234c388de9398fc54"
   }, {
     "url": "images/home-priv-1.jpg",
     "revision": "3415eb95c781eb3f78ea5a10a027f074"
@@ -204,6 +225,15 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "url": "images/Instagram.svg",
     "revision": "6aae702b76e74825b7d267720086664e"
   }, {
+    "url": "images/iphone (1).png",
+    "revision": "b030da55c22353bab54d462ea34392c3"
+  }, {
+    "url": "images/iphone-camera.png",
+    "revision": "27df4a81019bfeef8a9aabb7dd72f7b2"
+  }, {
+    "url": "images/iphone.png",
+    "revision": "b30f04a3df281025f7061c0c8ca44caa"
+  }, {
     "url": "images/loader.png",
     "revision": "23ba66005695acf3306830a159da45c0"
   }, {
@@ -215,9 +245,6 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
   }, {
     "url": "images/locationbanner.jpg",
     "revision": "532226298233004b1aac450fa1c993d6"
-  }, {
-    "url": "images/logo-aalico.png",
-    "revision": "887167d0ab49570fc94fe717feaa0ddd"
   }, {
     "url": "images/logo-black.png",
     "revision": "cd2ef84a587568b29c34c51d85b3ec40"
@@ -246,6 +273,9 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "url": "images/map1.svg",
     "revision": "33ab36d9197bd5b3d47ad26babcbb470"
   }, {
+    "url": "images/mme_pay_app.png",
+    "revision": "9ee4ddfb7c341ef2c41b3d40b5d4adca"
+  }, {
     "url": "images/mobile.svg",
     "revision": "1b648315d3849635390ec183c4a89e7a"
   }, {
@@ -273,36 +303,6 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "url": "images/phone.svg",
     "revision": "93b6c4adf74c64d9a886ff2267114453"
   }, {
-    "url": "images/sec1.svg",
-    "revision": "32132b53003319e13a210bc2703cdb53"
-  }, {
-    "url": "images/sec2.svg",
-    "revision": "652b8b02d0860e94db34bd7c17d81325"
-  }, {
-    "url": "images/sec3.svg",
-    "revision": "e501d409eea1f3a8c3f66ce2e4cd8500"
-  }, {
-    "url": "images/sec4.svg",
-    "revision": "df4737e293b26abea75c2fcd1b5f0495"
-  }, {
-    "url": "images/sec5.svg",
-    "revision": "c3a485e4f9e78847ed19d98864082505"
-  }, {
-    "url": "images/sec6.svg",
-    "revision": "55c7934a4a8823b93ac5e2b2b1739663"
-  }, {
-    "url": "images/sec7.png",
-    "revision": "92d4318f0a146d7892a6e07c681766c5"
-  }, {
-    "url": "images/sec8.svg",
-    "revision": "cad49d293a87d81a120402712a864492"
-  }, {
-    "url": "images/sector-banner.jpg",
-    "revision": "aac613d4372bcd3c6f0494e9fbd31fc0"
-  }, {
-    "url": "images/sector-icon.png",
-    "revision": "36ce6d10a23129fd1af524e07fbf4475"
-  }, {
     "url": "images/serv1.jpg",
     "revision": "c132baabf39f55b0864ee175a4d725e3"
   }, {
@@ -311,12 +311,6 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
   }, {
     "url": "images/sms.svg",
     "revision": "de14b001a2967fd45d4737980f99de81"
-  }, {
-    "url": "images/swiper-one.png",
-    "revision": "821698e8e25a35bc6eb91bcbc2a2dbf3"
-  }, {
-    "url": "images/swiper-two.png",
-    "revision": "4ef2ae8ca4c854c5b7062555d2e06f72"
   }, {
     "url": "images/team-banner.jpg",
     "revision": "3db096b1d978a52207d47472af57d2be"
@@ -380,12 +374,6 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
   }, {
     "url": "images/values-6.jpg",
     "revision": "691be9eadcc1fb8540442642e3832bd1"
-  }, {
-    "url": "images/vision-icon-2030.png",
-    "revision": "700f9f955b0573d94a06b5d3e0ce9d5a"
-  }, {
-    "url": "images/vision-icon.png",
-    "revision": "bcfd213e72d8390671381a2cd3dd6c07"
   }, {
     "url": "images/white-pure.jpg",
     "revision": "d0a8f3d11ee23c76814bc2f7884be987"

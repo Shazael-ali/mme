@@ -47,7 +47,7 @@ function imageLoaded() {
             </h1>
         </div>
 
-        <div class="custom-shape-divider-bottom-1722925591">
+        <div class="custom">
             <svg v-if="props.lang === 'en'" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"
                 preserveAspectRatio="none">
                 <path
@@ -206,7 +206,7 @@ function imageLoaded() {
         }
     }
 
-    .custom-shape-divider-bottom-1722925591 {
+    .custom {
         position: absolute;
         bottom: -1px;
         left: -50vw;

@@ -125,7 +125,7 @@ onUnmounted(() => {
                 </button>
             </div>
         </div>
-        <div class="custom-shape-divider-bottom-1722925591">
+        <div class="custom">
 
             <svg v-if="props.lang === 'en' "
                  data-name="Layer 1" 
@@ -239,7 +239,7 @@ onUnmounted(() => {
         }
     }
 
-    .custom-shape-divider-bottom-1722925591 {
+    .custom {
         position: absolute;
         bottom: -1px;
         left: -50vw;
