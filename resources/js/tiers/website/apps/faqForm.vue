@@ -92,7 +92,7 @@ onUnmounted(() => {
         <RecaptchaInput :field="model.recap">
         </RecaptchaInput>
 
-        <Button type="submit" id="btn-in" color="primary" class="submit col-12" spinner-color="light" ref="button">
+        <Button type="submit" id="btn-in" color="primary" class="submit-faq-form col-12" spinner-color="light" ref="button">
             {{ translate("Submit") }}
         </Button>
     </form>
@@ -100,20 +100,44 @@ onUnmounted(() => {
 <style scoped lang="scss">
 .faq-form-vue {
     padding-inline: 19px;
-    padding-bottom: 12px;
+    padding-block: 12px;
+    gap: 14px;
 
     .field-wrapper-fname {
         width: 100%;
     }
+    .field-wrapper-recap {
+        margin-top: 0;
+    }
+    .field-wrapper {
 
-    .input-group {
-        >.form-control {
+        :deep(.form-label) {
+            display: none !important;
+        }
+
+        :deep(.form-control) {
             border: 0;
             border: 1px #dcdcdc solid;
             border-radius: 6px;
-            font-size: 14px;
-            padding-inline: 20px;
-            padding-block: 14px;
+            font-size: 14px !important;
+            padding-inline: 15px !important;
+            padding-block: 6px !important;
+
+            &::placeholder {
+                color: #bdbdbd;
+            }
+        }
+
+    }
+
+    .input-group {
+        :deep(.form-control) {
+            border: 0;
+            border: 1px #dcdcdc solid;
+            border-radius: 6px;
+            font-size: 14px !important;
+            padding-inline: 15px !important;
+            padding-block: 6px !important;
 
             &::placeholder {
                 color: #bdbdbd;
@@ -121,7 +145,7 @@ onUnmounted(() => {
         }
     }
 
-    button#btn-in {
+    button.submit-faq-form {
         @media (max-width: 767px) {
             width: fit-content;
             margin-inline: auto;
@@ -132,15 +156,17 @@ onUnmounted(() => {
         font-size: 15px;
         background-color: #ffd500;
         color: #1d1d1b;
-        margin-top: 32px;
+        margin-top: 12px;
         border-radius: 3px;
-        width: 145px;
-        height: 42px;
+        width: 122px;
+        height: 33px;
         font-weight: 500;
         margin-left: 0;
         border: 0;
-        font-size: 20px;
+        font-size: 16px;
         margin-inline: auto;
+        margin-top: 0;
+        padding-block: 5px;
     }
 }
 </style>

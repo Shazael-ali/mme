@@ -232,7 +232,7 @@ textarea#email-in {
   margin-top: 24px;
 }
 
-button#btn-in {
+button.submit {
   @media (max-width: 767px) {
     width: fit-content;
     margin-inline: auto;
