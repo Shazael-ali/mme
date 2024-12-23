@@ -95,7 +95,7 @@ onMounted(() => {
         </div>
 
         <div ref="phoneRowRef" class="app-items-col-img col-lg-4 col-12" >
-            <div class="app-items-iphone-frame" :style="{ background: props.frame }">
+            <div class="app-items-iphone-frame">
                 <img :src="firstItemImage" class="iphone-item-active-image" ref="imgRef" />
             </div>
         </div>
@@ -272,14 +272,14 @@ $imagesPath: "#{$rootPath}/images";
         justify-content: center;
 
         .app-items-iphone-frame {
-            background-image: url("#{$imagesPath}/phone.png");
+            background-image: url("#{$imagesPath}/phone3.png");
             height: 600px;
             background-size: 100% 100%;
             width: 305px;
             background-repeat: no-repeat;
             position: relative;
             overflow: hidden;
-            border-radius: 0px;
+            border-radius: 42px;
 
             .iphone-item-active-image {
                 position: absolute;

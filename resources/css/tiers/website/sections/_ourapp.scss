@@ -141,20 +141,21 @@
     max-width: 1700px;
     margin-inline: auto;
     width: 87%;
-    @media (max-width : 991px) {
-        margin-bottom: 36px;
-    }
+    margin-bottom: 36px;
+ 
     .app-faq-img-col {
         padding-block: 45px;
-
+        text-align: right;
         @media (max-width : 991px) {
             display: flex;
             justify-content: center;
         }
-
+        @include ar {
+            text-align: left;
+        }
         .app-faq-img {
             width: 40vw;
-            max-width: 100%;
+            max-width: 500px;
             height: auto;
             max-height: 100%;
             @media (max-width : 991px) {

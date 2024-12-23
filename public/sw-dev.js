@@ -109,7 +109,7 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "revision": "24cc08a5d49d8f40cb5c887a728a037f"
   }, {
     "url": "images/app_store.png",
-    "revision": "6c2d23e70d7211f6dcbd30d85885b6dd"
+    "revision": "0e475d07cf045c2a563285514bcb603b"
   }, {
     "url": "images/app-icon-1.png",
     "revision": "67e708acd0f43621e8de5789bf93f9ec"
@@ -199,7 +199,7 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "revision": "f2b8fba07876e896aeb64080574f1f0c"
   }, {
     "url": "images/google_play.png",
-    "revision": "9415739be40cc74a38c1b56b087faf6f"
+    "revision": "844465e36f6d0810292a3340e74a4153"
   }, {
     "url": "images/history-specialline.png",
     "revision": "ff9605b5533be181e58c3fcd178ca352"
@@ -295,7 +295,7 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "revision": "6fbc87f5f028d04caaa4359f03beaae8"
   }, {
     "url": "images/phone-card-2.png",
-    "revision": "abff31ad7b853020c9c2d9950bc8ce9e"
+    "revision": "7e79e92d3af0e02e79f6db64ae03dcf8"
   }, {
     "url": "images/phone-svg.svg",
     "revision": "f114c3f7088a4b60b587ca3e8163e167"
@@ -308,6 +308,9 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
   }, {
     "url": "images/phone2.png",
     "revision": "f39fb16dd7961c40ad685bfac07e2e98"
+  }, {
+    "url": "images/phone3.png",
+    "revision": "41b5dbf884d3e96498494f86da951e88"
   }, {
     "url": "images/serv1.jpg",
     "revision": "c132baabf39f55b0864ee175a4d725e3"
