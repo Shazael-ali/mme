@@ -28,7 +28,28 @@ class FormController extends Controller
             'data' => $data
         ];
     }
+    public function actionSendFaq()
+    {
+        \Yii::info('Received form data: ' . print_r($_POST, true), 'formData');
+        $data = post('formData');
+        
+        $recaptchaToken = $data['recap'] ?? null;
+        
+        if (!$this->verifyRecaptcha($recaptchaToken)) {
+            return [
+                'success' => false,
+                'message' => 'reCAPTCHA verification failed'
+            ];
+        }
 
+        $subject = 'MME FAQ Form Message';
+        sendEmail([param('senderEmail') => param('senderName')], $subject, 'faq-form', ['data' => $data]);
+        
+        return [
+            'success' => true,
+            'data' => $data
+        ];
+    }
     private function verifyRecaptcha($token)
     {
         if (!$token) {

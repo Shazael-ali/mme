@@ -45,6 +45,7 @@ return [
 
     'First Name'=>'الأسم',
     'Last Name'=>'الشهرة',
+    'Full Name'=>'الأسم و الشهرة',
     'Phone'=>'الهاتف',
     'Email'=>'البريد الالكتروني',
     'Message'=>'كيف يمكننا مساعدتك',
@@ -62,6 +63,6 @@ return [
     "Z-A"=>'ي-أ' , 
     
     "Our App" => "تطبيقنا" , 
-    "Terms & Conditions" => "شروط و الاحكام"
+    "Terms & Conditions" => "الشروط و الاحكام"
 ];
  

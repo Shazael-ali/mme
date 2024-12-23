@@ -45,24 +45,28 @@
             }
         }
 
-        .app-now-header {
+        .our-app-wallet-header {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             font-size: clamp(10px, 1.7vw, 32px);
+
             .app-download-text {
                 margin: 0;
                 text-align: center;
                 color: white;
                 font-size: clamp(10px, 1vw, 15px);
                 font-weight: lighter;
+
                 @media (max-width : 767px) {
                     font-size: 16px;
                 }
+
                 .app-down-text-2 {
                     font-weight: 700;
                     font-size: clamp(10px, 1.7vw, 32px);
+
                     @media (max-width : 767px) {
                         font-size: 30px;
                     }
@@ -74,6 +78,7 @@
                 max-height: 12px;
                 width: 10.4vw;
                 height: 0.75vw;
+
                 @media (max-width : 767px) {
                     width: 37vw;
                     height: 3vw;
@@ -119,6 +124,9 @@
 
 .app-main-cont {
     padding-bottom: 24px;
+    max-width: 1700px;
+    margin-inline: auto;
+    width: 87%;
 
     a {
         text-decoration: none;
@@ -126,6 +134,96 @@
         text-align: center;
         width: 100%;
         display: block;
+    }
+}
+
+.app-faq-cont {
+    max-width: 1700px;
+    margin-inline: auto;
+    width: 87%;
+    @media (max-width : 991px) {
+        margin-bottom: 36px;
+    }
+    .app-faq-img-col {
+        padding-block: 45px;
+
+        @media (max-width : 991px) {
+            display: flex;
+            justify-content: center;
+        }
+
+        .app-faq-img {
+            width: 40vw;
+            max-width: 100%;
+            height: auto;
+            max-height: 100%;
+            @media (max-width : 991px) {
+                width: 90%;
+            }
+        }
+    }
+
+    .app-faq-form-col {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+
+        .app-faq-form-h {
+            font-family: Museo700normal;
+            color: #1D1D1B;
+            margin-bottom: 0;
+        }
+
+        .howItWork {
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #1D1D1B;
+            border-radius: 11px;
+            padding-block: 14px;
+            max-width: fit-content;
+            min-width: 340px;
+            width: 50%;
+
+            .workHeader {
+                font-family: Museo700normal;
+                color: #1D1D1B;
+                margin-bottom: 0;
+                border-bottom: 1px solid #1D1D1B;
+                padding-inline: 18px;
+                padding-bottom: 13px;
+                font-size: 16px;
+            }
+
+            .work-list {
+                margin-bottom: 0;
+                padding-inline: 45px;
+                padding-top: 10px;
+                font-size: 14px;
+                font-family: Museo700normal;
+                color: #1D1D1B;
+            }
+        }
+
+        .faq-form {
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #1D1D1B;
+            border-radius: 11px;
+            padding-block: 14px;
+            max-width: fit-content;
+            min-width: 340px;
+            width: 50%;
+
+            .faq-form-header {
+                font-family: Museo700normal;
+                color: #1D1D1B;
+                margin-bottom: 0;
+                border-bottom: 1px solid #1D1D1B;
+                padding-inline: 18px;
+                padding-bottom: 13px;
+                font-size: 16px;
+            }
+        }
     }
 }
 

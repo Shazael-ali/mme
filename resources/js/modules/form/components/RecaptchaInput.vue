@@ -73,8 +73,10 @@ onMounted(() => {
 </template>
 <style lang="scss">
 iframe[title=reCAPTCHA] {
-    width: 302px;
+    max-width: 302px;
+    width: 100%;
     height: 76px;
     border-radius: 3px;
+    overflow: hidden;
 }
 </style>

@@ -5,9 +5,9 @@
         <h2 class="app-banner-header">
             {{content.local.excerpt | styletext}}
         </h2>
-        <div class="app-now-header">
+        <div class="our-app-wallet-header">
             <h2 class="app-download-text">
-                {{content.local.appNow}} 
+                {{content.local.appNow}}
                 <br>
                 <span class="app-down-text-2">
                     {{content.local.appNow2}}
@@ -29,6 +29,47 @@
     </svg>
 </div>
 <section class="app-main-cont">
-    {{ "Terms & Conditions" | t | link("/default/content", {id: 'cms.contents.default.terms-app'})}}
+    {% set lang = language() %}
+    {% set frame = alias('images/iphone.png') %}
+    {{ "ourapp" | vue ({lang : lang , frame : frame}) }}
+    {# {{ "Terms & Conditions" | t | link("/default/content", {id: 'cms.contents.default.terms-app'})}} #}
+</section>
+<section class="app-faq-cont row">
+    <div class="app-faq-img-col col-lg-6 col-12">
+        <img src="{{content.formImg.url}}" alt="MME app Image" class="app-faq-img">
+    </div>
+    <div class="app-faq-form-col col-lg-6 col-12">
+        <h2 class="app-faq-form-h">
+            {{content.local.formHeader}}
+        </h2>
+        <div class="howItWork">
+            <h4 class="workHeader">
+                {{content.local.howHeader}}
+            </h4>
+            <ul class="work-list">
+                {# <web-view blocks="{{ model.local.blocks | json }}" class="content-view list-terms">
+                </web-view> #}
+                {% set blocks = model.local.blocks.blocks %}
+                {% for block in blocks %}
+                {% if block.type == "List" %}
+                   {% set list = block %}     
+                      {% for item in list.data.list %}
+                         <li>
+                            {{item.bulletpoint}}
+                         </li>
+                      {% endfor %}
+                {% endif %}
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="faq-form">
+            <h4 class="faq-form-header">
+                {{content.local.faqHeader}}
+            </h4>
+            <div class="faq-form-main">
+                {{"faqform" | vue}}
+            </div>
+        </div>
+    </div>
 </section>
 {% endcontent %}

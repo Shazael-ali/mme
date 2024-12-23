@@ -132,6 +132,18 @@
   "_numbers.f1234f26.js": {
     "file": "chunk/numbers.f1234f26.js"
   },
+  "_phone.9f1b4b56.js": {
+    "file": "chunk/phone.9f1b4b56.js",
+    "imports": [
+      "_m597d4b2d54932809.652129af.js",
+      "_m05d145dba0ac72e9.7b7f181b.js",
+      "_m68705abf88c5baf4.ed13f6a4.js",
+      "__plugin-vue_export-helper.c27b6911.js",
+      "_api.6e78f69b.js",
+      "_strings.61d55b75.js",
+      "_app.de4abf03.js"
+    ]
+  },
   "_strings.61d55b75.js": {
     "file": "chunk/strings.61d55b75.js",
     "imports": [
@@ -291,20 +303,21 @@
     "src": "resources/js/tiers/website/startup/Faq_v2.ts"
   },
   "resources/js/tiers/website/startup/Form.ts": {
-    "file": "apps/form.79074ce2.js",
+    "file": "apps/form.d46cf7af.js",
     "imports": [
       "_app.de4abf03.js",
       "_m502f33b25d7248f3.b784527e.js",
       "_Button.5e9363db.js",
-      "_m597d4b2d54932809.652129af.js",
-      "__plugin-vue_export-helper.c27b6911.js",
-      "_m68705abf88c5baf4.ed13f6a4.js",
-      "_strings.61d55b75.js",
-      "_m05d145dba0ac72e9.7b7f181b.js",
+      "_phone.9f1b4b56.js",
       "_api.6e78f69b.js",
+      "_m597d4b2d54932809.652129af.js",
+      "_m68705abf88c5baf4.ed13f6a4.js",
+      "_m05d145dba0ac72e9.7b7f181b.js",
+      "__plugin-vue_export-helper.c27b6911.js",
       "_m0361d74c90921ad7.bef31084.js",
       "_m3f30a9aba5a92860.71ba0ef2.js",
       "_mf8968d6d9044cb78.3971ca39.js",
+      "_strings.61d55b75.js",
       "_numbers.f1234f26.js",
       "_mb65ad4d611c0eddb.0a6fdf21.js",
       "_CloseButton.d80a833b.js",
@@ -415,6 +428,26 @@
     "isEntry": true,
     "src": "resources/js/tiers/website/startup/Navbar.ts"
   },
+  "resources/js/tiers/website/startup/Ourapp.ts": {
+    "file": "apps/ourapp.bbdb6398.js",
+    "imports": [
+      "_app.de4abf03.js",
+      "_m502f33b25d7248f3.b784527e.js",
+      "_api.6e78f69b.js",
+      "_m597d4b2d54932809.652129af.js",
+      "_m05d145dba0ac72e9.7b7f181b.js",
+      "_m68705abf88c5baf4.ed13f6a4.js",
+      "__plugin-vue_export-helper.c27b6911.js",
+      "_m0361d74c90921ad7.bef31084.js",
+      "_m3f30a9aba5a92860.71ba0ef2.js",
+      "_mf8968d6d9044cb78.3971ca39.js",
+      "_mb65ad4d611c0eddb.0a6fdf21.js",
+      "_CloseButton.d80a833b.js",
+      "_m7ff43e3c2ceb3da7.2ce652f4.js"
+    ],
+    "isEntry": true,
+    "src": "resources/js/tiers/website/startup/Ourapp.ts"
+  },
   "resources/js/tiers/website/startup/Overlay.ts": {
     "file": "apps/overlay.d814a4a1.js",
     "imports": [
@@ -462,6 +495,30 @@
     ],
     "isEntry": true,
     "src": "resources/js/tiers/website/startup/Secondnav.ts"
+  },
+  "resources/js/tiers/website/startup/faqForm.ts": {
+    "file": "apps/faqform.2d9324e2.js",
+    "imports": [
+      "_app.de4abf03.js",
+      "_m502f33b25d7248f3.b784527e.js",
+      "_Button.5e9363db.js",
+      "_phone.9f1b4b56.js",
+      "_api.6e78f69b.js",
+      "_m597d4b2d54932809.652129af.js",
+      "_m05d145dba0ac72e9.7b7f181b.js",
+      "_m68705abf88c5baf4.ed13f6a4.js",
+      "__plugin-vue_export-helper.c27b6911.js",
+      "_m0361d74c90921ad7.bef31084.js",
+      "_m3f30a9aba5a92860.71ba0ef2.js",
+      "_mf8968d6d9044cb78.3971ca39.js",
+      "_strings.61d55b75.js",
+      "_numbers.f1234f26.js",
+      "_mb65ad4d611c0eddb.0a6fdf21.js",
+      "_CloseButton.d80a833b.js",
+      "_m7ff43e3c2ceb3da7.2ce652f4.js"
+    ],
+    "isEntry": true,
+    "src": "resources/js/tiers/website/startup/faqForm.ts"
   },
   "resources/js/tiers/website/website.ts": {
     "file": "website.43e95dd0.js",

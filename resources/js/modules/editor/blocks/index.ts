@@ -17,6 +17,7 @@ import Alert from "editorjs-alert";
 import { metadata } from "@/lib/metadata";
 import Author from "@/modules/editor/plugins/author/author";
 import points from "../plugins/Points/points";
+import List from "../plugins/List/list";
 
 const colors = [
   "#F44336",
@@ -281,6 +282,10 @@ export default {
   delimiter: Delimiter,
   Points: {
     class: points,
+    inlineToolbar: true,
+  },
+  List: {
+    class: List,
     inlineToolbar: true,
   },
   // header: {

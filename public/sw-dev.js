@@ -222,14 +222,14 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "url": "images/Instagram.svg",
     "revision": "6aae702b76e74825b7d267720086664e"
   }, {
-    "url": "images/iphone (1).png",
-    "revision": "b030da55c22353bab54d462ea34392c3"
-  }, {
     "url": "images/iphone-camera.png",
     "revision": "27df4a81019bfeef8a9aabb7dd72f7b2"
   }, {
-    "url": "images/iphone.png",
+    "url": "images/iphone-fill.png",
     "revision": "b30f04a3df281025f7061c0c8ca44caa"
+  }, {
+    "url": "images/iphone.png",
+    "revision": "f73b2e51983df3bbe5ae2d4c5ebaf3b2"
   }, {
     "url": "images/loader.png",
     "revision": "23ba66005695acf3306830a159da45c0"
@@ -294,11 +294,20 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "url": "images/our-serv6.jpg",
     "revision": "6fbc87f5f028d04caaa4359f03beaae8"
   }, {
+    "url": "images/phone-card-2.png",
+    "revision": "abff31ad7b853020c9c2d9950bc8ce9e"
+  }, {
     "url": "images/phone-svg.svg",
     "revision": "f114c3f7088a4b60b587ca3e8163e167"
   }, {
+    "url": "images/phone.png",
+    "revision": "69341f94bead48ada9a913632d637841"
+  }, {
     "url": "images/phone.svg",
     "revision": "93b6c4adf74c64d9a886ff2267114453"
+  }, {
+    "url": "images/phone2.png",
+    "revision": "f39fb16dd7961c40ad685bfac07e2e98"
   }, {
     "url": "images/serv1.jpg",
     "revision": "c132baabf39f55b0864ee175a4d725e3"

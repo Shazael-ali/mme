@@ -38,6 +38,10 @@ return [
         'label' => 'Locations',
     ],
     [
+        'name' => 'mobile-app',
+        'label' => 'App Item',
+    ],
+    [
         'name' => 'default',
         'label' => 'Contents',
     ],

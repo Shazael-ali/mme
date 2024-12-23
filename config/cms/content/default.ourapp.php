@@ -15,7 +15,11 @@ $setting->local()->field("appNow2")->label("Donload now part 2")->type("string")
 $setting->col2()->field("iosLink")->label("IOS download link")->type("string");
 $setting->col2()->field("playLink")->label("Android download link")->type("string");
 
-$setting->col3()->field("mainImg")->label("Main Image")->type("image")->prop("accept", ["image/png", "image/jpg", "image/jpeg", "image/svg+xml"]);
+$setting->col3()->field("formImg")->label("Form Section Image")->type("image")->prop("accept", ["image/png", "image/jpg", "image/jpeg", "image/svg+xml"]);
+
+$setting->local()->field("formHeader")->label("Form Section Header")->type("string");
+$setting->local()->field("howHeader")->label("How it Work Header")->type("string");
+$setting->local()->field("faqHeader")->label("Faq Section Header")->type("string");
 
 $setting->local()->field("termsApp")->label("Terms And Conditions")->type("text")->attribute("rows",20);
 
