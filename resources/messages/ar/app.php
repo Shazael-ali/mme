@@ -63,6 +63,10 @@ return [
     "Z-A"=>'ي-أ' , 
     
     "Our App" => "تطبيقنا" , 
-    "Terms & Conditions" => "الشروط و الاحكام"
+    "Our" => " ",
+    "Terms & Conditions" => "الشروط و الاحكام",
+    "App terms & conditions" =>  "الشروط و الاحكام",
+    "and" => 'و',
+    "privacy policy" => 'سياسة الخصوصية لتطبيقنا'
 ];
  
