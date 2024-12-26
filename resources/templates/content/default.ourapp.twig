@@ -70,6 +70,12 @@
                 {{"faqform" | vue}}
             </div>
         </div>
+        <p class="app-terms-policy">
+            {{"Our" | t}}
+            {{ "App terms & conditions" | t | link("/default/content", {id: 'cms.contents.default.terms-app'})}}
+            {{"and" | t}}
+            {{"privacy policy" | t | link("/default/content", {id: 'cms.contents.default.policy-app'})}}
+        </p>
     </div>
 </section>
 {% endcontent %}

@@ -95,10 +95,16 @@ return [
     ],
     [
         "route" => "/default/content",
-        "pattern" => "terms_mobile_app",
+        "pattern" => "terms_&_conditions_app",
         "defaults" => [
             "id" => "cms.contents.default.terms-app",
         ],
     ],
-   // 'google-maps/proxy' => 'Proxy/proxy',
+    [
+        "route" => "/default/content",
+        "pattern" => "privacy_policy_app",
+        "defaults" => [
+            "id" => "cms.contents.default.policy-app",
+        ],
+    ],
 ];

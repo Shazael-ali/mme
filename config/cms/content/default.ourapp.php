@@ -21,6 +21,4 @@ $setting->local()->field("formHeader")->label("Form Section Header")->type("stri
 $setting->local()->field("howHeader")->label("How it Work Header")->type("string");
 $setting->local()->field("faqHeader")->label("Faq Section Header")->type("string");
 
-$setting->local()->field("termsApp")->label("Terms And Conditions")->type("text")->attribute("rows",20);
-
 return $setting();
