@@ -6,6 +6,7 @@
                    img:content.bannerimg.url ,
                    lang:lang}) }}
 
-{{"locations" | vue ({ view:content.local.view })}}
+{% set img = "../../images/store_placeholder.jpg" %}
+{{"locations" | vue ({ view:content.local.view , imgPlacholder:img })}}
 
 {% endcontent %}

@@ -33,9 +33,9 @@ interface Branch {
         };
     };
 };
-
 const props = defineProps({
     view: { type: String, required: true },
+    imgPlacholder: { type: String, required: true }
 });
 
 const fetchBranches = async () => {
@@ -119,11 +119,9 @@ const mainHeight = () => {
         container.style.minHeight = `${heightContainer.value}px`;
     }
 }
-
 watch(searchResultBranches, () => {
     setTimeout(mainHeight, 0);
 }, { deep: true });
-
 onMounted(async () => {
     const pathSegments = window.location.pathname.split('/');
     currentState.value = pathSegments[pathSegments.length - 1];
@@ -143,7 +141,6 @@ onMounted(async () => {
                     <option value="desc">{{ translate('Z-A') }}</option>
                 </select>
             </div>
-
             <div class="location-card-row row">
 
                 <div class="location-card row" v-for="branch in searchResultBranches" :key="branch.id">
@@ -201,8 +198,9 @@ onMounted(async () => {
                         </button>
                     </div>
                     <div class="location-card-pic-col col-md-6 col-12">
-                        <img class="location-card-img" v-show="isImageLoaded(branch.id)" :src="branch.attrs.brancheimg.url"
-                            @load="imageLoaded(branch.id)" alt="Branch Image">
+                        <img class="location-card-img" v-show="isImageLoaded(branch.id)" 
+                             :src="branch.attrs.brancheimg.url ? branch.attrs.brancheimg.url : props.imgPlacholder"
+                             @load="imageLoaded(branch.id)" alt="Branch Image">
                         <div v-show="!isImageLoaded(branch.id)" class="card">
                             <div class="card-image loading">
                             </div>
