@@ -76,7 +76,7 @@ const send = () => {
         .post("/form/send-form", { formData })
         .then((res) => {
           //console.log('Response:', res); 
-          successToast(translate("Message Sended"));
+          successToast(translate("Sended"));
           destroyModel();
           nextTick(() => {
             newModel();

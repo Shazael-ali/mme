@@ -57,7 +57,7 @@ const send = () => {
                 .post("/form/send-faq", { formData })
                 .then((res) => {
                     console.log('Response:', res);
-                    successToast(translate("Message Sended"));
+                    successToast(translate("Sended"));
                     destroyModel();
                     nextTick(() => {
                         newModel();
