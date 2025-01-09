@@ -1,10 +1,7 @@
 {% content "cms.contents.default.contactus" %}
 
 {% set lang = language() %}
-{{"banner" | vue ({text1 : content.local.bannertext1 ,
-text2:content.local.excerpt ,
-img:content.img.url ,
-lang:lang}) }}
+{{"banner" | vue ({text1 : content.local.bannertext1 ,text2:content.local.excerpt ,img:content.img.url ,lang:lang}) }}
 
 <section class="contact-form">
 

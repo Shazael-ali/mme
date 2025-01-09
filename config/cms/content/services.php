@@ -12,7 +12,7 @@ $setting->local()->field("yellowtext")->label("Yellow Part Text")->type("text");
 
 
 
-$setting->col1()->field("imgmain")->label("Service Main Image")->type("image");
+$setting->col1()->field("imgmain")->label("Service Main Image")->type("image")->prop("accept", ["image/png", "image/jpg", "image/jpeg", "image/svg+xml"]);
 
 $setting->col1()->field("homeserv")->label("Display on the Home page")
 ->type("toggle")->prop("trueValue", "appear");
