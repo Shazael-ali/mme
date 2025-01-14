@@ -21,7 +21,9 @@ lang:lang})
     <img class="triangle-main-details-event-2" src="{{ 'images/triangles7.png' | alias }}" />
     </img>
     <img class="triangle-main-details-event" src="{{ 'images/triangles.png' | alias }}" />
+    {% if  content.local.location or content.local.date %}
     <div class="data-event-details row">
+        {% if content.local.location %}
         <div class="col-lg-6 col-12 event-details-location">
             <svg width="36" height="36" viewBox="0 0 18 22" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path
@@ -30,6 +32,8 @@ lang:lang})
             </svg>
            {{content.local.location}}
         </div>
+        {% endif %}
+        {% if content.local.date %}
         <div class="col-lg-6 col-12 event-details-date">
             <svg width="36" height="36" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path
@@ -38,7 +42,10 @@ lang:lang})
             </svg>
            {{content.local.date}}
         </div>
+        {% endif %}
     </div>
+    {% endif %}
+
 </section>
 
 <section class="details-list-event">
