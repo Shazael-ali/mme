@@ -18,6 +18,7 @@ const state = ref<string | null>(null);
 const highestPointLb = ref<number>(0);
 const MobilePointLb = ref<number>(0);
 const ViewWidth = ref<number>(0); 
+const isClickable = ref(true);
 
 const fetchBranches = () => {
     let apiUrl = `/branches?expand=local&sort=position,local.titl&lang=${props.lang}`;
@@ -27,7 +28,6 @@ const fetchBranches = () => {
     });
 
 };
-
 const formatDistrictName = (id: string): string => {
     const words = id.replace(/[^a-zA-Z-_]/g, '').split(/[-_]/);
     return words
@@ -44,7 +44,6 @@ const filterBranches = (txt: string) => {
     }
     numberBranches.value = filteredBranches.value.length;
 };
-const isClickable = ref(true);
 function calculateVW(vw) {
   return (window.innerWidth * vw) / 100;
 }

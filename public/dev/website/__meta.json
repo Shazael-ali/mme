@@ -203,7 +203,7 @@
     "src": "resources/js/tiers/website/startup/Bannersliderv2.ts"
   },
   "resources/js/tiers/website/startup/Branches.ts": {
-    "file": "apps/branches.36e8d4e0.js",
+    "file": "apps/branches.0b1fe04c.js",
     "imports": [
       "_app.de4abf03.js",
       "_api.6e78f69b.js",
@@ -429,7 +429,7 @@
     "src": "resources/js/tiers/website/startup/Navbar.ts"
   },
   "resources/js/tiers/website/startup/Ourapp.ts": {
-    "file": "apps/ourapp.6aa71490.js",
+    "file": "apps/ourapp.6c3eee18.js",
     "imports": [
       "_app.de4abf03.js",
       "_m502f33b25d7248f3.b784527e.js",

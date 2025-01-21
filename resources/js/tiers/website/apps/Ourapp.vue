@@ -14,6 +14,7 @@ const firstItemImage = ref('')
 const phoneRowRef = ref<HTMLElement | null>(null);
 const itemsButtons = ref<HTMLElement[]>([]);
 const imgRef = ref<HTMLImageElement | null>(null);
+const firstTimeMobile = ref<Boolean>(false);
 
 const fetchItems = () => {
     let apiUrl = `/items?expand=local&sort=position,local.titl&lang=${props.lang}`;
@@ -32,11 +33,18 @@ const widthOneSideAxe = computed(() => {
 });
 
 const activeAppItem = (itemId?: string) => {
-    if (isMobile() && phoneRowRef.value) {
+    if (isMobile() && phoneRowRef.value && firstTimeMobile.value) {
+        firstTimeMobile.value = true ; 
+        console.log("first time mobile : ", firstTimeMobile.value);
+        
         phoneRowRef.value.scrollIntoView({ 
             behavior: 'smooth',
             block: 'start'
         });
+    }
+    else{
+        firstTimeMobile.value = true ; 
+        console.log("first time mobile : ", firstTimeMobile.value);
     }
     if (itemId) {
         itemsButtons.value.forEach(btn => {
