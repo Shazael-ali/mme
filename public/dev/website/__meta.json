@@ -269,7 +269,7 @@
     "src": "resources/js/tiers/website/startup/Bannersliderv2.ts"
   },
   "resources/js/tiers/website/startup/Branches.ts": {
-    "file": "apps/branches.8c4a1a7b.js",
+    "file": "apps/branches.b0e31c40.js",
     "imports": [
       "_app.23d5c85e.js",
       "_api.048dd95b.js",

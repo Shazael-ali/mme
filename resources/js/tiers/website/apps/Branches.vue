@@ -17,7 +17,7 @@ const numberBranches = ref<number>(0);
 const state = ref<string | null>(null);
 const highestPointLb = ref<number>(0);
 const MobilePointLb = ref<number>(0);
-const ViewWidth = ref<number>(0); 
+const ViewWidth = ref<number>(0);
 const isClickable = ref(true);
 
 const fetchBranches = () => {
@@ -45,7 +45,7 @@ const filterBranches = (txt: string) => {
     numberBranches.value = filteredBranches.value.length;
 };
 function calculateVW(vw) {
-  return (window.innerWidth * vw) / 100;
+    return (window.innerWidth * vw) / 100;
 }
 const handleDistrictClick = (event: Event) => {
     if (!isClickable.value) {
@@ -79,32 +79,24 @@ const handleDistrictClick = (event: Event) => {
         //console.log('pathDimensions lal y hiyi', pathDimensions.y);
         //console.log('pathdimension lal height is ', pathDimensions.height);
 
-
         const formattedName = formatDistrictName(element.id);
 
         if (districtName && districtText) {
             districtName.style.top = `${y}px`;
-
             districtName.style.left = `${x}px`;
-
             if (isMobile()) {
                 districtName.style.transition = 'none';
                 // console.log('lama fett 3ala handler district function highest point hiyi' , highestPointLb.value); 
                 // console.log('differece bayneton ben y tab3 element',y , 'wl tab3 akkar',highestPointLb.value, 'howi',(y-highestPointLb.value) );
-                 MobilePointLb.value = y-highestPointLb.value;
-                 if ((pathDimensions.y/2)>(MobilePointLb.value )) {
+                MobilePointLb.value = y - highestPointLb.value;
+                if ((pathDimensions.y / 2) > (MobilePointLb.value)) {
                     //console.log('hon fett 3al if y3ni' ,pathDimensions.y/2 , 'akbar mn' ,MobilePointLb.value );
-                    
-                 }else{
+                } else {
                     //console.log('hon fett 3al else y3ni' ,pathDimensions.y/2 , 'az8ar mn' ,MobilePointLb.value );
-
-                 }
-           
-                    districtName.style.width = `${  MobilePointLb.value + 32}px`;
-
-
+                }
+                districtName.style.width = `${MobilePointLb.value + 32}px`;
             } else {
-                ViewWidth.value = calculateVW(22); 
+                ViewWidth.value = calculateVW(22);
                 districtName.style.width = `${ViewWidth.value}px`;
             }
 
@@ -164,10 +156,12 @@ const defaultDistrict = () => {
         districtName.style.left = `${x}px`;
         if (isMobile()) {
             districtName.style.transition = 'none';
-            MobilePointLb.value = y-highestPointLb.value;
-            districtName.style.width = `${ MobilePointLb.value + 32 }px`;
+            MobilePointLb.value = y - highestPointLb.value;
+            districtName.style.width = `${MobilePointLb.value + 32}px`;
+            console.log('fet 3al isMobile ??!!'); 
         } else {
-            ViewWidth.value = calculateVW(22); 
+            ViewWidth.value = calculateVW(22);
+            console.log('width li 3am yn3ata : ' , ViewWidth.value);
             districtName.style.width = `${ViewWidth.value}px`;
         }
         districtText.textContent = formattedName;
@@ -185,23 +179,23 @@ const isMobile = () => {
 };
 const calculateDynamicHeight = (element: HTMLElement | null) => {
     if (!element) return '0px';
-    
+
     const contentHeight = element.scrollHeight;
-    const vw = Math.round(window.innerWidth / 100); 
-    const finalHeight = Math.max(0, contentHeight - (100 * vw)); 
-    
+    const vw = Math.round(window.innerWidth / 100);
+    const finalHeight = Math.max(0, contentHeight - (100 * vw));
+
     return `${finalHeight}px`;
 };
 function vw(percent) {
-  var w = Math.max(document.documentElement.clientWidth, window.innerWidth || 0);
-  return (percent * w) / 100;
+    var w = Math.max(document.documentElement.clientWidth, window.innerWidth || 0);
+    return (percent * w) / 100;
 }
 onMounted(() => {
     fetchBranches();
     const form = document.querySelector('.form-sec') as HTMLElement;
     const pathDimensionsForm = form.getBoundingClientRect();
-    if(isMobile()){
-        form.style.height = `${ pathDimensionsForm.height + vw(100) + 12}px`; 
+    if (isMobile()) {
+        form.style.height = `${pathDimensionsForm.height + vw(100) + 12}px`;
     }
 });
 </script>
@@ -3484,7 +3478,7 @@ onMounted(() => {
     width: 90%;
     max-width: 1700px;
     margin: auto;
-    height: fit-content;
+    //height: fit-content;
     position: absolute;
     top: -30vw;
     box-shadow: 0px 2px 34px #0000001f;
@@ -3496,6 +3490,7 @@ onMounted(() => {
         top: -100vw;
         position: relative;
         width: 100%;
+        
     }
 
     .map-main {
@@ -3512,11 +3507,15 @@ onMounted(() => {
         }
 
         .map-svg {
-            height: 31vw;
+            height: 30vw;
             max-height: 750px;
             width: fit-content;
             margin-inline: auto;
             padding: 0;
+
+            @media (max-width: 991px) {
+                height: 50vw;
+            }
 
             @media(max-width: 767px) {
                 height: 89vw;

@@ -46,9 +46,14 @@
 
     @media (max-width: 1200px) {
       margin-bottom: 50px;
-      height: fit-content;
+      height: 100px;
     }
-
+    @media (max-width:991px) {
+      height:250px;
+    }
+    @media (max-width:767px) {
+      height:fit-content;
+    }
     .triangle-loca-1 {
       position: absolute;
       left: 0;
@@ -136,7 +141,7 @@
         border-radius: 0px 24px 24px 0px;
       }
 
-      @media (max-width: 767px) {
+      @media (max-width: 991px) {
         border-radius: 24px;
       }
 
@@ -156,7 +161,7 @@
       padding-top: 40px;
       padding-left: 55px;
 
-      @media (max-width: 767px) {
+      @media (max-width: 991px) {
         padding-inline: 12px;
       }
     }
