@@ -860,12 +860,16 @@
         }
 
         .pw {
+          text-align: right;
+          @include ar {
+            text-align: left;
+            @media (max-width: 991px) {
+              text-align: center;
+            }
+          }
           @media (max-width: 991px) {
             text-align: center;
           }
-
-          text-align: right;
-
           a {
             text-decoration: none;
             color: white;

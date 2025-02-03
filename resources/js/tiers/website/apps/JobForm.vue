@@ -193,7 +193,7 @@ onUnmounted(() => {
         }
 
         div.field-wrapper-recap {
-            width: fit-content;
+            width: 100%;
             margin-inline: auto;
             .input-group {
                 @media(max-width: 991px) {
@@ -216,7 +216,7 @@ onUnmounted(() => {
             background-color: #ffd500;
             color: #1d1d1b;
             margin-top: 32px;
-            border-radius: 9px;
+            border-radius: 7px;
             width: fit-content;
             height: 52px;
             font-weight: 500;
