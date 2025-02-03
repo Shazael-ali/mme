@@ -1,7 +1,7 @@
 <?php 
 
 return [
-    '2024. All rights reserved' => '2024. جميع الحقوق محفوظة',
+    '. All rights reserved' => '. جميع الحقوق محفوظة',
     'Powered by' => 'تطوير',
     'More About Us'=>'اعرف المزيد عنا',
     'About Us'=>'من نحن',
@@ -9,10 +9,13 @@ return [
     'Team'=>'فريقنا',
     'News'=>'أخبارنا',
     'Locations'=>'أين تجدنا',
+    'Join Us'=>'انضم الينا',
     'FAQ'=>'ألاسئلة المتكررة',
     'FAQs'=>'ألاسئلة المتكررة',
     'Contact Us'=>'تواصل معنا',
     'View More Services'=>'المزيد من خدماتنا',
+    'Letter Of Motivation'=>'رسالة الدافع',
+    'Upload Resume'=>'السيرة الذاتية',
 
     'AKKAR' => 'عكار',
     'ALEY' => 'عاليه',
@@ -69,4 +72,3 @@ return [
     "and" => 'و',
     "privacy policy" => 'سياسة الخصوصية لتطبيقنا'
 ];
- 

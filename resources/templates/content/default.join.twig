@@ -1,0 +1,34 @@
+{% content "cms.contents.default.join" %}
+
+{% set lang = language() %}
+{{"banner" | vue ({text1 : content.local.bannertxt1 ,
+text2:content.local.excerpt ,
+img:content.bannerimg.url ,
+lang:lang}) }}
+
+{% endcontent %}
+
+<section class="agent-form">
+    {{'AgentForm' | vue ({header : content.local.formHeader , text : content.local.formText})}}
+</section>
+
+<section class="positions">
+    {% content "cms.contents.default.join" %}
+    <h1 class="positions-h1">
+        {{content.local.jobsHeader}}
+    </h1>
+    {% set apply = content.local.apply %}
+    {% endcontent %}
+    <div class="positions-container container">
+        {% contents type="job" sort="position" %}
+        {% for content in contents %}
+        <div class="position">
+            <div class="position-name">
+                {{content.local.title}}
+            </div>
+            {{ apply | link('/default/content', {id: 'cms.contents.default.job' , position : content.id}) }}
+        </div>
+        {% endfor %}
+        {% endcontents %}
+    </div>
+</section>

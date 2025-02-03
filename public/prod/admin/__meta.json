@@ -1,188 +1,224 @@
 {
-  "_Button.469bfa52.js": {
-    "file": "chunk/Button.469bfa52.js",
+  "_Button.00b6e8ad.js": {
+    "file": "chunk/Button.00b6e8ad.js",
     "imports": [
-      "_m502f33b25d7248f3.f72cd2d5.js",
-      "_m597d4b2d54932809.c1a369e3.js",
-      "_m05d145dba0ac72e9.ff876e42.js",
+      "_m502f33b25d7248f3.5fc681ac.js",
+      "_m597d4b2d54932809.e553bb42.js",
+      "_m05d145dba0ac72e9.18e3c549.js",
       "__plugin-vue_export-helper.c27b6911.js"
     ]
   },
-  "_CloseButton.vue_vue_type_script_setup_true_lang.fb2ab9dd.js": {
-    "file": "chunk/CloseButton.vue_vue_type_script_setup_true_lang.fb2ab9dd.js",
+  "_CloseButton.vue_vue_type_script_setup_true_lang.a9ea3ab2.js": {
+    "file": "chunk/CloseButton.vue_vue_type_script_setup_true_lang.a9ea3ab2.js",
     "imports": [
-      "_m597d4b2d54932809.c1a369e3.js"
+      "_m597d4b2d54932809.e553bb42.js"
     ]
   },
-  "_ContentLoader.vue_vue_type_script_setup_true_lang.8b12b8a1.js": {
-    "file": "chunk/ContentLoader.vue_vue_type_script_setup_true_lang.8b12b8a1.js",
+  "_ContentLoader.vue_vue_type_script_setup_true_lang.d7535f7d.js": {
+    "file": "chunk/ContentLoader.vue_vue_type_script_setup_true_lang.d7535f7d.js",
     "imports": [
-      "_Icon.2ec6e41c.js",
-      "_m4b0a411a2715d124.70ee3635.js",
-      "_StringInput.vue_vue_type_script_setup_true_lang.94b6acdf.js",
-      "_Button.469bfa52.js",
-      "_app.96df27d9.js",
-      "_m597d4b2d54932809.c1a369e3.js",
-      "_m05d145dba0ac72e9.ff876e42.js",
-      "_m68705abf88c5baf4.3657d846.js",
+      "_Icon.27e33c65.js",
+      "_m4b0a411a2715d124.ce622877.js",
+      "_StringInput.vue_vue_type_script_setup_true_lang.1b3c11a4.js",
+      "_Button.00b6e8ad.js",
+      "_app.f792b525.js",
+      "_m597d4b2d54932809.e553bb42.js",
+      "_m05d145dba0ac72e9.18e3c549.js",
+      "_m68705abf88c5baf4.a0a612fd.js",
       "__plugin-vue_export-helper.c27b6911.js",
-      "_TextInput.vue_vue_type_script_setup_true_lang.f69363b8.js",
-      "_RadioInput.vue_vue_type_script_setup_true_lang.a1053696.js",
-      "_Modal.vue_vue_type_script_setup_true_lang.e3997900.js",
-      "_m502f33b25d7248f3.f72cd2d5.js",
-      "_index.14e3d54b.js",
+      "_TextInput.vue_vue_type_script_setup_true_lang.0a630ade.js",
+      "_RadioInput.vue_vue_type_script_setup_true_lang.00befbe2.js",
+      "_Modal.vue_vue_type_script_setup_true_lang.4b6ce69c.js",
+      "_m502f33b25d7248f3.5fc681ac.js",
+      "_index.0c5a8e16.js",
       "_mb65ad4d611c0eddb.ea39b347.js",
-      "_api.f00fdc84.js",
+      "_strings.013892f5.js",
+      "_api.7fcb6a64.js",
+      "_functions.56a654d9.js",
       "_m42ac71b54805d852.ba72a800.js",
-      "_mb119a43cff06d591.055d1acc.js",
+      "_mb119a43cff06d591.41df391a.js",
       "_m0b5eaa0946226500.50d3a68c.js",
       "_m34261b6f3a699ae6.9d02d008.js",
-      "_EditorView.vue_vue_type_style_index_0_lang.1bdd3c97.js",
+      "_EditorView.vue_vue_type_style_index_0_lang.ebbe17fe.js",
       "_m89ff8ec026ac6cd4.dcecea25.js",
       "_m6aba0213ad769775.6725be0f.js",
+      "_DropdownItem.vue_vue_type_script_setup_true_lang.fc7f6adc.js",
       "_mce6bbeab96db2519.8af556e1.js"
     ]
   },
-  "_EditorView.vue_vue_type_style_index_0_lang.1bdd3c97.js": {
-    "file": "chunk/EditorView.vue_vue_type_style_index_0_lang.1bdd3c97.js",
+  "_DropdownItem.vue_vue_type_script_setup_true_lang.fc7f6adc.js": {
+    "file": "chunk/DropdownItem.vue_vue_type_script_setup_true_lang.fc7f6adc.js",
     "imports": [
-      "_m502f33b25d7248f3.f72cd2d5.js",
-      "_Button.469bfa52.js",
-      "_m4b0a411a2715d124.70ee3635.js",
-      "_m597d4b2d54932809.c1a369e3.js",
-      "_m05d145dba0ac72e9.ff876e42.js"
+      "_Button.00b6e8ad.js",
+      "_mb65ad4d611c0eddb.ea39b347.js",
+      "_m597d4b2d54932809.e553bb42.js",
+      "_m68705abf88c5baf4.a0a612fd.js",
+      "_m05d145dba0ac72e9.18e3c549.js",
+      "__plugin-vue_export-helper.c27b6911.js",
+      "_m502f33b25d7248f3.5fc681ac.js"
     ]
   },
-  "_Icon.2ec6e41c.js": {
-    "file": "chunk/Icon.2ec6e41c.js",
+  "_EditorView.vue_vue_type_style_index_0_lang.ebbe17fe.js": {
+    "file": "chunk/EditorView.vue_vue_type_style_index_0_lang.ebbe17fe.js",
     "imports": [
-      "_m597d4b2d54932809.c1a369e3.js",
-      "_m05d145dba0ac72e9.ff876e42.js",
+      "_m502f33b25d7248f3.5fc681ac.js",
+      "_strings.013892f5.js",
+      "_m4b0a411a2715d124.ce622877.js",
+      "_m597d4b2d54932809.e553bb42.js",
+      "_m05d145dba0ac72e9.18e3c549.js"
+    ]
+  },
+  "_Icon.27e33c65.js": {
+    "file": "chunk/Icon.27e33c65.js",
+    "imports": [
+      "_m597d4b2d54932809.e553bb42.js",
+      "_m05d145dba0ac72e9.18e3c549.js",
       "__plugin-vue_export-helper.c27b6911.js"
     ]
   },
-  "_Modal.vue_vue_type_script_setup_true_lang.e3997900.js": {
-    "file": "chunk/Modal.vue_vue_type_script_setup_true_lang.e3997900.js",
+  "_Modal.vue_vue_type_script_setup_true_lang.4b6ce69c.js": {
+    "file": "chunk/Modal.vue_vue_type_script_setup_true_lang.4b6ce69c.js",
     "imports": [
-      "_Button.469bfa52.js",
+      "_CloseButton.vue_vue_type_script_setup_true_lang.a9ea3ab2.js",
       "_mb65ad4d611c0eddb.ea39b347.js",
-      "_m597d4b2d54932809.c1a369e3.js",
-      "_m68705abf88c5baf4.3657d846.js",
-      "_m05d145dba0ac72e9.ff876e42.js",
+      "_Icon.27e33c65.js",
+      "_m4b0a411a2715d124.ce622877.js",
+      "_Button.00b6e8ad.js",
+      "_m597d4b2d54932809.e553bb42.js",
+      "_m05d145dba0ac72e9.18e3c549.js",
+      "_m68705abf88c5baf4.a0a612fd.js"
+    ]
+  },
+  "_ModalForm.vue_vue_type_script_setup_true_lang.9c551423.js": {
+    "file": "chunk/ModalForm.vue_vue_type_script_setup_true_lang.9c551423.js",
+    "imports": [
+      "_m502f33b25d7248f3.5fc681ac.js",
+      "_Icon.27e33c65.js",
+      "_index.0c5a8e16.js",
+      "_m4b0a411a2715d124.ce622877.js",
+      "_m0361d74c90921ad7.afd15e33.js",
+      "_crud.b0e8926e.js",
+      "_DropdownItem.vue_vue_type_script_setup_true_lang.fc7f6adc.js",
+      "_Button.00b6e8ad.js",
+      "_m05d145dba0ac72e9.18e3c549.js",
+      "_m597d4b2d54932809.e553bb42.js",
+      "_m68705abf88c5baf4.a0a612fd.js",
       "__plugin-vue_export-helper.c27b6911.js",
-      "_m502f33b25d7248f3.f72cd2d5.js",
-      "_CloseButton.vue_vue_type_script_setup_true_lang.fb2ab9dd.js",
-      "_Icon.2ec6e41c.js",
-      "_m4b0a411a2715d124.70ee3635.js"
+      "_Modal.vue_vue_type_script_setup_true_lang.4b6ce69c.js",
+      "_StringInput.vue_vue_type_script_setup_true_lang.1b3c11a4.js"
     ]
   },
-  "_ModalForm.vue_vue_type_script_setup_true_lang.83aade78.js": {
-    "file": "chunk/ModalForm.vue_vue_type_script_setup_true_lang.83aade78.js",
+  "_RadioInput.vue_vue_type_script_setup_true_lang.00befbe2.js": {
+    "file": "chunk/RadioInput.vue_vue_type_script_setup_true_lang.00befbe2.js",
     "imports": [
-      "_m502f33b25d7248f3.f72cd2d5.js",
-      "_Icon.2ec6e41c.js",
-      "_index.14e3d54b.js",
-      "_m4b0a411a2715d124.70ee3635.js",
-      "_m0361d74c90921ad7.593dae90.js",
-      "_StringInput.vue_vue_type_script_setup_true_lang.94b6acdf.js",
-      "_Modal.vue_vue_type_script_setup_true_lang.e3997900.js",
-      "_m597d4b2d54932809.c1a369e3.js",
-      "_m05d145dba0ac72e9.ff876e42.js",
-      "_m68705abf88c5baf4.3657d846.js",
-      "__plugin-vue_export-helper.c27b6911.js",
-      "_Button.469bfa52.js",
-      "_api.f00fdc84.js"
+      "_StringInput.vue_vue_type_script_setup_true_lang.1b3c11a4.js",
+      "_m597d4b2d54932809.e553bb42.js",
+      "_m68705abf88c5baf4.a0a612fd.js",
+      "_m05d145dba0ac72e9.18e3c549.js"
     ]
   },
-  "_RadioInput.vue_vue_type_script_setup_true_lang.a1053696.js": {
-    "file": "chunk/RadioInput.vue_vue_type_script_setup_true_lang.a1053696.js",
+  "_Seo.vue_vue_type_script_setup_true_lang.2b4024f9.js": {
+    "file": "chunk/Seo.vue_vue_type_script_setup_true_lang.2b4024f9.js",
     "imports": [
-      "_StringInput.vue_vue_type_script_setup_true_lang.94b6acdf.js",
-      "_m597d4b2d54932809.c1a369e3.js",
-      "_m68705abf88c5baf4.3657d846.js",
-      "_m05d145dba0ac72e9.ff876e42.js"
+      "_api.7fcb6a64.js",
+      "_strings.013892f5.js",
+      "_index.0c5a8e16.js",
+      "_m597d4b2d54932809.e553bb42.js",
+      "_Button.00b6e8ad.js",
+      "_ModalForm.vue_vue_type_script_setup_true_lang.9c551423.js",
+      "_crud.b0e8926e.js",
+      "_StringInput.vue_vue_type_script_setup_true_lang.1b3c11a4.js",
+      "_TextInput.vue_vue_type_script_setup_true_lang.0a630ade.js",
+      "_Icon.27e33c65.js",
+      "_m4b0a411a2715d124.ce622877.js",
+      "_m05d145dba0ac72e9.18e3c549.js",
+      "_m68705abf88c5baf4.a0a612fd.js"
     ]
   },
-  "_Seo.vue_vue_type_script_setup_true_lang.fb6ecbbf.js": {
-    "file": "chunk/Seo.vue_vue_type_script_setup_true_lang.fb6ecbbf.js",
+  "_StringInput.vue_vue_type_script_setup_true_lang.1b3c11a4.js": {
+    "file": "chunk/StringInput.vue_vue_type_script_setup_true_lang.1b3c11a4.js",
     "imports": [
-      "_api.f00fdc84.js",
-      "_Button.469bfa52.js",
-      "_index.14e3d54b.js",
-      "_m597d4b2d54932809.c1a369e3.js",
-      "_ModalForm.vue_vue_type_script_setup_true_lang.83aade78.js",
-      "_StringInput.vue_vue_type_script_setup_true_lang.94b6acdf.js",
-      "_TextInput.vue_vue_type_script_setup_true_lang.f69363b8.js",
-      "_Icon.2ec6e41c.js",
-      "_m4b0a411a2715d124.70ee3635.js",
-      "_m05d145dba0ac72e9.ff876e42.js",
-      "_m68705abf88c5baf4.3657d846.js"
+      "_app.f792b525.js",
+      "_functions.56a654d9.js",
+      "_index.0c5a8e16.js",
+      "_m05d145dba0ac72e9.18e3c549.js",
+      "_m597d4b2d54932809.e553bb42.js",
+      "_m68705abf88c5baf4.a0a612fd.js",
+      "_strings.013892f5.js"
     ]
   },
-  "_StringInput.vue_vue_type_script_setup_true_lang.94b6acdf.js": {
-    "file": "chunk/StringInput.vue_vue_type_script_setup_true_lang.94b6acdf.js",
+  "_TextInput.vue_vue_type_script_setup_true_lang.0a630ade.js": {
+    "file": "chunk/TextInput.vue_vue_type_script_setup_true_lang.0a630ade.js",
     "imports": [
-      "_app.96df27d9.js",
-      "_index.14e3d54b.js",
-      "_m05d145dba0ac72e9.ff876e42.js",
-      "_m597d4b2d54932809.c1a369e3.js",
-      "_m68705abf88c5baf4.3657d846.js",
-      "_Button.469bfa52.js"
-    ]
-  },
-  "_TextInput.vue_vue_type_script_setup_true_lang.f69363b8.js": {
-    "file": "chunk/TextInput.vue_vue_type_script_setup_true_lang.f69363b8.js",
-    "imports": [
-      "_StringInput.vue_vue_type_script_setup_true_lang.94b6acdf.js",
-      "_m597d4b2d54932809.c1a369e3.js",
-      "_m68705abf88c5baf4.3657d846.js",
-      "_m05d145dba0ac72e9.ff876e42.js"
+      "_StringInput.vue_vue_type_script_setup_true_lang.1b3c11a4.js",
+      "_m597d4b2d54932809.e553bb42.js",
+      "_m68705abf88c5baf4.a0a612fd.js",
+      "_m05d145dba0ac72e9.18e3c549.js"
     ]
   },
   "__plugin-vue_export-helper.c27b6911.js": {
     "file": "chunk/_plugin-vue_export-helper.c27b6911.js"
   },
-  "_api.f00fdc84.js": {
-    "file": "chunk/api.f00fdc84.js",
+  "_api.7fcb6a64.js": {
+    "file": "chunk/api.7fcb6a64.js",
     "imports": [
       "_mb65ad4d611c0eddb.ea39b347.js",
-      "_CloseButton.vue_vue_type_script_setup_true_lang.fb2ab9dd.js",
-      "_m597d4b2d54932809.c1a369e3.js",
-      "_m05d145dba0ac72e9.ff876e42.js",
-      "_m68705abf88c5baf4.3657d846.js",
-      "_m502f33b25d7248f3.f72cd2d5.js",
+      "_CloseButton.vue_vue_type_script_setup_true_lang.a9ea3ab2.js",
+      "_m597d4b2d54932809.e553bb42.js",
+      "_m05d145dba0ac72e9.18e3c549.js",
+      "_m68705abf88c5baf4.a0a612fd.js",
+      "_m502f33b25d7248f3.5fc681ac.js",
       "_m7ff43e3c2ceb3da7.36402c06.js",
-      "_index.14e3d54b.js"
+      "_index.0c5a8e16.js"
     ]
   },
-  "_app.96df27d9.js": {
-    "file": "chunk/app.96df27d9.js",
+  "_app.f792b525.js": {
+    "file": "chunk/app.f792b525.js",
     "imports": [
-      "_m0361d74c90921ad7.593dae90.js",
-      "_m502f33b25d7248f3.f72cd2d5.js"
+      "_m0361d74c90921ad7.afd15e33.js",
+      "_m502f33b25d7248f3.5fc681ac.js"
     ]
   },
-  "_index.14e3d54b.js": {
-    "file": "chunk/index.14e3d54b.js",
+  "_crud.b0e8926e.js": {
+    "file": "chunk/crud.b0e8926e.js",
     "imports": [
-      "_m0361d74c90921ad7.593dae90.js",
-      "_m05d145dba0ac72e9.ff876e42.js",
-      "_m597d4b2d54932809.c1a369e3.js"
+      "_m502f33b25d7248f3.5fc681ac.js",
+      "_functions.56a654d9.js",
+      "_index.0c5a8e16.js",
+      "_Icon.27e33c65.js",
+      "_m4b0a411a2715d124.ce622877.js",
+      "_DropdownItem.vue_vue_type_script_setup_true_lang.fc7f6adc.js",
+      "_m597d4b2d54932809.e553bb42.js",
+      "_m05d145dba0ac72e9.18e3c549.js",
+      "_m68705abf88c5baf4.a0a612fd.js",
+      "__plugin-vue_export-helper.c27b6911.js",
+      "_api.7fcb6a64.js"
+    ]
+  },
+  "_functions.56a654d9.js": {
+    "file": "chunk/functions.56a654d9.js"
+  },
+  "_index.0c5a8e16.js": {
+    "file": "chunk/index.0c5a8e16.js",
+    "imports": [
+      "_m0361d74c90921ad7.afd15e33.js",
+      "_m05d145dba0ac72e9.18e3c549.js",
+      "_m597d4b2d54932809.e553bb42.js"
     ],
     "isDynamicEntry": true
   },
-  "_m0361d74c90921ad7.593dae90.js": {
-    "file": "chunk/m0361d74c90921ad7.593dae90.js",
+  "_m0361d74c90921ad7.afd15e33.js": {
+    "file": "chunk/m0361d74c90921ad7.afd15e33.js",
     "imports": [
       "_m3f30a9aba5a92860.71ba0ef2.js",
-      "_m05d145dba0ac72e9.ff876e42.js",
-      "_m597d4b2d54932809.c1a369e3.js"
+      "_m05d145dba0ac72e9.18e3c549.js",
+      "_m597d4b2d54932809.e553bb42.js"
     ]
   },
-  "_m05d145dba0ac72e9.ff876e42.js": {
-    "file": "chunk/m05d145dba0ac72e9.ff876e42.js",
+  "_m05d145dba0ac72e9.18e3c549.js": {
+    "file": "chunk/m05d145dba0ac72e9.18e3c549.js",
     "imports": [
-      "_m68705abf88c5baf4.3657d846.js"
+      "_m68705abf88c5baf4.a0a612fd.js"
     ]
   },
   "_m0b5eaa0946226500.50d3a68c.js": {
@@ -200,25 +236,25 @@
   "_m42ac71b54805d852.ba72a800.js": {
     "file": "chunk/m42ac71b54805d852.ba72a800.js"
   },
-  "_m4b0a411a2715d124.70ee3635.js": {
-    "file": "chunk/m4b0a411a2715d124.70ee3635.js"
+  "_m4b0a411a2715d124.ce622877.js": {
+    "file": "chunk/m4b0a411a2715d124.ce622877.js"
   },
-  "_m502f33b25d7248f3.f72cd2d5.js": {
-    "file": "chunk/m502f33b25d7248f3.f72cd2d5.js",
+  "_m502f33b25d7248f3.5fc681ac.js": {
+    "file": "chunk/m502f33b25d7248f3.5fc681ac.js",
     "imports": [
-      "_m597d4b2d54932809.c1a369e3.js",
-      "_m68705abf88c5baf4.3657d846.js"
+      "_m597d4b2d54932809.e553bb42.js",
+      "_m68705abf88c5baf4.a0a612fd.js"
     ]
   },
-  "_m597d4b2d54932809.c1a369e3.js": {
-    "file": "chunk/m597d4b2d54932809.c1a369e3.js",
+  "_m597d4b2d54932809.e553bb42.js": {
+    "file": "chunk/m597d4b2d54932809.e553bb42.js",
     "imports": [
-      "_m05d145dba0ac72e9.ff876e42.js",
-      "_m68705abf88c5baf4.3657d846.js"
+      "_m05d145dba0ac72e9.18e3c549.js",
+      "_m68705abf88c5baf4.a0a612fd.js"
     ]
   },
-  "_m68705abf88c5baf4.3657d846.js": {
-    "file": "chunk/m68705abf88c5baf4.3657d846.js"
+  "_m68705abf88c5baf4.a0a612fd.js": {
+    "file": "chunk/m68705abf88c5baf4.a0a612fd.js"
   },
   "_m6aba0213ad769775.6725be0f.js": {
     "file": "chunk/m6aba0213ad769775.6725be0f.js"
@@ -235,13 +271,13 @@
       "_m7ff43e3c2ceb3da7.36402c06.js"
     ]
   },
-  "_mb119a43cff06d591.055d1acc.js": {
-    "file": "chunk/mb119a43cff06d591.055d1acc.js",
+  "_mb119a43cff06d591.41df391a.js": {
+    "file": "chunk/mb119a43cff06d591.41df391a.js",
     "imports": [
       "_mba373c5ead58cc1c.c9fcee54.js",
-      "_m597d4b2d54932809.c1a369e3.js",
-      "_m05d145dba0ac72e9.ff876e42.js",
-      "_m68705abf88c5baf4.3657d846.js"
+      "_m597d4b2d54932809.e553bb42.js",
+      "_m05d145dba0ac72e9.18e3c549.js",
+      "_m68705abf88c5baf4.a0a612fd.js"
     ]
   },
   "_mb65ad4d611c0eddb.ea39b347.js": {
@@ -259,12 +295,15 @@
   "_mf8968d6d9044cb78.cd372fb8.js": {
     "file": "chunk/mf8968d6d9044cb78.cd372fb8.js"
   },
-  "_string.5149e427.js": {
-    "file": "chunk/string.5149e427.js",
+  "_string.766d3747.js": {
+    "file": "chunk/string.766d3747.js",
     "imports": [
-      "_app.96df27d9.js",
-      "_StringInput.vue_vue_type_script_setup_true_lang.94b6acdf.js"
+      "_app.f792b525.js",
+      "_StringInput.vue_vue_type_script_setup_true_lang.1b3c11a4.js"
     ]
+  },
+  "_strings.013892f5.js": {
+    "file": "chunk/strings.013892f5.js"
   },
   "resources/js/dev/go/vite/legacy-polyfills": {
     "file": "polyfills.74397305.js",
@@ -273,86 +312,95 @@
   },
   "resources/js/tiers/admin/admin.ts": {
     "dynamicImports": [
-      "_index.14e3d54b.js"
+      "_index.0c5a8e16.js"
     ],
-    "file": "admin.8219ebc0.js",
+    "file": "admin.28c3a783.js",
     "imports": [
-      "_m502f33b25d7248f3.f72cd2d5.js",
-      "_m4b0a411a2715d124.70ee3635.js",
-      "_Icon.2ec6e41c.js",
-      "_m597d4b2d54932809.c1a369e3.js",
-      "_m68705abf88c5baf4.3657d846.js",
-      "_m05d145dba0ac72e9.ff876e42.js",
+      "_m502f33b25d7248f3.5fc681ac.js",
+      "_m4b0a411a2715d124.ce622877.js",
+      "_Icon.27e33c65.js",
+      "_m597d4b2d54932809.e553bb42.js",
+      "_m68705abf88c5baf4.a0a612fd.js",
+      "_m05d145dba0ac72e9.18e3c549.js",
       "__plugin-vue_export-helper.c27b6911.js",
-      "_EditorView.vue_vue_type_style_index_0_lang.1bdd3c97.js",
-      "_Button.469bfa52.js",
+      "_EditorView.vue_vue_type_style_index_0_lang.ebbe17fe.js",
+      "_strings.013892f5.js",
       "_m42ac71b54805d852.ba72a800.js",
-      "_CloseButton.vue_vue_type_script_setup_true_lang.fb2ab9dd.js",
+      "_CloseButton.vue_vue_type_script_setup_true_lang.a9ea3ab2.js",
       "_mb65ad4d611c0eddb.ea39b347.js",
+      "_Button.00b6e8ad.js",
       "_m110db13e4dc1cf62.8746c87e.js"
     ],
     "isEntry": true,
     "src": "resources/js/tiers/admin/admin.ts"
   },
   "resources/js/tiers/admin/startup/Admins.ts": {
-    "file": "apps/admins.615eadad.js",
+    "file": "apps/admins.472167ed.js",
     "imports": [
-      "_app.96df27d9.js",
-      "_index.14e3d54b.js",
-      "_StringInput.vue_vue_type_script_setup_true_lang.94b6acdf.js",
-      "_string.5149e427.js",
-      "_api.f00fdc84.js",
-      "_Button.469bfa52.js",
-      "_ModalForm.vue_vue_type_script_setup_true_lang.83aade78.js",
-      "_Icon.2ec6e41c.js",
-      "_m4b0a411a2715d124.70ee3635.js",
-      "_RadioInput.vue_vue_type_script_setup_true_lang.a1053696.js",
-      "_m597d4b2d54932809.c1a369e3.js",
-      "_m05d145dba0ac72e9.ff876e42.js",
-      "_m68705abf88c5baf4.3657d846.js",
-      "_m0361d74c90921ad7.593dae90.js",
+      "_app.f792b525.js",
+      "_index.0c5a8e16.js",
+      "_StringInput.vue_vue_type_script_setup_true_lang.1b3c11a4.js",
+      "_string.766d3747.js",
+      "_api.7fcb6a64.js",
+      "_Button.00b6e8ad.js",
+      "_ModalForm.vue_vue_type_script_setup_true_lang.9c551423.js",
+      "_crud.b0e8926e.js",
+      "_Icon.27e33c65.js",
+      "_m4b0a411a2715d124.ce622877.js",
+      "_RadioInput.vue_vue_type_script_setup_true_lang.00befbe2.js",
+      "_m597d4b2d54932809.e553bb42.js",
+      "_m05d145dba0ac72e9.18e3c549.js",
+      "_m68705abf88c5baf4.a0a612fd.js",
+      "_m0361d74c90921ad7.afd15e33.js",
       "_m3f30a9aba5a92860.71ba0ef2.js",
-      "_m502f33b25d7248f3.f72cd2d5.js",
+      "_m502f33b25d7248f3.5fc681ac.js",
+      "_functions.56a654d9.js",
+      "_strings.013892f5.js",
       "_mb65ad4d611c0eddb.ea39b347.js",
       "_m110db13e4dc1cf62.8746c87e.js",
-      "_CloseButton.vue_vue_type_script_setup_true_lang.fb2ab9dd.js",
+      "_CloseButton.vue_vue_type_script_setup_true_lang.a9ea3ab2.js",
       "_m7ff43e3c2ceb3da7.36402c06.js",
       "__plugin-vue_export-helper.c27b6911.js",
-      "_Modal.vue_vue_type_script_setup_true_lang.e3997900.js"
+      "_DropdownItem.vue_vue_type_script_setup_true_lang.fc7f6adc.js",
+      "_Modal.vue_vue_type_script_setup_true_lang.4b6ce69c.js"
     ],
     "isEntry": true,
     "src": "resources/js/tiers/admin/startup/Admins.ts"
   },
   "resources/js/tiers/admin/startup/Contents.ts": {
-    "file": "apps/contents.47977658.js",
+    "file": "apps/contents.1bb982f7.js",
     "imports": [
-      "_app.96df27d9.js",
-      "_index.14e3d54b.js",
-      "_ModalForm.vue_vue_type_script_setup_true_lang.83aade78.js",
-      "_Button.469bfa52.js",
-      "_Icon.2ec6e41c.js",
-      "_m4b0a411a2715d124.70ee3635.js",
-      "_StringInput.vue_vue_type_script_setup_true_lang.94b6acdf.js",
-      "_string.5149e427.js",
-      "_api.f00fdc84.js",
-      "_m502f33b25d7248f3.f72cd2d5.js",
-      "_m597d4b2d54932809.c1a369e3.js",
-      "_m05d145dba0ac72e9.ff876e42.js",
-      "_m68705abf88c5baf4.3657d846.js",
+      "_app.f792b525.js",
+      "_index.0c5a8e16.js",
+      "_ModalForm.vue_vue_type_script_setup_true_lang.9c551423.js",
+      "_crud.b0e8926e.js",
+      "_Button.00b6e8ad.js",
+      "_Icon.27e33c65.js",
+      "_m4b0a411a2715d124.ce622877.js",
+      "_StringInput.vue_vue_type_script_setup_true_lang.1b3c11a4.js",
+      "_string.766d3747.js",
+      "_api.7fcb6a64.js",
+      "_m502f33b25d7248f3.5fc681ac.js",
+      "_m597d4b2d54932809.e553bb42.js",
+      "_m05d145dba0ac72e9.18e3c549.js",
+      "_m68705abf88c5baf4.a0a612fd.js",
       "__plugin-vue_export-helper.c27b6911.js",
-      "_TextInput.vue_vue_type_script_setup_true_lang.f69363b8.js",
-      "_ContentLoader.vue_vue_type_script_setup_true_lang.8b12b8a1.js",
-      "_RadioInput.vue_vue_type_script_setup_true_lang.a1053696.js",
-      "_Modal.vue_vue_type_script_setup_true_lang.e3997900.js",
+      "_TextInput.vue_vue_type_script_setup_true_lang.0a630ade.js",
+      "_ContentLoader.vue_vue_type_script_setup_true_lang.d7535f7d.js",
+      "_RadioInput.vue_vue_type_script_setup_true_lang.00befbe2.js",
+      "_strings.013892f5.js",
+      "_Modal.vue_vue_type_script_setup_true_lang.4b6ce69c.js",
       "_mb65ad4d611c0eddb.ea39b347.js",
-      "_Seo.vue_vue_type_script_setup_true_lang.fb6ecbbf.js",
-      "_EditorView.vue_vue_type_style_index_0_lang.1bdd3c97.js",
-      "_m0361d74c90921ad7.593dae90.js",
+      "_Seo.vue_vue_type_script_setup_true_lang.2b4024f9.js",
+      "_EditorView.vue_vue_type_style_index_0_lang.ebbe17fe.js",
+      "_m0361d74c90921ad7.afd15e33.js",
       "_m3f30a9aba5a92860.71ba0ef2.js",
-      "_CloseButton.vue_vue_type_script_setup_true_lang.fb2ab9dd.js",
+      "_DropdownItem.vue_vue_type_script_setup_true_lang.fc7f6adc.js",
+      "_functions.56a654d9.js",
+      "_CloseButton.vue_vue_type_script_setup_true_lang.a9ea3ab2.js",
       "_m7ff43e3c2ceb3da7.36402c06.js",
       "_m42ac71b54805d852.ba72a800.js",
-      "_mb119a43cff06d591.055d1acc.js",
+      "_mb119a43cff06d591.41df391a.js",
       "_mba373c5ead58cc1c.c9fcee54.js",
       "_m0b5eaa0946226500.50d3a68c.js",
       "_m34261b6f3a699ae6.9d02d008.js",
@@ -365,148 +413,184 @@
     "src": "resources/js/tiers/admin/startup/Contents.ts"
   },
   "resources/js/tiers/admin/startup/Dashboard.ts": {
-    "file": "apps/dashboard.291fa891.js",
+    "file": "apps/dashboard.eb37527d.js",
     "imports": [
-      "_app.96df27d9.js",
-      "_api.f00fdc84.js",
-      "_index.14e3d54b.js",
-      "_m597d4b2d54932809.c1a369e3.js",
-      "_m05d145dba0ac72e9.ff876e42.js",
-      "_m68705abf88c5baf4.3657d846.js",
+      "_app.f792b525.js",
+      "_api.7fcb6a64.js",
+      "_index.0c5a8e16.js",
+      "_m597d4b2d54932809.e553bb42.js",
+      "_m05d145dba0ac72e9.18e3c549.js",
+      "_m68705abf88c5baf4.a0a612fd.js",
       "__plugin-vue_export-helper.c27b6911.js",
-      "_m0361d74c90921ad7.593dae90.js",
+      "_m0361d74c90921ad7.afd15e33.js",
       "_m3f30a9aba5a92860.71ba0ef2.js",
-      "_m502f33b25d7248f3.f72cd2d5.js",
+      "_m502f33b25d7248f3.5fc681ac.js",
       "_mb65ad4d611c0eddb.ea39b347.js",
       "_m110db13e4dc1cf62.8746c87e.js",
-      "_CloseButton.vue_vue_type_script_setup_true_lang.fb2ab9dd.js",
+      "_CloseButton.vue_vue_type_script_setup_true_lang.a9ea3ab2.js",
       "_m7ff43e3c2ceb3da7.36402c06.js"
     ],
     "isEntry": true,
     "src": "resources/js/tiers/admin/startup/Dashboard.ts"
   },
-  "resources/js/tiers/admin/startup/Login.ts": {
-    "file": "apps/login.9177a7d5.js",
+  "resources/js/tiers/admin/startup/DataForm.ts": {
+    "file": "apps/dataform.c03ef478.js",
     "imports": [
-      "_app.96df27d9.js",
-      "_m502f33b25d7248f3.f72cd2d5.js",
-      "_Button.469bfa52.js",
-      "_StringInput.vue_vue_type_script_setup_true_lang.94b6acdf.js",
-      "_string.5149e427.js",
-      "_m4b0a411a2715d124.70ee3635.js",
-      "_Icon.2ec6e41c.js",
-      "_api.f00fdc84.js",
-      "_index.14e3d54b.js",
-      "_m597d4b2d54932809.c1a369e3.js",
-      "_m05d145dba0ac72e9.ff876e42.js",
-      "_m68705abf88c5baf4.3657d846.js",
-      "_m0361d74c90921ad7.593dae90.js",
-      "_m3f30a9aba5a92860.71ba0ef2.js",
+      "_app.f792b525.js",
+      "_m502f33b25d7248f3.5fc681ac.js",
+      "_Icon.27e33c65.js",
+      "_index.0c5a8e16.js",
+      "_m4b0a411a2715d124.ce622877.js",
+      "_m0361d74c90921ad7.afd15e33.js",
+      "_crud.b0e8926e.js",
+      "_DropdownItem.vue_vue_type_script_setup_true_lang.fc7f6adc.js",
+      "_Button.00b6e8ad.js",
+      "_m597d4b2d54932809.e553bb42.js",
+      "_m05d145dba0ac72e9.18e3c549.js",
+      "_m68705abf88c5baf4.a0a612fd.js",
       "__plugin-vue_export-helper.c27b6911.js",
+      "_m3f30a9aba5a92860.71ba0ef2.js",
+      "_functions.56a654d9.js",
+      "_api.7fcb6a64.js",
       "_mb65ad4d611c0eddb.ea39b347.js",
       "_m110db13e4dc1cf62.8746c87e.js",
-      "_CloseButton.vue_vue_type_script_setup_true_lang.fb2ab9dd.js",
+      "_CloseButton.vue_vue_type_script_setup_true_lang.a9ea3ab2.js",
+      "_m7ff43e3c2ceb3da7.36402c06.js"
+    ],
+    "isEntry": true,
+    "src": "resources/js/tiers/admin/startup/DataForm.ts"
+  },
+  "resources/js/tiers/admin/startup/Login.ts": {
+    "file": "apps/login.0eaf7996.js",
+    "imports": [
+      "_app.f792b525.js",
+      "_m502f33b25d7248f3.5fc681ac.js",
+      "_Button.00b6e8ad.js",
+      "_StringInput.vue_vue_type_script_setup_true_lang.1b3c11a4.js",
+      "_string.766d3747.js",
+      "_m4b0a411a2715d124.ce622877.js",
+      "_Icon.27e33c65.js",
+      "_api.7fcb6a64.js",
+      "_index.0c5a8e16.js",
+      "_m597d4b2d54932809.e553bb42.js",
+      "_m05d145dba0ac72e9.18e3c549.js",
+      "_m68705abf88c5baf4.a0a612fd.js",
+      "_m0361d74c90921ad7.afd15e33.js",
+      "_m3f30a9aba5a92860.71ba0ef2.js",
+      "__plugin-vue_export-helper.c27b6911.js",
+      "_functions.56a654d9.js",
+      "_strings.013892f5.js",
+      "_mb65ad4d611c0eddb.ea39b347.js",
+      "_m110db13e4dc1cf62.8746c87e.js",
+      "_CloseButton.vue_vue_type_script_setup_true_lang.a9ea3ab2.js",
       "_m7ff43e3c2ceb3da7.36402c06.js"
     ],
     "isEntry": true,
     "src": "resources/js/tiers/admin/startup/Login.ts"
   },
   "resources/js/tiers/admin/startup/Menu.ts": {
-    "file": "apps/menu.9bb652c7.js",
+    "file": "apps/menu.8957d1b7.js",
     "imports": [
-      "_app.96df27d9.js",
-      "_Icon.2ec6e41c.js",
-      "_m4b0a411a2715d124.70ee3635.js",
-      "_m597d4b2d54932809.c1a369e3.js",
-      "_m68705abf88c5baf4.3657d846.js",
+      "_app.f792b525.js",
+      "_Icon.27e33c65.js",
+      "_m4b0a411a2715d124.ce622877.js",
+      "_m597d4b2d54932809.e553bb42.js",
+      "_m68705abf88c5baf4.a0a612fd.js",
       "__plugin-vue_export-helper.c27b6911.js",
-      "_m0361d74c90921ad7.593dae90.js",
+      "_m0361d74c90921ad7.afd15e33.js",
       "_m3f30a9aba5a92860.71ba0ef2.js",
-      "_m05d145dba0ac72e9.ff876e42.js",
-      "_m502f33b25d7248f3.f72cd2d5.js"
+      "_m05d145dba0ac72e9.18e3c549.js",
+      "_m502f33b25d7248f3.5fc681ac.js"
     ],
     "isEntry": true,
     "src": "resources/js/tiers/admin/startup/Menu.ts"
   },
   "resources/js/tiers/admin/startup/Seo.ts": {
-    "file": "apps/seo.f413871b.js",
+    "file": "apps/seo.32b67aa9.js",
     "imports": [
-      "_app.96df27d9.js",
-      "_Seo.vue_vue_type_script_setup_true_lang.fb6ecbbf.js",
-      "_m597d4b2d54932809.c1a369e3.js",
-      "_m0361d74c90921ad7.593dae90.js",
+      "_app.f792b525.js",
+      "_Seo.vue_vue_type_script_setup_true_lang.2b4024f9.js",
+      "_m597d4b2d54932809.e553bb42.js",
+      "_m0361d74c90921ad7.afd15e33.js",
       "_m3f30a9aba5a92860.71ba0ef2.js",
-      "_m05d145dba0ac72e9.ff876e42.js",
-      "_m68705abf88c5baf4.3657d846.js",
-      "_m502f33b25d7248f3.f72cd2d5.js",
-      "_api.f00fdc84.js",
+      "_m05d145dba0ac72e9.18e3c549.js",
+      "_m68705abf88c5baf4.a0a612fd.js",
+      "_m502f33b25d7248f3.5fc681ac.js",
+      "_api.7fcb6a64.js",
       "_mb65ad4d611c0eddb.ea39b347.js",
       "_m110db13e4dc1cf62.8746c87e.js",
-      "_CloseButton.vue_vue_type_script_setup_true_lang.fb2ab9dd.js",
+      "_CloseButton.vue_vue_type_script_setup_true_lang.a9ea3ab2.js",
       "_m7ff43e3c2ceb3da7.36402c06.js",
-      "_index.14e3d54b.js",
-      "_Button.469bfa52.js",
+      "_index.0c5a8e16.js",
+      "_strings.013892f5.js",
+      "_Button.00b6e8ad.js",
       "__plugin-vue_export-helper.c27b6911.js",
-      "_ModalForm.vue_vue_type_script_setup_true_lang.83aade78.js",
-      "_Icon.2ec6e41c.js",
-      "_m4b0a411a2715d124.70ee3635.js",
-      "_StringInput.vue_vue_type_script_setup_true_lang.94b6acdf.js",
-      "_Modal.vue_vue_type_script_setup_true_lang.e3997900.js",
-      "_TextInput.vue_vue_type_script_setup_true_lang.f69363b8.js"
+      "_ModalForm.vue_vue_type_script_setup_true_lang.9c551423.js",
+      "_Icon.27e33c65.js",
+      "_m4b0a411a2715d124.ce622877.js",
+      "_crud.b0e8926e.js",
+      "_functions.56a654d9.js",
+      "_DropdownItem.vue_vue_type_script_setup_true_lang.fc7f6adc.js",
+      "_Modal.vue_vue_type_script_setup_true_lang.4b6ce69c.js",
+      "_StringInput.vue_vue_type_script_setup_true_lang.1b3c11a4.js",
+      "_TextInput.vue_vue_type_script_setup_true_lang.0a630ade.js"
     ],
     "isEntry": true,
     "src": "resources/js/tiers/admin/startup/Seo.ts"
   },
   "resources/js/tiers/admin/startup/Settings.ts": {
-    "file": "apps/settings.1e706338.js",
+    "file": "apps/settings.73b2da09.js",
     "imports": [
-      "_app.96df27d9.js",
-      "_index.14e3d54b.js",
-      "_m597d4b2d54932809.c1a369e3.js",
-      "_m502f33b25d7248f3.f72cd2d5.js",
-      "_StringInput.vue_vue_type_script_setup_true_lang.94b6acdf.js",
-      "_ContentLoader.vue_vue_type_script_setup_true_lang.8b12b8a1.js",
-      "_Button.469bfa52.js",
-      "_Icon.2ec6e41c.js",
-      "_m4b0a411a2715d124.70ee3635.js",
-      "_api.f00fdc84.js",
-      "_m05d145dba0ac72e9.ff876e42.js",
-      "_m68705abf88c5baf4.3657d846.js",
-      "_m0361d74c90921ad7.593dae90.js",
+      "_app.f792b525.js",
+      "_index.0c5a8e16.js",
+      "_m597d4b2d54932809.e553bb42.js",
+      "_m502f33b25d7248f3.5fc681ac.js",
+      "_StringInput.vue_vue_type_script_setup_true_lang.1b3c11a4.js",
+      "_ContentLoader.vue_vue_type_script_setup_true_lang.d7535f7d.js",
+      "_Button.00b6e8ad.js",
+      "_Icon.27e33c65.js",
+      "_m4b0a411a2715d124.ce622877.js",
+      "_api.7fcb6a64.js",
+      "_m05d145dba0ac72e9.18e3c549.js",
+      "_m68705abf88c5baf4.a0a612fd.js",
+      "_m0361d74c90921ad7.afd15e33.js",
       "_m3f30a9aba5a92860.71ba0ef2.js",
+      "_functions.56a654d9.js",
+      "_strings.013892f5.js",
       "__plugin-vue_export-helper.c27b6911.js",
-      "_TextInput.vue_vue_type_script_setup_true_lang.f69363b8.js",
-      "_RadioInput.vue_vue_type_script_setup_true_lang.a1053696.js",
-      "_Modal.vue_vue_type_script_setup_true_lang.e3997900.js",
+      "_TextInput.vue_vue_type_script_setup_true_lang.0a630ade.js",
+      "_RadioInput.vue_vue_type_script_setup_true_lang.00befbe2.js",
+      "_Modal.vue_vue_type_script_setup_true_lang.4b6ce69c.js",
+      "_CloseButton.vue_vue_type_script_setup_true_lang.a9ea3ab2.js",
       "_mb65ad4d611c0eddb.ea39b347.js",
       "_m110db13e4dc1cf62.8746c87e.js",
-      "_CloseButton.vue_vue_type_script_setup_true_lang.fb2ab9dd.js",
       "_m42ac71b54805d852.ba72a800.js",
-      "_mb119a43cff06d591.055d1acc.js",
+      "_mb119a43cff06d591.41df391a.js",
       "_mba373c5ead58cc1c.c9fcee54.js",
       "_m0b5eaa0946226500.50d3a68c.js",
       "_m34261b6f3a699ae6.9d02d008.js",
-      "_EditorView.vue_vue_type_style_index_0_lang.1bdd3c97.js",
+      "_EditorView.vue_vue_type_style_index_0_lang.ebbe17fe.js",
       "_m89ff8ec026ac6cd4.dcecea25.js",
       "_m7ff43e3c2ceb3da7.36402c06.js",
       "_m6aba0213ad769775.6725be0f.js",
+      "_DropdownItem.vue_vue_type_script_setup_true_lang.fc7f6adc.js",
       "_mce6bbeab96db2519.8af556e1.js"
     ],
     "isEntry": true,
     "src": "resources/js/tiers/admin/startup/Settings.ts"
   },
   "resources/js/tiers/admin/startup/ThemeSwitcher.ts": {
-    "file": "apps/themeswitcher.c90c422e.js",
+    "file": "apps/themeswitcher.e038da1a.js",
     "imports": [
-      "_app.96df27d9.js",
-      "_m502f33b25d7248f3.f72cd2d5.js",
-      "_m4b0a411a2715d124.70ee3635.js",
-      "_Icon.2ec6e41c.js",
-      "_index.14e3d54b.js",
-      "_m0361d74c90921ad7.593dae90.js",
-      "_m597d4b2d54932809.c1a369e3.js",
-      "_m05d145dba0ac72e9.ff876e42.js",
-      "_m68705abf88c5baf4.3657d846.js",
+      "_app.f792b525.js",
+      "_m502f33b25d7248f3.5fc681ac.js",
+      "_m4b0a411a2715d124.ce622877.js",
+      "_Icon.27e33c65.js",
+      "_index.0c5a8e16.js",
+      "_m0361d74c90921ad7.afd15e33.js",
+      "_m597d4b2d54932809.e553bb42.js",
+      "_m05d145dba0ac72e9.18e3c549.js",
+      "_m68705abf88c5baf4.a0a612fd.js",
       "__plugin-vue_export-helper.c27b6911.js",
       "_m3f30a9aba5a92860.71ba0ef2.js"
     ],

@@ -1,0 +1,114 @@
+{% content "cms.contents.default.job" %}
+
+{% set lang = language() %}
+{{"banner" | vue ({text1 : content.local.bannertxt1 ,
+text2:content.local.excerpt ,
+img:content.bannerimg.url ,
+lang:lang}) }}
+
+{% set apply = content.local.apply %}
+{% set back = content.local.back %}
+{% set jobTitle = content.local.jobTitle %}
+{% set description = content.local.description %}
+{% set summary = content.local.summary %}
+{% set key = content.local.key %}
+{% set qualifi = content.local.qualifi %}
+{% set prefer = content.local.prefer %}
+
+{% endcontent %}
+
+{% set jobname = '' %}
+{% set jobid = '' %}
+
+<section class="job">
+    {% contents type="job" sort="position" %}
+    {% for content in contents %}
+    {% if get('position') == content.id %}
+    <div class="back-navigation">
+        <svg width="24" 
+             height="24" 
+             viewBox="0 0 24 24" 
+             fill="none" 
+             xmlns="http://www.w3.org/2000/svg">
+            <path d="M15.0013 20.6695C14.8113 20.6695 14.6213 20.5995 14.4713 20.4495L7.95125 13.9295C6.89125 12.8695 6.89125 11.1295 7.95125 10.0695L14.4713 3.54953C14.7613 3.25953 15.2413 3.25953 15.5312 3.54953C15.8212 3.83953 15.8212 4.31953 15.5312 4.60953L9.01125 11.1295C8.53125 11.6095 8.53125 12.3895 9.01125 12.8695L15.5312 19.3895C15.8212 19.6795 15.8212 20.1595 15.5312 20.4495C15.3813 20.5895 15.1912 20.6695 15.0013 20.6695Z" fill="#1D1D1B"/>
+        </svg>
+        {{ back | link('/default/content', {id: 'cms.contents.default.join'}) }}
+    </div>
+    <div class="title-apply">
+        <h1 class="job-title">
+            {{ jobTitle }} 
+            {{content.local.title | stringYouss}}
+        </h1>
+        {{ 'ApplyButton' | vue ({text : apply , section : 'job-form-section'}) }}
+    </div>
+    <div class="job-desc">
+        <h3 class="job-desc-header">
+            {{ description }}
+        </h3>
+        <div class="job-desc-text">
+            {{ content.local.excerpt | styletext }}
+        </div>
+    </div>
+    <div class="job-desc">
+        <h3 class="job-desc-header">
+            {{ summary }}
+        </h3>
+        <div class="job-desc-text">
+            {{ content.local.summary | styletext }}
+        </div>
+    </div>
+    <div class="job-desc">
+        <h3 class="job-desc-header">
+            {{ key }}
+        </h3>
+        <div class="job-desc-text">
+            <ul>
+                {% for key in content.local.keys %}
+                    <li class="key-point">
+                      {{key.keyT}}
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    <div class="job-desc">
+        <h3 class="job-desc-header">
+            {{ qualifi }}
+        </h3>
+        <div class="job-desc-text">
+            <ul>
+                {% for qualif in content.local.qualifis %}
+                    <li class="key-point">
+                      {{qualif.qualiT}}
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    <div class="job-desc">
+        <h3 class="job-desc-header">
+            {{ prefer }}
+        </h3>
+        <div class="job-desc-text">
+            {{ content.local.pQualification | styletext }}
+        </div>
+    </div>
+    {% set jobname = content.local.title %}
+    {% set jobid = content.id %}
+    {% endif %}
+    {% endfor %}
+    {% endcontents %}
+   
+</section>
+
+<section class="job-form" id="job-form-section">
+
+    {% content "cms.contents.default.job" %}
+
+       {{'JobForm' | vue ({header : content.local.formHeader, 
+                           text : content.local.formText, 
+                           submit : content.local.submit,
+                           jobName : jobname,
+                           jobId : jobid})}}
+    {% endcontent %}
+</section>

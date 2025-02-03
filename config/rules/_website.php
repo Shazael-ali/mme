@@ -107,4 +107,18 @@ return [
             "id" => "cms.contents.default.policy-app",
         ],
     ],
+    [
+        "route" => "/default/content",
+        "pattern" => "join_us",
+        "defaults" => [
+            "id" => "cms.contents.default.join",
+        ],
+    ],
+    [
+        "route" => "/default/content",
+        "pattern" => "job_description",
+        "defaults" => [
+            "id" => "cms.contents.default.job",
+        ],
+    ],
 ];

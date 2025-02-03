@@ -1,0 +1,52 @@
+.job {
+    width: 75%;
+    margin-inline: auto;
+    max-width: 1700px;
+    @media (max-width:991px) {
+        width: 88%;
+    }
+    .back-navigation {
+        display: flex;
+        align-items: center;
+        margin-bottom: 20px;
+        @include ar {
+            justify-content: start;
+            direction: ltr;        
+        }
+        a {
+            color: #1d1d1b;
+            font-family: Museo700normal;
+            text-decoration: none;
+        }
+    }
+
+    .title-apply {
+        margin-bottom: 20px;
+        display: flex;
+        justify-content: space-between;
+
+        .job-title {
+            color: #1d1d1b;
+            font-family: Museo700normal;
+            font-size: 25px;
+            margin-bottom: 0px;
+        }
+    }
+
+    .job-desc {
+        margin-bottom: 20px;
+
+        .job-desc-header {
+            color: #1d1d1b;
+            font-family: Museo700normal;
+            font-size: 21px;
+            margin-bottom: 6px;
+        }
+
+        .job-desc-text {
+            color: #1d1d1b;
+            font-family: Museo500normal;
+            font-size: 15px;
+        }
+    }
+}

@@ -14,7 +14,7 @@
 	<div class="overlay-cont">
 		{{ "About Us" | t | link("/default/content", {id: 'cms.contents.default.about'})}}
 		{{ "Services" | t | link("/default/content", {id: 'cms.contents.default.service'}) }}
-		{# {{ "Team" | t | link("/default/content", {id: 'cms.contents.default.team'})}} #}
+		{# {{ "Team" | t | link("/default/content", {id: 'cms.contents.default.team'})}}  #}
 		{{ "News" | t | link("/default/content", {id: 'cms.contents.default.news'})}}
 		{{ "Locations" | t | link("/default/contents", {type : 'location'})}}
 		{{ "FAQ" | t | link("/default/content", {type : 'faq'})}}
@@ -128,7 +128,8 @@
 					<div class="menu">
 						{{ "About Us" | t | link("/default/content", {id: 'cms.contents.default.about'}) }}
 						{{ "Services" | t | link("/default/content", {id: 'cms.contents.default.service'}) }}
-						{# {{ "Team" | t | link("/default/content", {id: 'cms.contents.default.team'}) }} #}
+						{{ "Join Us" | t | link("/default/content", {id: 'cms.contents.default.join'}) }}
+						{# {{ "Team" | t | link("/default/content", {id: 'cms.contents.default.team'}) }}  #}
 						{{ "News" | t | link("/default/content", {id: 'cms.contents.default.news'}) }}
 						{{ "Locations" | t | link("/default/contents", {type : 'location'}) }}
 						{{ "Our App" | t | link("/default/content", {id: 'cms.contents.default.ourapp'})}}
@@ -372,7 +373,7 @@
 			</div>
 			{% endif %}
 			<div class="col-12 col-lg-4">
-				Copyright &copy; {{ '2024. All rights reserved' | t }}
+				Copyright &copy; {{ "now" | date("Y") }} {{ '. All rights reserved' | t }}
 			</div>
 			<div class="col-12 col-lg-4 pw">
 				{{ 'Powered by' | t }}<a href="https://codendot.com" target="_blank"> Codendot</a>

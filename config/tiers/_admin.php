@@ -17,6 +17,12 @@ return [
                 ],
             ],
             [
+                'title' => ['mdiAccount', 'Form Data'],
+                'items' => [
+                    ['CVs', Url::to(['/panel/cvs'], true), route() == "panel/cvs"]
+                ],
+            ],
+            [
                 'title' => ['mdiAccount', 'Users'],
                 'items' => [
                     ['Admins', Url::to(['/panel/admins'], true), route() == "panel/admins"]

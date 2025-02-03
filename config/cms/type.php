@@ -38,6 +38,10 @@ return [
         'label' => 'Locations',
     ],
     [
+        'name' => 'job',
+        'label' => 'Jobs',
+    ],
+    [
         'name' => 'mobile-app',
         'label' => 'App Item',
     ],

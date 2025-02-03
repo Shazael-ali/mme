@@ -52,4 +52,7 @@ return [
     'POST settings/references' => '/setting/save-reference',
     'GET settings/system' => '/setting/system',
     'POST settings/system' => '/setting/save-system',
+
+    // job
+    'GET jobname' => '/job/jobname',
 ];

@@ -1,0 +1,72 @@
+.positions {
+    max-width: 1700px;
+    width: 98%;
+    margin-inline: auto;
+    margin-top: 52px;
+    margin-bottom: 52px;
+
+    @media (max-width: 991px) {
+        width: 92%;
+    }
+
+    .positions-h1 {
+        color: #1d1d1b;
+        font-family: Museo700normal;
+        font-size: 30px;
+        text-align: center;
+        margin-bottom: 58px;
+
+        @media (max-width: 991px) {
+            font-size: 24px;
+            margin-bottom: 32px;
+        }
+    }
+
+    .positions-container {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+
+        .position {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            align-items: center;
+            box-shadow: 0px 12px 26px rgb(0 0 0 / 6%);
+            border-radius: 12px;
+            padding-inline: 12px;
+            padding-bottom: 12px;
+
+            .position-name {
+                color: #1d1d1b;
+                font-family: Museo700normal;
+                font-size: 24px;
+                width: fit-content;
+
+                @media (max-width: 991px) {
+                    font-size: 20px;
+                }
+            }
+
+            a {
+                @media (max-width: 991px) {
+                    padding-inline: 8px;
+                    font-size: 14px;
+                    padding-block: 7px;
+                }
+
+                background-color: #ffd500;
+                color: #1d1d1b;
+                border-radius: 5px;
+                width: fit-content;
+                height: fit-content;
+                border: 0;
+                font-size: 18px;
+                font-family: Museo700normal;
+                text-decoration: none;
+                padding-block: 11px;
+                padding-inline: 48px;
+            }
+        }
+    }
+}
