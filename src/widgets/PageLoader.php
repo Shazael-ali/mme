@@ -88,7 +88,7 @@ class PageLoader extends Widget
         z-index: 99999;
         transition: all .5s linear;
         opacity: 1;
-        background-color:white ; 
+        background-color:white; 
       }
 
       .page-loader.open {

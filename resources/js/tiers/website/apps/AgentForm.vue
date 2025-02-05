@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import Button from "@/modules/bootstrap/components/Button.vue";
 import StringInput from "@/modules/form/components/StringInput.vue";
+import PhoneInput from "@/modules/form/components/PhoneInput.vue";
 import RecaptchaInput from "@/modules/form/components/RecaptchaInput.vue";
 import TextInput from "@/modules/form/components/TextInput.vue";
 import { createModel } from "@/modules/form/hooks/model";
@@ -51,11 +52,11 @@ class email extends Model {
                 StringRule
             ],
             [
-                [this.fname, this.lname, this.email, this.phone],
+                [this.fname, this.lname, this.email],
                 RequiredRule,
             ],
             [[this.email], EmailRule],
-            [[this.phone], PhoneRule],
+           // [[this.phone], PhoneRule],
         ];
     }
 }
@@ -109,8 +110,8 @@ onUnmounted(() => {
                 <StringInput :field="model.email" class="agent-mail" id="email-in">
                 </StringInput>
 
-                <StringInput :field="model.phone" class="agent-number" id="phone-in">
-                </StringInput>
+                <PhoneInput :field="model.phone" class="agent-number" id="phone-in" defaultCountry="lb" defaultCallingCode="961">
+                </PhoneInput>
             </div>
 
             <RecaptchaInput :field="model.recap" class="agent-recap">

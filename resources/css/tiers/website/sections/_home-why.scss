@@ -116,9 +116,11 @@
                 &:hover {
                     background-color: #ffd500;
                     color: white;
-
                     .col-h {
                         color: white;
+                        .planted-nb{
+                            color: white;
+                        }
                     }
 
                     .col-p {

@@ -1,28 +1,19 @@
 import { Rule } from "../lib/rule";
-import { translate } from "@/lib/metadata";
-
+import { isValidPhoneNumber } from "libphonenumber-js";
 
 export class PhoneRule extends Rule {
   get defaultMessage(): string {
-    return ` ${translate('Invalid')}` + " {attribute}";
+    return "Invalid {attribute}";
   }
-
   validate(): Promise<boolean> {
     return new Promise((resolve) => {
-      const phoneNumber = this.field.value;
-
-      if (phoneNumber.trim() === "") {
-        resolve(true);
-        return;
+      if (this.field.value.startsWith("+null")) {
+        this.field.update(this.field.value.replace("+null", ""));
       }
-
-      const regex = /^(\+)?[0-9]+$/;
-
-      if (regex.test(phoneNumber)) {
-        resolve(true);
-      } else {
-        resolve(false);
+      if (this.field.value === `+${this.field.extra.callingCode}`) {
+        this.field.update("");
       }
+      resolve(!this.field.value || isValidPhoneNumber(this.field.value));
     });
   }
 }

@@ -7,24 +7,6 @@
   {% endfor %}
   {% endcontents %}
   <div class="history">
-
-    {# <div class="line-special row">
-
-      <div class="space1 col-md-5">
-      </div>
-
-      <div class="history-line col-md-2">
-        <div class="histor-line">
-          2005
-        </div>
-      </div>
-
-      <div class="space2 col-md-5">
-        MME established a partnership with MoneyGram
-        and secured licensing from the Central Bank.
-      </div>
-
-    </div> #}
     {% contents type="home-legacy" sort="position" %}
     {% for content in contents %}
     {% if loop.index is even %}
@@ -40,8 +22,7 @@
         {{content.local.title}}
       </div>
     </div>
-
-    <div class="line-1 row">
+    <div class="line-1 row"data-aos="fade-up">
 
       <div class="space1 col-md-5">
         {{content.local.excerpt}}
@@ -57,11 +38,10 @@
       </div>
 
     </div>
+
     {% else %}
 
-
     {% if loop.first %}
-
     <div class='row1-phone row'>
       <div class="pic-col col-4">
         {{content.local.title}}
@@ -70,7 +50,6 @@
         {{content.local.excerpt}}
       </div>
     </div>
-
     <div class="line-special row">
       <div class="space1 col-md-5">
 
@@ -87,11 +66,9 @@
       </div>
     </div>
     {% else %}
-
     <div class='yellow-row1'>
       <img class="yellow-line1" src='{{ ' images/yellow-line.png' | alias }}' />
     </div>
-    
     <div class='row1-phone row'>
       <div class="pic-col col-4">
         {{content.local.title}}
@@ -100,7 +77,6 @@
         {{content.local.excerpt}}
       </div>
     </div>
-
     <div class="line-2 row">
       <div class="space1 col-md-5">
 
@@ -117,6 +93,7 @@
       </div>
     </div>
     {% endif %}
+
     {% endif %}
     {% endfor %}
     {% endcontents %}
@@ -125,7 +102,7 @@
   <img class="img-hist-2" alt="image" src="{{ 'images/triangles3.png' | alias }}" />
 </div>
 
-  <div class="home-privacy">
+<div class="home-privacy">
     {% contents type="home" limit=1 sort="position" %}
     {% for content in contents %}
     <h1 class='priv-h1'>
@@ -169,9 +146,9 @@
     <img class="img-priv-1" alt="image" src="{{ 'images/triangles3.png' | alias }}" />
     <img class="img-priv-2" alt="image" src="{{ 'images/triangles3.png' | alias }}" />
 
-  </div>
+</div>
 
-  <div class="home-faq" lang="{{ language() }}">
+<div class="home-faq" lang="{{ language() }}">
     {% contents type="home" limit=1 sort="position" %}
     {% for content in contents %}
     <h1 class="faq-h1">
@@ -188,4 +165,4 @@
 
     <img class="img-faq-1" alt="image" src="{{ 'images/triangles3.png' | alias }}" />
     <img class="img-faq-2" alt="image" src="{{ 'images/triangles3.png' | alias }}" />
-  </div>
+</div>

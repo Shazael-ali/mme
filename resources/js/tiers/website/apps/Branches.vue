@@ -158,10 +158,10 @@ const defaultDistrict = () => {
             districtName.style.transition = 'none';
             MobilePointLb.value = y - highestPointLb.value;
             districtName.style.width = `${MobilePointLb.value + 32}px`;
-            console.log('fet 3al isMobile ??!!'); 
+            //console.log('fet 3al isMobile ??!!'); 
         } else {
             ViewWidth.value = calculateVW(22);
-            console.log('width li 3am yn3ata : ' , ViewWidth.value);
+            //console.log('width li 3am yn3ata : ' , ViewWidth.value);
             districtName.style.width = `${ViewWidth.value}px`;
         }
         districtText.textContent = formattedName;
