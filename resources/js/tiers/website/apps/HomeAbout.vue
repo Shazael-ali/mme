@@ -16,8 +16,9 @@ const sectionAnimation = () => {
     const card2 = document.getElementById('card2');
     card1?.classList.add('active');
     card2?.classList.add('active');
-    const header = document.getElementById('card-text');
-    header?.classList.add('active');
+    const text = document.getElementById('home-about');
+    text?.classList.add('active');
+    
 }
 
 const navigateToAbout = () => {
@@ -48,15 +49,17 @@ const checkIfInMiddle = () => {
         window.removeEventListener('scroll', checkIfInMiddle);
     }
 };
-
 onMounted(() => {
     window.addEventListener('scroll', checkIfInMiddle);
+    if (!isInMiddle.value) {
+        setInterval(checkIfInMiddle, 100);
+    }
 });
 </script>
 <template>
     <div class="homeabout-cont" id="section2" lang="{{ language() }}">
         <div class="homeabout-row row" id="home-about-row">
-            <div class="homeabout-desc col-md-6 col-12">
+            <div class="homeabout-desc col-md-6 col-12" id="home-about">
                 <h1 class="desc-h1" v-html="formatDescription(props.about_h1)">
                 </h1>
                 <p class="desc-p" v-html="formatDescription(props.about_text)">
@@ -115,11 +118,17 @@ onMounted(() => {
         top: -7vw;
 
         .homeabout-desc {
+            transform: translateX(-100%);
+            opacity: 0;
             @media (max-width: 767px) {
                 padding: 0px;
                 margin-top: 8vw;
             }
-
+            &.active{
+                transition: transform 1s ease-in-out, opacity 0.7s ease-in-out;
+                transform: translateX(0);
+                opacity: 1;
+            }
             .desc-h1 {
                 @media (max-width: 767px) {
                     text-align: center;
@@ -141,7 +150,7 @@ onMounted(() => {
                 }
 
                 font-size: clamp(16px, 1.1vw, 31px);
-                margin-bottom: 5.9vw;
+                margin-bottom: 3vw;
                 padding-right: 11vw;
             }
 

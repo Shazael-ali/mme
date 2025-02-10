@@ -15,13 +15,17 @@ import "aos/dist/aos.css";
 
 (() => {
   function main() {
-    AOS.init();
+    AOS.init({
+      duration: 800,
+      easing: 'ease-in-out'
+    });
   }
 
   document.addEventListener("readystatechange", async (event: any) => {
     if (event.target.readyState === "complete") {
       // (await import("@/modules/theme"))?.initTheme?.()
       main();
+    
     }
   });
 })();

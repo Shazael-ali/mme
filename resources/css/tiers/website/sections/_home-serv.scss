@@ -158,7 +158,10 @@
     margin-top: 2vw;
     font-family: Museo300normal;
     font-size: 1vw;
-
+    &:hover{
+      border: 2px solid #ffd500;
+      background-color: #fff;
+    }
     a {
       color: black !important; 
       text-decoration: none !important;
