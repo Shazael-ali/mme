@@ -452,15 +452,37 @@
                 color: white;
                 transition: all 0.25s ease;
                 font-weight: 400;
-                font-size: 13px;
+                font-size: 15px;
                 width: fit-content;
-
+                @media (max-width:1300px) {
+                  font-size: 14px;
+                }
+                @media (max-width:1100px) {
+                  font-size: 13px;
+                }
+                &::after{
+                  content: "";
+                  position: absolute;
+                  bottom: 25%;
+                  left: 0;
+                  right: 0;
+                  margin-inline: auto;
+                  height: 2px;
+                  background-color: #ffd500;
+                  width: 0;
+                  transition: width 1s ease-in-out;
+                }
                 &.active {
                   color: #ffd500;
+                  &::after{
+                    width:19px;
+                  }
                 }
-
                 &:hover {
                   color: #ffd500;
+                  &::after{
+                    width:19px;
+                  }
                 }
               }
             }
@@ -476,10 +498,9 @@
             display: flex;
             justify-content: center;
             height: 100%;
-            padding-bottom: 35px;
+            //padding-bottom: 35px;
             text-align: right;
-
-            //padding-right: 94px;
+            align-items: center;
             .row-lang {
               display: flex;
 
@@ -544,7 +565,6 @@
                       width: 54px;
                       margin-left: 6px;
                     }
-
                     background: url("#{$imagesPath}/Frame.svg") no-repeat left center;
                     font-size: 12px;
                     background-size: auto 17px;
@@ -557,7 +577,6 @@
                     height: 35px;
                     align-items: center;
                   }
-
                 }
               }
             }
