@@ -8,7 +8,7 @@
     "prod": "cd ./resources/js/dev/go && go run ./build.go production",
     "optimize": "vite optimize",
     "composer:update": "composer update --ignore-platform-reqs -W",
-    "serve": "php yii serve --docroot=./public --port=8089"
+    "serve": "php yii serve --docroot=./public --port=8088"
   },
   "keywords": [],
   "author": "",
@@ -53,7 +53,6 @@
     "mitt": "^3.0.1",
     "outdent": "^0.8.0",
     "pinia": "^2.1.6",
-    "scroll-animations-js": "^1.0.12",
     "selectize": "^0.12.6",
     "sortablejs": "^1.15.0",
     "sortablejs-vue3": "^1.2.9",

@@ -1,4 +1,4 @@
-First Name : <?= $data['fname']; ?>
+Full Name : <?= $data['fname']; ?>
 Email: <?= $data['email']; ?>
 Phone: <?= $data['phone']; ?>
 Letter Of Motivation:

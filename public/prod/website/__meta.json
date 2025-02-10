@@ -40,10 +40,10 @@
       "_m68705abf88c5baf4.ed13f6a4.js"
     ]
   },
-  "_TextInput.vue_vue_type_script_setup_true_lang.e668658c.js": {
-    "file": "chunk/TextInput.vue_vue_type_script_setup_true_lang.e668658c.js",
+  "_TextInput.vue_vue_type_script_setup_true_lang.a255dd00.js": {
+    "file": "chunk/TextInput.vue_vue_type_script_setup_true_lang.a255dd00.js",
     "imports": [
-      "_string.d0ccf654.js",
+      "_string.8338d6d8.js",
       "_m597d4b2d54932809.2828a1a5.js",
       "_m05d145dba0ac72e9.7523a56e.js",
       "_m68705abf88c5baf4.ed13f6a4.js"
@@ -52,8 +52,8 @@
   "__plugin-vue_export-helper.c27b6911.js": {
     "file": "chunk/_plugin-vue_export-helper.c27b6911.js"
   },
-  "_api.54b53aa7.js": {
-    "file": "chunk/api.54b53aa7.js",
+  "_api.29afa33e.js": {
+    "file": "chunk/api.29afa33e.js",
     "imports": [
       "_mb65ad4d611c0eddb.98154896.js",
       "_CloseButton.vue_vue_type_script_setup_true_lang.40d29247.js",
@@ -61,7 +61,8 @@
       "_m05d145dba0ac72e9.7523a56e.js",
       "_m68705abf88c5baf4.ed13f6a4.js",
       "_m502f33b25d7248f3.3812f0e0.js",
-      "_m7ff43e3c2ceb3da7.98ddc2a2.js"
+      "_m7ff43e3c2ceb3da7.98ddc2a2.js",
+      "_metadata.b8abafd4.js"
     ]
   },
   "_app.c84060e0.js": {
@@ -71,11 +72,11 @@
       "_m502f33b25d7248f3.3812f0e0.js"
     ]
   },
-  "_email.c58c34c8.js": {
-    "file": "chunk/email.c58c34c8.js",
+  "_email.30225bc2.js": {
+    "file": "chunk/email.30225bc2.js",
     "imports": [
-      "_string.d0ccf654.js",
-      "_api.54b53aa7.js"
+      "_string.8338d6d8.js",
+      "_metadata.b8abafd4.js"
     ]
   },
   "_m0361d74c90921ad7.1a466a7d.js": {
@@ -156,21 +157,24 @@
   "_md694cb25ad8ee49b.0aed4639.js": {
     "file": "chunk/md694cb25ad8ee49b.0aed4639.js"
   },
+  "_metadata.b8abafd4.js": {
+    "file": "chunk/metadata.b8abafd4.js"
+  },
   "_mf8968d6d9044cb78.cd372fb8.js": {
     "file": "chunk/mf8968d6d9044cb78.cd372fb8.js"
   },
   "_numbers.f1234f26.js": {
     "file": "chunk/numbers.f1234f26.js"
   },
-  "_string.d0ccf654.js": {
-    "file": "chunk/string.d0ccf654.js",
+  "_string.8338d6d8.js": {
+    "file": "chunk/string.8338d6d8.js",
     "imports": [
       "_m597d4b2d54932809.2828a1a5.js",
       "_m05d145dba0ac72e9.7523a56e.js",
       "_m68705abf88c5baf4.ed13f6a4.js",
       "_mce6bbeab96db2519.60ef2295.js",
       "_strings.61d55b75.js",
-      "_api.54b53aa7.js",
+      "_metadata.b8abafd4.js",
       "_app.c84060e0.js"
     ]
   },
@@ -186,20 +190,21 @@
     "src": "resources/js/dev/go/vite/legacy-polyfills"
   },
   "resources/js/tiers/website/startup/AgentForm.ts": {
-    "file": "apps/agentform.770bbb59.js",
+    "file": "apps/agentform.d57dcaf8.js",
     "imports": [
       "_app.c84060e0.js",
       "_m502f33b25d7248f3.3812f0e0.js",
       "_Button.48eab7ea.js",
-      "_string.d0ccf654.js",
+      "_string.8338d6d8.js",
       "_mb65ad4d611c0eddb.98154896.js",
       "_m597d4b2d54932809.2828a1a5.js",
       "_m68705abf88c5baf4.ed13f6a4.js",
       "_m05d145dba0ac72e9.7523a56e.js",
       "__plugin-vue_export-helper.c27b6911.js",
-      "_api.54b53aa7.js",
+      "_metadata.b8abafd4.js",
       "_mce6bbeab96db2519.60ef2295.js",
-      "_email.c58c34c8.js",
+      "_email.30225bc2.js",
+      "_api.29afa33e.js",
       "_m0361d74c90921ad7.1a466a7d.js",
       "_m3f30a9aba5a92860.71ba0ef2.js",
       "_strings.61d55b75.js",
@@ -257,10 +262,10 @@
     "src": "resources/js/tiers/website/startup/Bannerslider.ts"
   },
   "resources/js/tiers/website/startup/Bannersliderv2.ts": {
-    "file": "apps/bannersliderv2.cbd3b37f.js",
+    "file": "apps/bannersliderv2.be122495.js",
     "imports": [
       "_app.c84060e0.js",
-      "_api.54b53aa7.js",
+      "_api.29afa33e.js",
       "_m597d4b2d54932809.2828a1a5.js",
       "_m05d145dba0ac72e9.7523a56e.js",
       "_m68705abf88c5baf4.ed13f6a4.js",
@@ -272,16 +277,18 @@
       "_m110db13e4dc1cf62.8746c87e.js",
       "_CloseButton.vue_vue_type_script_setup_true_lang.40d29247.js",
       "_m7ff43e3c2ceb3da7.98ddc2a2.js",
-      "_m3f4393ee064415a4.782660fa.js"
+      "_m3f4393ee064415a4.782660fa.js",
+      "_metadata.b8abafd4.js"
     ],
     "isEntry": true,
     "src": "resources/js/tiers/website/startup/Bannersliderv2.ts"
   },
   "resources/js/tiers/website/startup/Branches.ts": {
-    "file": "apps/branches.243c0cc1.js",
+    "file": "apps/branches.a65549de.js",
     "imports": [
       "_app.c84060e0.js",
-      "_api.54b53aa7.js",
+      "_api.29afa33e.js",
+      "_metadata.b8abafd4.js",
       "_m597d4b2d54932809.2828a1a5.js",
       "_m05d145dba0ac72e9.7523a56e.js",
       "_m68705abf88c5baf4.ed13f6a4.js",
@@ -299,11 +306,12 @@
     "src": "resources/js/tiers/website/startup/Branches.ts"
   },
   "resources/js/tiers/website/startup/Branches_v2.ts": {
-    "file": "apps/branches_v2.d8463b0b.js",
+    "file": "apps/branches_v2.0244e1cc.js",
     "imports": [
       "_app.c84060e0.js",
       "_m502f33b25d7248f3.3812f0e0.js",
-      "_api.54b53aa7.js",
+      "_api.29afa33e.js",
+      "_metadata.b8abafd4.js",
       "_m4a87cbde3e6f94c6.3d51d5df.js",
       "_numbers.f1234f26.js",
       "_md694cb25ad8ee49b.0aed4639.js",
@@ -356,10 +364,10 @@
     "src": "resources/js/tiers/website/startup/Faq.ts"
   },
   "resources/js/tiers/website/startup/Faq_v2.ts": {
-    "file": "apps/faq_v2.5597fb36.js",
+    "file": "apps/faq_v2.e930bfb0.js",
     "imports": [
       "_app.c84060e0.js",
-      "_api.54b53aa7.js",
+      "_api.29afa33e.js",
       "_m597d4b2d54932809.2828a1a5.js",
       "_m05d145dba0ac72e9.7523a56e.js",
       "_m68705abf88c5baf4.ed13f6a4.js",
@@ -371,21 +379,23 @@
       "_m110db13e4dc1cf62.8746c87e.js",
       "_CloseButton.vue_vue_type_script_setup_true_lang.40d29247.js",
       "_m7ff43e3c2ceb3da7.98ddc2a2.js",
-      "_m3f4393ee064415a4.782660fa.js"
+      "_m3f4393ee064415a4.782660fa.js",
+      "_metadata.b8abafd4.js"
     ],
     "isEntry": true,
     "src": "resources/js/tiers/website/startup/Faq_v2.ts"
   },
   "resources/js/tiers/website/startup/Form.ts": {
-    "file": "apps/form.852ce14a.js",
+    "file": "apps/form.173a4262.js",
     "imports": [
       "_app.c84060e0.js",
       "_m502f33b25d7248f3.3812f0e0.js",
       "_Button.48eab7ea.js",
-      "_string.d0ccf654.js",
-      "_TextInput.vue_vue_type_script_setup_true_lang.e668658c.js",
-      "_email.c58c34c8.js",
-      "_api.54b53aa7.js",
+      "_string.8338d6d8.js",
+      "_TextInput.vue_vue_type_script_setup_true_lang.a255dd00.js",
+      "_email.30225bc2.js",
+      "_api.29afa33e.js",
+      "_metadata.b8abafd4.js",
       "_m597d4b2d54932809.2828a1a5.js",
       "_m68705abf88c5baf4.ed13f6a4.js",
       "_m05d145dba0ac72e9.7523a56e.js",
@@ -404,6 +414,22 @@
     "isEntry": true,
     "src": "resources/js/tiers/website/startup/Form.ts"
   },
+  "resources/js/tiers/website/startup/HomeAbout.ts": {
+    "file": "apps/homeabout.9b64d053.js",
+    "imports": [
+      "_app.c84060e0.js",
+      "_metadata.b8abafd4.js",
+      "_m597d4b2d54932809.2828a1a5.js",
+      "_m05d145dba0ac72e9.7523a56e.js",
+      "_m68705abf88c5baf4.ed13f6a4.js",
+      "__plugin-vue_export-helper.c27b6911.js",
+      "_m0361d74c90921ad7.1a466a7d.js",
+      "_m3f30a9aba5a92860.71ba0ef2.js",
+      "_m502f33b25d7248f3.3812f0e0.js"
+    ],
+    "isEntry": true,
+    "src": "resources/js/tiers/website/startup/HomeAbout.ts"
+  },
   "resources/js/tiers/website/startup/Homeservices.ts": {
     "file": "apps/homeservices.9d036f18.js",
     "imports": [
@@ -419,15 +445,15 @@
     "src": "resources/js/tiers/website/startup/Homeservices.ts"
   },
   "resources/js/tiers/website/startup/JobForm.ts": {
-    "file": "apps/jobform.e3e3abc8.js",
+    "file": "apps/jobform.4828f47f.js",
     "imports": [
       "_app.c84060e0.js",
       "_m502f33b25d7248f3.3812f0e0.js",
       "_Button.48eab7ea.js",
-      "_string.d0ccf654.js",
-      "_TextInput.vue_vue_type_script_setup_true_lang.e668658c.js",
-      "_email.c58c34c8.js",
-      "_api.54b53aa7.js",
+      "_string.8338d6d8.js",
+      "_TextInput.vue_vue_type_script_setup_true_lang.a255dd00.js",
+      "_email.30225bc2.js",
+      "_api.29afa33e.js",
       "_CloseButton.vue_vue_type_script_setup_true_lang.40d29247.js",
       "_mb65ad4d611c0eddb.98154896.js",
       "_Icon.fd658e69.js",
@@ -436,6 +462,7 @@
       "_m05d145dba0ac72e9.7523a56e.js",
       "_m68705abf88c5baf4.ed13f6a4.js",
       "_strings.61d55b75.js",
+      "_metadata.b8abafd4.js",
       "__plugin-vue_export-helper.c27b6911.js",
       "_m0361d74c90921ad7.1a466a7d.js",
       "_m3f30a9aba5a92860.71ba0ef2.js",
@@ -477,11 +504,12 @@
     "src": "resources/js/tiers/website/startup/Langselector.ts"
   },
   "resources/js/tiers/website/startup/Locations.ts": {
-    "file": "apps/locations.1faa12cc.js",
+    "file": "apps/locations.bb529acb.js",
     "imports": [
       "_app.c84060e0.js",
       "_m502f33b25d7248f3.3812f0e0.js",
-      "_api.54b53aa7.js",
+      "_api.29afa33e.js",
+      "_metadata.b8abafd4.js",
       "_More.vue_vue_type_style_index_0_lang.821e315a.js",
       "_m597d4b2d54932809.2828a1a5.js",
       "_m05d145dba0ac72e9.7523a56e.js",
@@ -544,11 +572,11 @@
     "src": "resources/js/tiers/website/startup/NumberCounter.ts"
   },
   "resources/js/tiers/website/startup/Ourapp.ts": {
-    "file": "apps/ourapp.5319ea02.js",
+    "file": "apps/ourapp.bef3f4ef.js",
     "imports": [
       "_app.c84060e0.js",
       "_m502f33b25d7248f3.3812f0e0.js",
-      "_api.54b53aa7.js",
+      "_api.29afa33e.js",
       "_m597d4b2d54932809.2828a1a5.js",
       "_m05d145dba0ac72e9.7523a56e.js",
       "__plugin-vue_export-helper.c27b6911.js",
@@ -559,7 +587,8 @@
       "_m110db13e4dc1cf62.8746c87e.js",
       "_CloseButton.vue_vue_type_script_setup_true_lang.40d29247.js",
       "_m7ff43e3c2ceb3da7.98ddc2a2.js",
-      "_m3f4393ee064415a4.782660fa.js"
+      "_m3f4393ee064415a4.782660fa.js",
+      "_metadata.b8abafd4.js"
     ],
     "isEntry": true,
     "src": "resources/js/tiers/website/startup/Ourapp.ts"
@@ -607,15 +636,31 @@
     "isEntry": true,
     "src": "resources/js/tiers/website/startup/Secondnav.ts"
   },
+  "resources/js/tiers/website/startup/TextAnimation.ts": {
+    "file": "apps/textanimation.1ef03c63.js",
+    "imports": [
+      "_app.c84060e0.js",
+      "__plugin-vue_export-helper.c27b6911.js",
+      "_m0361d74c90921ad7.1a466a7d.js",
+      "_m3f30a9aba5a92860.71ba0ef2.js",
+      "_m05d145dba0ac72e9.7523a56e.js",
+      "_m68705abf88c5baf4.ed13f6a4.js",
+      "_m502f33b25d7248f3.3812f0e0.js",
+      "_m597d4b2d54932809.2828a1a5.js"
+    ],
+    "isEntry": true,
+    "src": "resources/js/tiers/website/startup/TextAnimation.ts"
+  },
   "resources/js/tiers/website/startup/faqForm.ts": {
-    "file": "apps/faqform.6099f2a4.js",
+    "file": "apps/faqform.5a2ee13a.js",
     "imports": [
       "_app.c84060e0.js",
       "_m502f33b25d7248f3.3812f0e0.js",
       "_Button.48eab7ea.js",
-      "_string.d0ccf654.js",
-      "_TextInput.vue_vue_type_script_setup_true_lang.e668658c.js",
-      "_api.54b53aa7.js",
+      "_string.8338d6d8.js",
+      "_TextInput.vue_vue_type_script_setup_true_lang.a255dd00.js",
+      "_api.29afa33e.js",
+      "_metadata.b8abafd4.js",
       "_m597d4b2d54932809.2828a1a5.js",
       "_m05d145dba0ac72e9.7523a56e.js",
       "_m68705abf88c5baf4.ed13f6a4.js",

@@ -146,9 +146,6 @@ const defaultDistrict = () => {
     const yAkkar = akkarPathDimensions.y + akkarPathDimensions.height / 2 + scrollY;
     highestPointLb.value = yAkkar;
 
-    //console.log('2a3la n2ta bi 3akkar ', yAkkar);
-
-
     const formattedName = formatDistrictName(defaultdistrict.id);
 
     if (districtName && districtText) {
@@ -158,10 +155,8 @@ const defaultDistrict = () => {
             districtName.style.transition = 'none';
             MobilePointLb.value = y - highestPointLb.value;
             districtName.style.width = `${MobilePointLb.value + 32}px`;
-            //console.log('fet 3al isMobile ??!!'); 
         } else {
             ViewWidth.value = calculateVW(22);
-            //console.log('width li 3am yn3ata : ' , ViewWidth.value);
             districtName.style.width = `${ViewWidth.value}px`;
         }
         districtText.textContent = formattedName;
