@@ -59,7 +59,7 @@ const activeAppItem = (itemId?: string) => {
                                 if (imgRef.value) {
                                     imgRef.value.src = itemClicked.attrs.phone.url;
                                 }
-                            }, 400);
+                            }, 100);
                         }
                     }
                 });

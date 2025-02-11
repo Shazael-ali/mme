@@ -559,7 +559,7 @@
     "src": "resources/js/tiers/website/startup/Form.ts"
   },
   "resources/js/tiers/website/startup/HomeAbout.ts": {
-    "file": "apps/homeabout.7c90a031.js",
+    "file": "apps/homeabout.9578c4e5.js",
     "imports": [
       "_app.28b30567.js",
       "_metadata.b8abafd4.js",
@@ -745,7 +745,7 @@
     "src": "resources/js/tiers/website/startup/NumberCounter.ts"
   },
   "resources/js/tiers/website/startup/Ourapp.ts": {
-    "file": "apps/ourapp.8b37887b.js",
+    "file": "apps/ourapp.6dae2a7f.js",
     "imports": [
       "_app.28b30567.js",
       "_m502f33b25d7248f3.f01e5d03.js",
@@ -816,16 +816,16 @@
     "src": "resources/js/tiers/website/startup/Secondnav.ts"
   },
   "resources/js/tiers/website/startup/TextAnimation.ts": {
-    "file": "apps/textanimation.5d4aedb3.js",
+    "file": "apps/textanimation.f6708bff.js",
     "imports": [
       "_app.28b30567.js",
+      "_m597d4b2d54932809.6a13c90e.js",
       "__plugin-vue_export-helper.c27b6911.js",
       "_m0361d74c90921ad7.fe280d14.js",
       "_m3f30a9aba5a92860.71ba0ef2.js",
       "_mf8968d6d9044cb78.3971ca39.js",
       "_m05d145dba0ac72e9.7b7f181b.js",
       "_m68705abf88c5baf4.ed13f6a4.js",
-      "_m597d4b2d54932809.6a13c90e.js",
       "_m502f33b25d7248f3.f01e5d03.js"
     ],
     "isEntry": true,
