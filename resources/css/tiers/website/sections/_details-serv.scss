@@ -10,6 +10,9 @@
         font-family: Museo300normal;
         font-size: 25px;
         margin-top: 23px;
+        @media (max-width:767px){
+            font-size: 19px;
+        }
     }
     .main-details-img{
         width: 100%;

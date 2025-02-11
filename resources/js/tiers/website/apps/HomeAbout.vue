@@ -40,7 +40,7 @@ const checkIfInMiddle = () => {
     const viewportMiddle = viewportHeight / 2;
     const sectionMiddle = sectionRect.top + (sectionRect.height / 2);
 
-    const range = 100;
+    const range = 200;
     const isMiddleAligned = Math.abs(sectionMiddle - viewportMiddle) < range;
 
     if (isMiddleAligned && !isInMiddle.value) {
