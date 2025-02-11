@@ -3485,7 +3485,7 @@ onMounted(() => {
         top: -100vw;
         position: relative;
         width: 100%;
-        
+
     }
 
     .map-main {
@@ -3567,9 +3567,14 @@ onMounted(() => {
                     padding-inline: 36px;
                     font-size: 16px;
                     font-family: Museo500normal;
+                    border: #ffd500 2px solid;
+
+                    &:hover {
+                        background-color: #fff;
+                    }
+                }
                 }
             }
         }
     }
-}
 </style>

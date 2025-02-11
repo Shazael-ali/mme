@@ -54,18 +54,21 @@
                     font-size: 14px;
                     padding-block: 7px;
                 }
-
                 background-color: #ffd500;
                 color: #1d1d1b;
                 border-radius: 5px;
                 width: fit-content;
                 height: fit-content;
-                border: 0;
+                border: #ffd500 2px solid;
                 font-size: 18px;
                 font-family: Museo700normal;
                 text-decoration: none;
                 padding-block: 11px;
                 padding-inline: 48px;
+                &:hover{
+                    background-color: #fff;
+                   
+                }
             }
         }
     }

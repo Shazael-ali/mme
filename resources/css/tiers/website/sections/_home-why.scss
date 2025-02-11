@@ -98,7 +98,9 @@
                         font-size: 6.8vw;
                         text-align: center !important;
                     }
-
+                    @include ar {
+                        direction: ltr;
+                    }
                     text-align: center;
                     margin-top: 1vw;
                     color: #ffd500;
