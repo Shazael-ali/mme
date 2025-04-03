@@ -18,8 +18,7 @@ type Props = {
 };
 const props = defineProps<Props>();
 
-console.log("StringInputAr : ", props);
-
+//console.log("StringInputAr : ", props);
 
 const { field, noLabel = false, placeholder = props.field.label } = props;
 
@@ -51,7 +50,7 @@ defineExpose({ input: () => input.value });
                    :class="{ 
                       'is-invalid': field.hasErrors,
                       'is-invalid-ar': field.hasErrors && lang === 'ar',
-                      'itIsPhone': phone,
+                      'itIsPhone': phone && lang === 'ar' ,
                     }"  
                     :value="field.value"
                     v-bind="$attrs" 

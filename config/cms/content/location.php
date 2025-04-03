@@ -17,7 +17,7 @@ $setting->col1()->field("city")->label("The City")->type("select")->prop('option
     ["value" => "bentjbeil", "label" => "Bint Jbeil"],
     ["value" => "bsherri", "label" => "Bsherri"],
     ["value" => "shouf", "label" => "Chouf"],
-    ["value" => "diniyeh", "label" => "danniye"],
+    ["value" => "danniye", "label" => "danniye"],
     ["value" => "hasbaya", "label" => "Hasbaya"],
     ["value" => "hermel", "label" => "Hermel"],
     ["value" => "jezzeine", "label" => "Jezzine"],
@@ -33,7 +33,7 @@ $setting->col1()->field("city")->label("The City")->type("select")->prop('option
     ["value" => "tripoli", "label" => "Tripoli"],
     ["value" => "tyre", "label" => "Tyre"],
     ["value" => "west-bekaa", "label" => "West-bekaa"],
-    ["value" => "zahle", "label" => "Zahle"],
+    ["value" => "zahleh", "label" => "Zahleh"],
     ["value" => "zgharta", "label" => "Zgharta"]
 
 ]);
