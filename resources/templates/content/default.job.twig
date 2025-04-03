@@ -104,11 +104,12 @@ lang:lang}) }}
 <section class="job-form" id="job-form-section">
 
     {% content "cms.contents.default.job" %}
-
+    {% set lang = language() %}
        {{'JobForm' | vue ({header : content.local.formHeader, 
                            text : content.local.formText, 
                            submit : content.local.submit,
                            jobName : jobname,
-                           jobId : jobid})}}
+                           jobId : jobid,
+                           lang : lang})}}
     {% endcontent %}
 </section>

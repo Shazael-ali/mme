@@ -19,7 +19,11 @@
     <p class="main-details-p">
         {{content.local.excerpt}}
     </p>
-    <img src="{{ content.img2.url }}" alt="Service Image" class="main-details-img">
+
+    {% if content.img2.url %}
+       <img src="{{ content.img2.url }}" alt="Service Image" class="main-details-img">
+    {% endif %}
+    
     <img class="triangle-main-details-2" src="{{ 'images/triangles7.png' | alias }}" />
     </img>
     <img class="triangle-main-details" src="{{ 'images/triangles.png' | alias }}" />

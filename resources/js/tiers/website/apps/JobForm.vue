@@ -14,8 +14,9 @@ import { nextTick, onMounted, onUnmounted } from "vue";
 import { api } from "@/lib/api";
 import { translate } from "@/lib/metadata";
 import { successToast } from "@/modules/bootstrap/lib/toast";
-import { PhoneRule } from "@/modules/form/rules/phone";
+import { PhoneRule } from "@/modules/form/rules/phone-job-form";
 import { defineProps } from "vue";
+import StringInputAr from "@/modules/form/components/StringInputAr.vue";
 
 const props = defineProps({
     header: { type: String, required: true },
@@ -23,8 +24,8 @@ const props = defineProps({
     submit: { type: String, required: true },
     jobName: { type: String, required: true },
     jobId: { type: Number, required: true },
+    lang: { type: String, required: false },
 });
-//console.log('Props:', props);
 
 class email extends Model {
     get fname(): Field {
@@ -94,18 +95,18 @@ onUnmounted(() => {
         <form v-if="model" @submit.prevent="send" class="job-form-vue row">
             <div class="job-form-row row">
                 <div class="col-lg-4 col-12">
-                    <StringInput :field="model.fname" class='name-job-form'>
-                    </StringInput>
+                    <StringInputAr :field="model.fname" :lang="$props.lang" class='name-job-form'>
+                    </StringInputAr>
                 </div>
 
                 <div class="col-lg-4 col-12">
-                    <StringInput :field="model.email" class='mail-job-form'>
-                    </StringInput>
+                    <StringInputAr :field="model.email" :lang="$props.lang" class='mail-job-form'>
+                    </StringInputAr>
                 </div>
 
                 <div class="col-lg-4 col-12">
-                    <StringInput :field="model.phone" class='number-job-form'>
-                    </StringInput>
+                    <StringInputAr :field="model.phone" :lang="$props.lang" :phone="true" class='number-job-form'>
+                    </StringInputAr>
                 </div>
             </div>
 

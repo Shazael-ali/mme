@@ -19,7 +19,7 @@
 		{{ "About Us" | t | link("/default/content", {id: 'cms.contents.default.about'})}}
 		{{ "Services" | t | link("/default/content", {id: 'cms.contents.default.service'}) }}
 		{{ "Join Us" | t | link("/default/content", {id: 'cms.contents.default.join'}) }}
-		{# {{ "Team" | t | link("/default/content", {id: 'cms.contents.default.team'})}}  #}
+		{# {{ "Team" | t | link("/default/content", {id: 'cms.contents.default.team'})}} #}
 		{{ "News" | t | link("/default/content", {id: 'cms.contents.default.news'})}}
 		{{ "Locations" | t | link("/default/contents", {type : 'location'})}}
 		{{ "FAQ" | t | link("/default/content", {type : 'faq'})}}
@@ -28,6 +28,13 @@
 		<button class="close-icon">&times;</button>
 	</div>
 </div>
+{# 
+   The client has decided to remove this header, 
+   but please do not delete it as may they decide to use it again in the future. 
+   Originally, there were two headers, 
+   but now the active one is the container2.
+   don't commented or delete it because we used it in the mobile header.
+#}
 <header class="header-wrapper" lang="{{ language() }}">
 	<div class="container" id="nav1">
 		<div class="row">
@@ -117,12 +124,12 @@
 		</div>
 	</div>
 </header>
+
 <main class="body-wrapper" lang="{{ language() }}">
 
 	<div class="container2" id="nav2">
 		<div class="cont2">
 			<div class="row">
-
 				<div class="col-2 col-logo">
 
 					<a href="{{ " /" | url }}" class="logo">
@@ -141,7 +148,7 @@
 						{{ "FAQ" | t | link("/default/content", {type : 'faq'}) }}
 					</div>
 				</div>
-					<div class="col-4 col-lang">
+				<div class="col-4 col-lang">
 						
 						<div class="row-lang">
 							{{ "Contact Us" | t | link("/default/content", {id: 'cms.contents.default.contactus'})}}
@@ -176,13 +183,12 @@
 								{% endif %}
 							</div>
 						</div>
-					</div>
 				</div>
 			</div>
 		</div>
+	</div>
 		{{ content | raw }}
 </main>
-
 
 <footer class="footer-wrapper">
 	<div class="container">

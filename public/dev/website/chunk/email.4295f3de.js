@@ -1,2 +1,0 @@
-import{d as t}from"./string.c3e9233d.js";import{t as a}from"./metadata.b8abafd4.js";class l extends t{get defaultMessage(){return` ${a("Invalid")} {attribute}`}validate(){return new Promise(e=>{e(!this.field.value||this.regExp.test(String(this.field.value).toLowerCase()))})}get regExp(){return/^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/}}export{l as E};
-//# sourceMappingURL=email.4295f3de.js.map

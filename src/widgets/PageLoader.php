@@ -72,24 +72,6 @@ class PageLoader extends Widget
         --bg: var(--bs-gray-900);
       }
 
-      .page-loader{
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100vw;
-        height: 100vh;
-        display: flex;
-        flex-direction: column;
-        gap: 50px;
-        font: 1em/1.5 "Varela Round", sans-serif;
-        /* background-color: var(--bg); */
-        background-color:white;
-        font-size: calc(16px + (20 - 16) * (100vw - 320px) / (1280 - 320));
-        z-index: 99999;
-        transition: all .5s linear;
-        opacity: 1;
-        background-color:white; 
-      }
 
       .page-loader.open {
         opacity: 1;
