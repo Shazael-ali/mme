@@ -43,7 +43,7 @@ return [
     'TYRE' => 'صور',
     'WEST' => 'البقاع ',
     'BEKAA' => 'الغربي ',
-    'ZAHLE' => 'زحلة',
+    'ZAHLEH' => 'زحلة',
     'ZGHARTA' => 'زغرتا',
 
     'First Name'=>'الأسم',
