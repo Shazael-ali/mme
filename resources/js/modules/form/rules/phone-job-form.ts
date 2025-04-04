@@ -16,7 +16,7 @@ export class PhoneRule extends Rule {
         return;
       }
 
-      const regex = /^(?:\+961)?[1-9][0-9]{7}$/;
+      const regex = /^(?:(?:\+961|00961)?[1-9][0-9]{7})$/;
 
       if (regex.test(phoneNumber)) {
         resolve(true);
