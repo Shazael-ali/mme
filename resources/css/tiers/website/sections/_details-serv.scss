@@ -68,6 +68,8 @@
 .details-list{
     padding-inline: 6%;
     padding-top: 50px;
+    max-width: 1700px;
+    margin-inline: auto;
     .details-list-h2{
         font-family: Museo700normal;
     }
@@ -97,7 +99,7 @@
         font-size: 25px;
         padding-inline: 31px;
         padding-block: 32px;
-        margin-bottom: 145px;
+        margin-bottom: 100px;
     }
 }
 
