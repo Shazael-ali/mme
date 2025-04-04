@@ -11,7 +11,10 @@
         margin-bottom: 20px;
         @include ar {
             justify-content: start;
-            direction: ltr;        
+            //direction: ltr; 
+            svg{
+                transform: rotate(180deg);
+            }       
         }
         a {
             color: #1d1d1b;
