@@ -12,7 +12,8 @@ $setting->local()->field("yellowtext")->label("Yellow Part Text")->type("text");
 
 $setting->col1()->field("imgmain")->label("Service Main Image")->type("image")->prop("accept", ["image/png", "image/jpg", "image/jpeg", "image/svg+xml"]);
 
-$setting->col1()->field("img2")->label("Service Image")->type("image")->prop("accept", ["image/png", "image/jpg", "image/jpeg", "image/svg+xml"]);
+$setting->col1()->field("img2")->label("Service Image")->type("image")->prop("accept", ["image/png", "image/jpg", "image/jpeg", "image/svg+xml"])
+->prop("aspect-ratio", 17 / 10)->prop("crop", true);
 
 $setting->col1()->field("homeserv")->label("Display on the Home page")
 ->type("toggle")->prop("trueValue", "appear");
