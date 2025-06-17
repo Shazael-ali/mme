@@ -1,10 +1,10 @@
 /**
  * HomeAbout.vue Startup File
  *
- * @project MME
+ * @project Startup
  * @company Codendot <https://codendot.com>
  * @author Jawdat Sobh <jawdat@codendot.com>
- * @since Wednesday, February 5, 2025 at 12:23 PM GMT+2
+ * @since Monday, June 2, 2025 at 10:55 AM GMT+3
  *
  */
 

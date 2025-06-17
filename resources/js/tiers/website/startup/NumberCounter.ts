@@ -1,10 +1,10 @@
 /**
  * NumberCounter.vue Startup File
  *
- * @project MME
+ * @project Startup
  * @company Codendot <https://codendot.com>
  * @author Jawdat Sobh <jawdat@codendot.com>
- * @since Tuesday, February 4, 2025 at 12:47 PM GMT+2
+ * @since Monday, June 2, 2025 at 10:55 AM GMT+3
  *
  */
 

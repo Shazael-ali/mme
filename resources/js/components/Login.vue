@@ -12,6 +12,7 @@ import Icon from "@/components/Icon.vue";
 import { api } from "@/lib/api";
 import { metadata } from "@/lib/metadata";
 import { isDark } from "@/modules/theme";
+import CertificateInput from "./CertificateInput.vue";
 
 type Props = {
   redirectUrl?: string;
@@ -28,11 +29,34 @@ class Login extends Model {
     return this.field("password", "Password", this.initData?.password ?? "");
   }
 
+  get certification(): Field {
+    return this.field(
+      "certification",
+      "Certification",
+      this.initData?.certification ?? ""
+    );
+  }
+
+
   get rules(): any[] {
     return [
       [[this.username, this.password], StringRule],
       [[this.username, this.password], RequiredRule],
+      [
+        [this.certification],
+        RequiredRule,
+        (rule: RequiredRule) =>
+          rule.enabled(() => !!metadata()?.useMmeCertification),
+      ],
+
     ];
+  }
+
+  controlData(list: { [name: string]: any }): { [name: string]: any } {
+    if (!metadata()?.useMmeCertification) {
+      list.certification = undefined;
+    }
+    return list;
   }
 }
 const button = ref<any>(null);
@@ -109,23 +133,23 @@ onUnmounted(() => {
     <div>
       <StringInput :field="model.password" type="password">
         <template #before>
-          <Icon
-            :path="mdiFormTextboxPassword"
-            :color="isDark() ? 'info' : 'primary'"
-          />
+          <Icon :path="mdiFormTextboxPassword" :color="isDark() ? 'info' : 'primary'" />
         </template>
       </StringInput>
     </div>
+    <template v-if="metadata()?.useMmeCertification">
+      <div>
+        <CertificateInput :field="model.certification" no-label class="x-input">
+          <template #before>
+            <Icon :path="mdiCertificate" color="primary" />
+          </template>
+        </CertificateInput>
+      </div>
+    </template>
     <div class="d-flex justify-content-center align-items-center">
-      <Button
-        type="submit"
-        color="primary"
-        class="fw-bold w-100"
-        spinner-color="light"
-        ref="button"
-      >
-        <Icon :path="mdiSend" color="info" />SIGN IN</Button
-      >
+      <Button type="submit" color="primary" class="fw-bold w-100" spinner-color="light" ref="button">
+        <Icon :path="mdiSend" color="info" />SIGN IN
+      </Button>
     </div>
   </form>
 </template>

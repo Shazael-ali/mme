@@ -163,3 +163,41 @@ export function zoomImage(
   }
   return image.src;
 }
+
+export function fileExtension(file) {
+  return file.name.split(".").pop().toLowerCase();
+}
+
+export function fileName(file) {
+  return file.name.split(".").slice(0, -1).join(".");
+}
+
+export function formatBytes(bytes, decimals = 2) {
+  if (bytes === 0) return "0 Bytes";
+
+  const k = 1024;
+  const dm = decimals < 0 ? 0 : decimals;
+  const sizes = ["Bytes", "KB", "MB", "GB", "TB", "PB", "EB", "ZB", "YB"];
+
+  const i = Math.floor(Math.log(bytes) / Math.log(k));
+
+  return `${Number.parseFloat((bytes / k ** i).toFixed(dm))} ${sizes[i]}`;
+}
+
+export const isMiniLaptop = () => {
+  const realWidth = window.screen.width * window.devicePixelRatio;
+  return realWidth >= 1200 && realWidth <= 1600;
+};
+
+export const isJson = (text) => {
+  if (typeof text !== "string") {
+    return false;
+  }
+  try {
+    JSON.parse(text);
+    return true;
+  } catch (error) {
+    return false;
+  }
+};
+

@@ -1,10 +1,10 @@
 /**
  * SearchBar.vue Startup File
  *
- * @project MME
+ * @project Startup
  * @company Codendot <https://codendot.com>
  * @author Jawdat Sobh <jawdat@codendot.com>
- * @since Friday, October 25, 2024 at 10:02 AM GMT+3
+ * @since Monday, June 2, 2025 at 10:55 AM GMT+3
  *
  */
 

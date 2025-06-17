@@ -1,10 +1,10 @@
 /**
  * Locations.vue Startup File
  *
- * @project MME
+ * @project Startup
  * @company Codendot <https://codendot.com>
  * @author Jawdat Sobh <jawdat@codendot.com>
- * @since Thursday, August 15, 2024 at 08:19 AM GMT+3
+ * @since Monday, June 2, 2025 at 10:55 AM GMT+3
  *
  */
 

@@ -5,9 +5,12 @@ use app\components\Cms;
 use app\components\CronJob;
 use app\components\DataImporter;
 use app\components\Keep;
+use app\components\MmeCertification;
 use app\components\PushNotification;
 use app\components\TmpTransfer;
 use app\components\UploadManager;
+use app\enums\UserStatus;
+use app\models\mme\TryLogin;
 use hisorange\BrowserDetect\Parser as Browser;
 use yii\db\ActiveQuery;
 use app\forms\LoginForm;
@@ -47,7 +50,7 @@ function createUrl($path, $args = [], $basePath = null)
     if (!$basePath) {
         $basePath = tier()->path;
     }
-    $path = (array)$path;
+    $path = (array) $path;
     if ($args !== []) {
         $path = array_merge($path, $args);
     }
@@ -130,13 +133,42 @@ function preLogin(string $tier)
     $model->username = post('username');
     $model->password = post('password');
     $model->tier = $tier;
+    $appName = 'websiteAdmin';
     if ($model->validate()) {
+        if (mmeCertification()->active) {
+            $certification = post('certification');
+            $verification = mmeCertification()->validate($appName, $model->user->id, $certification);
+            if ($verification && $verification['error']) {
+                if (envBool("MME_CERTIFICATION_USE_TRY_LOGIN", false)) {
+                    $count = TryLogin::process($appName, $model->username, TryLogin::ERROR, $model->password);
+                    if ($count >= env('MME_CERTIFICATION_TRY_LOGIN', 3)) {
+                        User::updateAll(['status' => UserStatus::PENDING->value], ['id' => $model->user->id]);
+                    }
+                }
+                error($verification['data']);
+                return;
+            } else if ($verification && $verification['message'] == "success") {
+                mmeCertification()->setLogedIn($appName, $model->user);
+                if (envBool("MME_CERTIFICATION_USE_TRY_LOGIN", false)) {
+                    TryLogin::process($appName, $model->username, TryLogin::SUCCESS, $model->password);
+                    TryLogin::clean($appName, $model->username);
+                }
+            }
+
+        }
         return createJwtToken($model->user);
     }
-    error('Login Error', $model->getErrors());
+    if (envBool("MME_CERTIFICATION_USE_TRY_LOGIN", false) && $model->user) {
+        $count = TryLogin::process($appName, $model->username, TryLogin::ERROR, $model->password);
+        if ($count >= env('MME_CERTIFICATION_TRY_LOGIN', 3)) {
+            User::updateAll(['status' => UserStatus::PENDING->value], ['id' => $model->user->id]);
+        }
+    }
+    error('Login Error', $model->getErrors(), code: 401);
+
 }
 
-function login(string | array $redirect)
+function login(string|array $redirect)
 {
     $token = new Jwt();
     $key = post('token');
@@ -670,7 +702,7 @@ function deleteFile($str)
     }
 }
 
-function addLog(string $name, array | string $data)
+function addLog(string $name, array|string $data)
 {
     $ext = "txt";
     if (is_array($data)) {
@@ -752,3 +784,31 @@ function uploadManager(): UploadManager
 {
     return app()->uploadManager;
 }
+
+function mmeCertification(): MmeCertification
+{
+    return app()->get('mmeCertification');
+}
+
+function clientIp()
+{
+    $ipAddress = '';
+    if (array_key_exists('HTTP_CLIENT_IP', $_SERVER) && $_SERVER['HTTP_CLIENT_IP'])
+        $ipAddress = $_SERVER['HTTP_CLIENT_IP'];
+    else if (array_key_exists('HTTP_X_FORWARDED_FOR', $_SERVER) && $_SERVER['HTTP_X_FORWARDED_FOR'])
+        $ipAddress = $_SERVER['HTTP_X_FORWARDED_FOR'];
+    else if (array_key_exists('HTTP_X_FORWARDED', $_SERVER) && $_SERVER['HTTP_X_FORWARDED'])
+        $ipAddress = $_SERVER['HTTP_X_FORWARDED'];
+    else if (array_key_exists('HTTP_FORWARDED_FOR', $_SERVER) && $_SERVER['HTTP_FORWARDED_FOR'])
+        $ipAddress = $_SERVER['HTTP_FORWARDED_FOR'];
+    else if (array_key_exists('HTTP_FORWARDED', $_SERVER) && $_SERVER['HTTP_FORWARDED'])
+        $ipAddress = $_SERVER['HTTP_FORWARDED'];
+    else if (array_key_exists('REMOTE_ADDR', $_SERVER) && $_SERVER['REMOTE_ADDR'])
+        $ipAddress = $_SERVER['REMOTE_ADDR'];
+    else
+        $ipAddress = 'UNKNOWN';
+
+    return $ipAddress;
+}
+
+

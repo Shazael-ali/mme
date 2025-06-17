@@ -30,6 +30,18 @@ return function () {
             $event->sender->createCommand("SET sql_mode = 'STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION';")->execute();
         },
     ];
+    $config['mme'] = [
+        'class' => 'yii\db\Connection',
+        'dsn' => 'mysql:host=' . env('MME_DB_HOST') . ';dbname=' . env('MME_DB_NAME'),
+        'username' => env('MME_DB_USER'),
+        'password' => env('MME_DB_PASS'),
+        'tablePrefix' => env('MME_DB_PREFIX'),
+        'charset' => 'utf8',
+        'on afterOpen' => function ($event) {
+            $event->sender->createCommand("SET sql_mode = 'STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION';")->execute();
+        },
+    ];
+
     $config['i18n'] = [
         'translations' => [
             'app*' => [
@@ -44,6 +56,13 @@ return function () {
     $config['uploadManager'] = [
         'class' => UploadManager::class,
     ];
+    $config['mmeCertification'] = [
+        'class' => \app\components\MmeCertification::class,
+        'endPoint' => env('MME_CERTIFICATION_ENDPOINT'),
+        'live' => envBool('MME_CERTIFICATION_LIVE', false),
+        'active' => envBool('MME_CERTIFICATION_ACTIVE', false),
+    ];
+
     if (tier()->through === 'http') {
         $config['request'] = [
             'baseUrl' => tier()->path,

@@ -1,10 +1,10 @@
 /**
  * Bannerslider.vue Startup File
  *
- * @project MME
+ * @project Startup
  * @company Codendot <https://codendot.com>
  * @author Jawdat Sobh <jawdat@codendot.com>
- * @since Wednesday, August 14, 2024 at 02:52 PM GMT+3
+ * @since Monday, June 2, 2025 at 10:55 AM GMT+3
  *
  */
 

@@ -8,6 +8,7 @@ return function (Tier $tier) {
     if ($tier->id === "admin") {
         $admin['cms'] = (require __DIR__ . '/_cms.php')();
         $admin['settings'] = require __DIR__ . '/settings/settings.php';
+        $admin['useMmeCertification'] = mmeCertification()->active;
     }
     $messagesfile = alias("@resources/messages/".language()."/app.php");
     $messages = [];

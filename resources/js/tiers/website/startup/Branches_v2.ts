@@ -1,10 +1,10 @@
 /**
  * Branches_v2.vue Startup File
  *
- * @project MME
+ * @project Startup
  * @company Codendot <https://codendot.com>
  * @author Jawdat Sobh <jawdat@codendot.com>
- * @since Monday, October 7, 2024 at 08:51 AM GMT+3
+ * @since Monday, June 2, 2025 at 10:55 AM GMT+3
  *
  */
 
