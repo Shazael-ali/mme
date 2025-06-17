@@ -1,6 +1,6 @@
 <?php
 
-namespace app\tiers\admin\api\controllers;
+namespace app\tiers\website\api\controllers;
 
 use app\components\inherits\rest\Controller;
 use app\enums\UserStatus;
