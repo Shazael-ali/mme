@@ -1,3 +1,5 @@
 <?php
 
-return [];
+return [
+  'GET certifications/admins' => '/certification/admins',
+];
