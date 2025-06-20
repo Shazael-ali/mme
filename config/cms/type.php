@@ -46,6 +46,10 @@ return [
         'label' => 'App Item',
     ],
     [
+        'name' => 'ourapp',
+        'label' => 'Our App',
+    ],
+    [
         'name' => 'default',
         'label' => 'Contents',
     ],

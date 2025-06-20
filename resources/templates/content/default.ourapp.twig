@@ -34,6 +34,60 @@
     {{ "ourapp" | vue ({lang : lang , frame : frame}) }}
     {# {{ "Terms & Conditions" | t | link("/default/content", {id: 'cms.contents.default.terms-app'})}} #}
 </section>
+{% contents type="ourapp" %}
+<section class="app-pay-card">
+    <h1 class="title">{{ content.local.cardTitle }}</h1>
+    <div class="section">
+        {% for section in contents %}
+            <div class="section-title">{{ section.local.title }}</div>
+            
+            {% if section.local.bullets %}
+            <div class="subsection">
+                <ul class="section-bullets">
+                    {% for bullet in section.local.bullets %}
+                        {% if bullet.title != "" %}
+                            <div class="bullet">
+                                <li><span class="bullet-title">{{ bullet.title }}</span> {{ bullet.text }}</li>
+                                {% if bullet.icon %}
+                                    <div class="image">
+                                        <img src="{{ bullet.icon.url }}" alt="{{ bullet.title }}" class="bullet-icon img-fluid">
+                                    </div>
+                                {% endif %}
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+            
+            {% if section.local.excerpt %}
+                <div class="subsection">
+                    <div class="text">{{ section.local.excerpt }}</div>
+                </div>
+            {% endif %}
+
+            {% if section.local.subtitle1 and section.local.subtitle2 %}
+                <div class="subsection">
+                    <h2 class="subtitle">{{ section.local.subtitle1 }}</h2>
+                    <ul class="dashes">
+                        {% for dash in section.local.dash %}
+                            <li>{{ dash.text }}</li>
+                        {% endfor %}
+                    </ul>
+                    <h2 class="subtitle">{{ section.local.subtitle2 }}</h2>
+                    <div class="subtext">{{ section.local.text }}</div>
+                </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+    <div class="more-information">
+        {{ content.local.moreInfo | styletext }}
+    </div>
+    <div class="app-card=lost">
+        {{ content.local.cardText | styletext }}
+    </div>
+</section>
+{% endcontents %}
 <section class="app-faq-cont row">
     <div class="app-faq-img-col col-lg-6 col-12">
         <img src="{{content.formImg.url}}" alt="MME app Image" class="app-faq-img">
