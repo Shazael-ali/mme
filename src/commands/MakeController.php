@@ -59,6 +59,26 @@ class MakeController extends Controller
         return 0;
     }
 
+    public function actionChangePassword($id){
+        $password = Console::prompt(Console::ansiFormat('New Password : ', [Console::FG_RED]), ['required' => true]);
+
+        if ($id && $password) {
+            $user = User::findOne(['id' => $id]);
+            if ($user) {
+                $user->setPassword($password);
+                if ($user->save()) {
+                    echo Console::ansiFormat("Password Changed Successfully!", [Console::FG_GREEN]) . "\n";
+                } else {
+                    echo Console::ansiFormat("Error Changing Password : ", [Console::FG_RED]) . "\n";
+                    print_r($user->errors);
+                }
+            } else {
+                echo Console::ansiFormat("User Not Found!", [Console::FG_RED]) . "\n";
+            }
+        }
+        return 0;
+    }
+
     public function actionCreateJwtKey()
     {
         $token = new Jwt();
@@ -80,4 +100,5 @@ class MakeController extends Controller
     {
         FriendlyUrl::generateRules();
     }
+
 }
