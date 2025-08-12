@@ -9,7 +9,7 @@ $setting->max(1);
 $banner = $setting->repeater("ImageBanner");
 $setting->col1()->field("ImageBanner")->label("Banner")->type("repeater")->defaultValue([])->prop("layout", [
     [
-        $banner->field("image")->label("Image")->type("image")->prop("accept", ["image/jpg", "image/jpeg", "image/png"])->prop("aspect-ratio", 4 / 3)->prop("crop", true)->toArray()
+        $banner->field("image")->label("Image")->type("image")->prop("accept", ["image/jpg", "image/jpeg", "image/png"])->toArray()
     ],
     [
         $banner->field("link")->label("Link")->type("string")->defaultValue('#')->toArray(),
@@ -19,7 +19,7 @@ $setting->col1()->field("ImageBanner")->label("Banner")->type("repeater")->defau
 $mobileBanner = $setting->repeater("mobileBanner");
 $setting->col2()->field("mobileBanner")->label("Mobile Banner")->type("repeater")->defaultValue([])->prop("layout", [
     [
-        $mobileBanner->field("image")->label("Image")->type("image")->prop("accept", ["image/jpg", "image/jpeg", "image/png"])->prop("aspect-ratio", 4 / 3)->prop("crop", true)->toArray()
+        $mobileBanner->field("image")->label("Image")->type("image")->prop("accept", ["image/jpg", "image/jpeg", "image/png"])->toArray()
     ],
     [
         $mobileBanner->field("link")->label("Link")->type("string")->defaultValue('#')->toArray(),
