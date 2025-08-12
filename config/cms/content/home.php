@@ -6,9 +6,25 @@ $setting = new ContentType();
 
 $setting->max(1);
 
-$setting->col1()->field("banner")->label("Banner Images")->type("gallery");
+$banner = $setting->repeater("ImageBanner");
+$setting->col1()->field("ImageBanner")->label("Banner")->type("repeater")->defaultValue([])->prop("layout", [
+    [
+        $banner->field("image")->label("Image")->type("image")->prop("accept", ["image/jpg", "image/jpeg", "image/png"])->prop("aspect-ratio", 4 / 3)->prop("crop", true)->toArray()
+    ],
+    [
+        $banner->field("link")->label("Link")->type("string")->defaultValue('#')->toArray(),
+    ]
+]);
 
-$setting->col2()->field("mobilebanner")->label("Banner Images For Mobile")->type("gallery")->prop("aspect-ratio", 9200 / 15080)->prop("crop", true);
+$mobileBanner = $setting->repeater("mobileBanner");
+$setting->col2()->field("mobileBanner")->label("Mobile Banner")->type("repeater")->defaultValue([])->prop("layout", [
+    [
+        $mobileBanner->field("image")->label("Image")->type("image")->prop("accept", ["image/jpg", "image/jpeg", "image/png"])->prop("aspect-ratio", 4 / 3)->prop("crop", true)->toArray()
+    ],
+    [
+        $mobileBanner->field("link")->label("Link")->type("string")->defaultValue('#')->toArray(),
+    ]
+]);
 
 // $setting->local()->field("bannertxt1")->label("Banner Text 1")->type("string");
 // $setting->local()->field("bannertxt2")->label("Banner Text 2")->type("string");
